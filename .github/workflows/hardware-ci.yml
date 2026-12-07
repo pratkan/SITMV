@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  pages: write
 
 jobs:
   verify-hardware:
@@ -20,22 +21,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Simulation & Python Toolchain
+      - name: Install Simulation & Interactive BOM Toolchain
         run: |
           apt-get update -qq
-          apt-get install -y -qq ngspice python3-pip
-          pip3 install --break-system-packages numpy scikit-rf
+          apt-get install -y -qq ngspice python3-pip xvfb
+          pip3 install --break-system-packages numpy scikit-rf InteractiveHtmlBom
 
       - name: KiCad 9 ERC & DRC Gate (Zero-Error Policy)
         run: |
-          mkdir -p dist/gerbers verification/results docs
+          mkdir -p dist/gerbers verification/results docs site
           kicad-cli sch erc --exit-code-violations --severity-error -o verification/results/erc.json SITMV.kicad_sch
           kicad-cli pcb drc --exit-code-violations --severity-error -o verification/results/drc.json SITMV.kicad_pcb
 
-      - name: Export Manufacturing Gerbers & Drill
+      - name: Export Manufacturing Gerbers, Drill & Interactive PCB Twin
         run: |
           kicad-cli pcb export gerbers --layers 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,Edge.Cuts' -o dist/gerbers/ SITMV.kicad_pcb
           kicad-cli pcb export drill -o dist/gerbers/ SITMV.kicad_pcb
+          kicad-cli pcb export svg --layers 'F.Cu,B.Cu,F.SilkS,Edge.Cuts' --page-size-mode 2 -o site/board_preview.svg SITMV.kicad_pcb || true
+          INTERACTIVE_HTML_BOM_NO_DISPLAY=1 xvfb-run -a generate_interactive_bom.py --no-browser --dark-mode --dest-dir site --name-format ibom SITMV.kicad_pcb || true
 
       - name: Extract Geometry, Run RF MC + Ngspice + Physics Audit
         run: |
@@ -52,6 +55,7 @@ jobs:
           name: sitmv-virtual-bringup
           path: |
             docs/
+            site/
             verification/results/
             dist/gerbers/
 
@@ -61,6 +65,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -139,7 +144,6 @@ jobs:
           }
           out = Path('verification/results/sitmv_dvpr_manifest.json')
           out.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-          print(f'WROTE RELEASE MANIFEST: {out} ({len(artifacts_map)} hashed artifacts)')
           PY
 
       - name: Keyless Cosign Sign (Fulcio OIDC + Rekor Transparency Log)
@@ -156,6 +160,18 @@ jobs:
             --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
             verification/results/sitmv_dvpr_manifest.json
 
+      - name: Build Interactive Hardware Twin & Git Proof Note
+        run: python3 scripts/build_interactive_portal.py
+
+      - name: Attach Cryptographic Proof Note to Git Commit (refs/notes/dvpr-proofs)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin refs/notes/dvpr-proofs:refs/notes/dvpr-proofs || true
+          git notes --ref=refs/notes/dvpr-proofs add -f -F verification/results/git_proof_note.json "${GITHUB_SHA}"
+          git push origin refs/notes/dvpr-proofs
+
       - name: Upload Signed Sigstore DVPR Bundle
         uses: actions/upload-artifact@v4
         with:
@@ -165,60 +181,23 @@ jobs:
             verification/results/sitmv_dvpr_manifest.json
             verification/results/sitmv_dvpr_manifest.json.sigstore.json
 
-      - name: Publish Immutable Hardware Release (v* Tags)
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess, zipfile
-          from pathlib import Path
+      - name: Upload GitHub Pages Interactive Portal Artifact
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
 
-          tag = os.environ['GITHUB_REF_NAME']
-          repo = os.environ['GITHUB_REPOSITORY']
-          gerber_zip = Path(f'verification/results/sitmv-gerbers-{tag}.zip')
-          with zipfile.ZipFile(gerber_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
-              for p in sorted(Path('dist/gerbers').glob('*')):
-                  if p.is_file():
-                      zf.write(p, p.as_posix())
-
-          m = json.loads(Path('verification/results/sitmv_dvpr_manifest.json').read_text(encoding='utf-8'))
-          b = json.loads(Path('verification/results/sitmv_dvpr_bundle.json').read_text(encoding='utf-8'))
-          vc_sub = b.get('verifiable_credential', {}).get('credentialSubject', {})
-          git_sha = m.get('git_sha', '')
-          pcb_sha = m.get('artifacts_sha256', {}).get('SITMV.kicad_pcb', '')
-          merkle_root = vc_sub.get('merkleRoot', '')
-          gates_passed = vc_sub.get('gatesPassed', '')
-
-          notes = [
-              f'## SITMV (OMNINODE-V2) Cryptographically Attested Hardware Release `{tag}`',
-              '',
-              f'- **Commit SHA:** `{git_sha}`',
-              f'- **PCB SHA-256:** `{pcb_sha}`',
-              f'- **Merkle Root (10 DVPR Events):** `{merkle_root}`',
-              f'- **DVPR Gates Passed:** `{gates_passed}`',
-              '',
-              '### One-Command Zero-Trust Verification',
-              '```bash',
-              f'python verify_bundle.py --release {tag} --repo {repo}',
-              '```',
-          ]
-          notes_file = Path('verification/results/release_notes.md')
-          notes_file.write_text(chr(10).join(notes) + chr(10), encoding='utf-8')
-
-          assets = [
-              str(gerber_zip),
-              'verification/results/sitmv_dvpr_bundle.json',
-              'verification/results/sitmv_dvpr_manifest.json',
-              'verification/results/sitmv_dvpr_manifest.json.sigstore.json',
-          ]
-          exists = subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0
-          if exists:
-              subprocess.run(['gh', 'release', 'upload', tag, '--clobber', *assets], check=True)
-          else:
-              subprocess.run([
-                  'gh', 'release', 'create', tag, *assets,
-                  '--title', f'SITMV {tag} — Attested Hardware Release',
-                  '--notes-file', str(notes_file),
-              ], check=True)
-          PY
+  deploy-interactive-twin:
+    needs: dvpr-sigstore-keyless
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Interactive Hardware & Proof Twin to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

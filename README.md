@@ -52,3 +52,15 @@ Compare local CAD files against the attested manifest digests:
 ```bash
 python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("sitmv_dvpr_manifest.json").read_text()); [print(k, "MATCH" if hashlib.sha256(Path(k).read_bytes()).hexdigest()==v else "MISMATCH") for k,v in m["artifacts_sha256"].items() if Path(k).is_file()]'
 ```
+
+---
+
+## Live Git-Linked Interactive Twin & Proof Ledger
+
+- **Interactive PCB, BOM & WebCrypto Proof Explorer:** [https://pratkan.github.io/SITMV/](https://pratkan.github.io/SITMV/)
+- **Immutable Hardware Release (`v1.0.0`):** [github.com/pratkan/SITMV/releases/tag/v1.0.0](https://github.com/pratkan/SITMV/releases/tag/v1.0.0)
+- **Inspect Commit-Attached Rekor & Merkle Proofs in Git:**
+  ```bash
+  git proofs          # Fetches refs/notes/dvpr-proofs and verifies local CAD against HEAD
+  git log -n 3        # Displays attached cryptographic proof notes inline
+  ```
