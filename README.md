@@ -1,0 +1,54 @@
+# SITMV (OMNINODE-V2) — Zero-Trust Hardware DVPR & Cryptographic Attestation Pipeline
+
+[![SITMV Hardware Verification & Keyless Sigstore Attestation CI](https://github.com/pratkan/SITMV/actions/workflows/hardware-ci.yml/badge.svg)](https://github.com/pratkan/SITMV/actions/workflows/hardware-ci.yml)
+
+**SITMV (OMNINODE-V2)** is a 4-layer mixed-signal and Sub-GHz RF hardware platform paired with an automated, cryptographically verifiable Design Verification Plan & Report (**DVPR**) pipeline. Every push to `main` executes headless KiCad 9 ERC/DRC, 4-layer Gerber/drill fabrication exports, RF Monte Carlo and Ngspice transient/AC circuit simulations, physical layout geometry audits, and keyless Sigstore (Fulcio OIDC + Rekor transparency log) signing.
+
+---
+
+## Hardware Architecture
+
+- **EDA Stack:** KiCad 9 (`SITMV.kicad_pro`, `SITMV.kicad_sch`, `SITMV.kicad_pcb`) with local footprint and symbol libraries (`SITMV_Local.pretty`, `Auto.kicad_sym`).
+- **Sub-GHz RF Front-End:** Dual-band 868 MHz (EU) / 915 MHz (US) Pi-matching network (`C4 = C5 = 5.6 pF`, `L1 = 8.2 nH`) with 48 ground fence vias within 3.0 mm of 12 RF trace segments.
+- **Power Distribution & Analog Front-End:** Low-inductance ESP32 PDN (16 decoupling loops audited <= 3.5 mm) and a 1.58 MHz anti-aliasing filter (AAF).
+
+---
+
+## Automated DVPR Physics & Simulation Gates (5/5 Passed)
+
+| Verification Gate | Method / Solver | Acceptance Limit | Verified Result | Status |
+| :--- | :--- | :--- | :--- | :---: |
+| **`dvpr_decoupling_loops`** | PCB Geometry Audit | Max loop <= `3.50 mm` | 16 pins audited, max = `3.46 mm` (0 failures) | PASS |
+| **`dvpr_rf_via_fencing`** | PCB Geometry Audit | GND fence <= `3.00 mm` | 48 GND fence vias along 12 RF segments (238 GND vias total) | PASS |
+| **`dvpr_subg_pi_match`** | RF Monte Carlo (`C4=C5=5.6pF, L1=8.2nH`) | $S_{11} < -15\text{ dB}$, 100% yield | EU $S_{11} = -25.07\text{ dB}$, US $S_{11} = -23.56\text{ dB}$, yield = `100.0%`, $H_2 = -20.35\text{ dB}$ | PASS |
+| **`dvpr_aaf_filter`** | Ngspice AC Analysis | $f_c \approx 1.58\text{ MHz}$ | $f_c = 1.578\text{ MHz}$, attenuation @ 100 MHz = `-37.47 dB` | PASS |
+| **`dvpr_esp32_pdn`** | Ngspice Transient Analysis | Droop < `50 mV` | Droop = `26.8 mV`, $V_{\min} = 3.2696\text{ V}$ | PASS |
+
+---
+
+## Zero-Trust Attestation Pipeline
+
+1. **`verify-hardware` (`kicad/kicad:9.0`):** Runs `kicad-cli` ERC/DRC, exports 4-layer Gerbers and Excellon drill files, executes RF Monte Carlo and Ngspice PDN/AAF simulations, and runs the 5-gate physics audit.
+2. **Trajectory Policy Engine (`verification/trajectory.py` & `policy.py`):** Evaluates Git commit provenance and change velocity on `SITMV.kicad_pcb` before allowing credential issuance.
+3. **Merkle-Rooted DVPR Bundle (`verification/hardware_dvpr.py`):** Hashes all 10 audit events into a SHA-256 Merkle tree and signs a W3C Verifiable Credential (`sitmv_dvpr_bundle.json`).
+4. **Keyless Sigstore Release Attestation (`dvpr-sigstore-keyless`):** Binds the PCB, schematic, Gerbers, simulation reports, and DVPR bundle into `sitmv_dvpr_manifest.json` and signs it via GitHub OIDC + Fulcio + Rekor (`sitmv_dvpr_manifest.json.sigstore.json`).
+
+---
+
+## Third-Party Offline Verification
+
+Download the **`sitmv-sigstore-dvpr-bundle`** artifact from any green run on the [Actions tab](https://github.com/pratkan/SITMV/actions/workflows/hardware-ci.yml), extract it, and verify both the Fulcio/Rekor cryptographic signature and local CAD file hashes:
+
+```bash
+cosign verify-blob \
+  --bundle sitmv_dvpr_manifest.json.sigstore.json \
+  --certificate-identity-regexp "https://github\.com/pratkan/SITMV/\.github/workflows/hardware-ci\.yml@.*$" \
+  --certificate-oidc-issuer "[https://token.actions.githubusercontent.com](https://token.actions.githubusercontent.com)" \
+  sitmv_dvpr_manifest.json
+```
+
+Compare local CAD files against the attested manifest digests:
+
+```bash
+python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("sitmv_dvpr_manifest.json").read_text()); [print(k, "MATCH" if hashlib.sha256(Path(k).read_bytes()).hexdigest()==v else "MISMATCH") for k,v in m["artifacts_sha256"].items() if Path(k).is_file()]'
+```
