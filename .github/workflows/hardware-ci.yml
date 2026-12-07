@@ -1,0 +1,164 @@
+name: SITMV Hardware Verification & Keyless Sigstore Attestation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify-hardware:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:9.0
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Simulation & Python Toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq ngspice python3-pip
+          pip3 install --break-system-packages numpy scikit-rf
+
+      - name: KiCad 9 ERC & DRC Gate (Zero-Error Policy)
+        run: |
+          mkdir -p dist/gerbers verification/results docs
+          kicad-cli sch erc --exit-code-violations --severity-error -o verification/results/erc.json SITMV.kicad_sch
+          kicad-cli pcb drc --exit-code-violations --severity-error -o verification/results/drc.json SITMV.kicad_pcb
+
+      - name: Export Manufacturing Gerbers & Drill
+        run: |
+          kicad-cli pcb export gerbers --layers "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,Edge.Cuts" -o dist/gerbers/ SITMV.kicad_pcb
+          kicad-cli pcb export drill -o dist/gerbers/ SITMV.kicad_pcb
+
+      - name: Extract Geometry, Run RF MC + Ngspice + Physics Audit
+        run: |
+          if [ -f scripts/inspect_sitmv.py ]; then
+            python3 scripts/inspect_sitmv.py SITMV.kicad_pcb
+          fi
+          python3 verification/sim_rf_and_spice.py
+          python3 verification/verify_design.py
+
+      - name: Upload Hardware Verification Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitmv-virtual-bringup
+          path: |
+            docs/
+            verification/results/
+            dist/gerbers/
+
+  dvpr-sigstore-keyless:
+    needs: verify-hardware
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Verified Hardware Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: sitmv-virtual-bringup
+          path: .
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install DVPR & Crypto Dependencies
+        run: pip install cryptography duckdb numpy opentelemetry-api opentelemetry-sdk pydantic
+
+      - name: Install Cosign (Sigstore)
+        uses: sigstore/cosign-installer@v3
+
+      - name: Run SITMV DVPR Pipeline, Verify Bundle & Build Release Manifest
+        run: |
+          mkdir -p keys data
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from verification.hardware_dvpr import run_hardware_dvpr_pipeline
+          from verify_bundle import verify_bundle
+
+          bundle_path, rc = run_hardware_dvpr_pipeline(
+              engineer_id="github-actions-ci",
+              strict=False,
+              rerun_sim=False,
+          )
+          if rc != 0 or bundle_path is None:
+              print(f"DVPR pipeline failed: rc={rc}, bundle={bundle_path}")
+              sys.exit(1)
+
+          v_rc = verify_bundle(bundle_path)
+          if v_rc != 0:
+              print(f"Offline bundle verification failed: rc={v_rc}")
+              sys.exit(v_rc)
+
+          bundle_src = Path(bundle_path)
+          bundle_copy = Path("verification/results/sitmv_dvpr_bundle.json")
+          shutil.copy2(bundle_src, bundle_copy)
+
+          def sha256_file(path: Path) -> str:
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          tracked = [
+              Path("SITMV.kicad_pcb"),
+              Path("SITMV.kicad_sch"),
+              Path("verification/results/sim_summary.json"),
+              Path("verification/results/physics_audit.json"),
+              Path("verification/results/erc.json"),
+              Path("verification/results/drc.json"),
+              bundle_copy,
+          ]
+          gerbers = sorted(Path("dist/gerbers").glob("*")) if Path("dist/gerbers").is_dir() else []
+          manifest = {
+              "schema": "sitmv.hardware.release.v1",
+              "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+              "git_sha": os.environ.get("GITHUB_SHA", ""),
+              "git_ref": os.environ.get("GITHUB_REF", ""),
+              "dvpr_bundle_file": bundle_src.name,
+              "artifacts_sha256": {
+                  p.as_posix(): sha256_file(p)
+                  for p in (*tracked, *gerbers)
+                  if p.is_file()
+              },
+          }
+          out = Path("verification/results/sitmv_dvpr_manifest.json")
+          out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+          print(f"WROTE RELEASE MANIFEST: {out} ({len(manifest['artifacts_sha256'])} hashed artifacts)")
+          PY
+
+      - name: Keyless Cosign Sign (Fulcio OIDC + Rekor Transparency Log)
+        run: |
+          cosign sign-blob --yes \
+            --bundle verification/results/sitmv_dvpr_manifest.json.sigstore.json \
+            verification/results/sitmv_dvpr_manifest.json
+
+      - name: Zero-Trust Verify Keyless Sigstore Bundle
+        run: |
+          cosign verify-blob \
+            --bundle verification/results/sitmv_dvpr_manifest.json.sigstore.json \
+            --certificate-identity-regexp "^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/hardware-ci\.yml@.*$" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            verification/results/sitmv_dvpr_manifest.json
+
+      - name: Upload Signed Sigstore DVPR Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitmv-sigstore-dvpr-bundle
+          path: |
+            verification/results/sitmv_dvpr_bundle.json
+            verification/results/sitmv_dvpr_manifest.json
+            verification/results/sitmv_dvpr_manifest.json.sigstore.json

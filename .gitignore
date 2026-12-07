@@ -1,0 +1,26 @@
+keys/
+data/
+.venv/
+__pycache__/
+
+# SITMV sensitive keys, generated telemetry, and local env
+*.pyc
+
+# --- SITMV Hardware Private Keys & Build Hygiene ---
+**/keys/cosign.key
+**/keys/verifier_ed25519.pem
+*.key
+!**/*.pub
+!**/*.pub.pem
+**/verification/backups/
+**/data/ledger.duckdb
+**/data/ledger.duckdb.wal
+
+# --- KiCad Backups, Caches & Build Outputs ---
+SITMV-backups/
+*.bak
+*.bak_*
+*.kicad_prl
+fp-info-cache
+dist/
+*.rpt
