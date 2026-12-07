@@ -3,11 +3,12 @@ name: SITMV Hardware Verification & Keyless Sigstore Attestation CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -33,7 +34,7 @@ jobs:
 
       - name: Export Manufacturing Gerbers & Drill
         run: |
-          kicad-cli pcb export gerbers --layers "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,Edge.Cuts" -o dist/gerbers/ SITMV.kicad_pcb
+          kicad-cli pcb export gerbers --layers 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,Edge.Cuts' -o dist/gerbers/ SITMV.kicad_pcb
           kicad-cli pcb export drill -o dist/gerbers/ SITMV.kicad_pcb
 
       - name: Extract Geometry, Run RF MC + Ngspice + Physics Audit
@@ -58,7 +59,7 @@ jobs:
     needs: verify-hardware
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +75,7 @@ jobs:
       - name: Set Up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install DVPR & Crypto Dependencies
         run: pip install cryptography duckdb numpy opentelemetry-api opentelemetry-sdk pydantic
@@ -93,51 +94,52 @@ jobs:
           from verify_bundle import verify_bundle
 
           bundle_path, rc = run_hardware_dvpr_pipeline(
-              engineer_id="github-actions-ci",
+              engineer_id='github-actions-ci',
               strict=False,
               rerun_sim=False,
           )
           if rc != 0 or bundle_path is None:
-              print(f"DVPR pipeline failed: rc={rc}, bundle={bundle_path}")
+              print(f'DVPR pipeline failed: rc={rc}, bundle={bundle_path}')
               sys.exit(1)
 
           v_rc = verify_bundle(bundle_path)
           if v_rc != 0:
-              print(f"Offline bundle verification failed: rc={v_rc}")
+              print(f'Offline bundle verification failed: rc={v_rc}')
               sys.exit(v_rc)
 
           bundle_src = Path(bundle_path)
-          bundle_copy = Path("verification/results/sitmv_dvpr_bundle.json")
+          bundle_copy = Path('verification/results/sitmv_dvpr_bundle.json')
           shutil.copy2(bundle_src, bundle_copy)
 
           def sha256_file(path: Path) -> str:
               return hashlib.sha256(path.read_bytes()).hexdigest()
 
           tracked = [
-              Path("SITMV.kicad_pcb"),
-              Path("SITMV.kicad_sch"),
-              Path("verification/results/sim_summary.json"),
-              Path("verification/results/physics_audit.json"),
-              Path("verification/results/erc.json"),
-              Path("verification/results/drc.json"),
+              Path('SITMV.kicad_pcb'),
+              Path('SITMV.kicad_sch'),
+              Path('verification/results/sim_summary.json'),
+              Path('verification/results/physics_audit.json'),
+              Path('verification/results/erc.json'),
+              Path('verification/results/drc.json'),
               bundle_copy,
           ]
-          gerbers = sorted(Path("dist/gerbers").glob("*")) if Path("dist/gerbers").is_dir() else []
-          manifest = {
-              "schema": "sitmv.hardware.release.v1",
-              "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-              "git_sha": os.environ.get("GITHUB_SHA", ""),
-              "git_ref": os.environ.get("GITHUB_REF", ""),
-              "dvpr_bundle_file": bundle_src.name,
-              "artifacts_sha256": {
-                  p.as_posix(): sha256_file(p)
-                  for p in (*tracked, *gerbers)
-                  if p.is_file()
-              },
+          gerbers = sorted(Path('dist/gerbers').glob('*')) if Path('dist/gerbers').is_dir() else []
+          artifacts_map = {
+              p.as_posix(): sha256_file(p)
+              for p in (*tracked, *gerbers)
+              if p.is_file()
           }
-          out = Path("verification/results/sitmv_dvpr_manifest.json")
-          out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-          print(f"WROTE RELEASE MANIFEST: {out} ({len(manifest['artifacts_sha256'])} hashed artifacts)")
+          manifest = {
+              'schema': 'sitmv.hardware.release.v1',
+              'timestamp_utc': datetime.now(timezone.utc).isoformat(),
+              'git_sha': os.environ.get('GITHUB_SHA', ''),
+              'git_ref': os.environ.get('GITHUB_REF', ''),
+              'dvpr_bundle_file': bundle_src.name,
+              'artifacts_sha256': artifacts_map,
+          }
+          out = Path('verification/results/sitmv_dvpr_manifest.json')
+          out.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+          print(f'WROTE RELEASE MANIFEST: {out} ({len(artifacts_map)} hashed artifacts)')
           PY
 
       - name: Keyless Cosign Sign (Fulcio OIDC + Rekor Transparency Log)
@@ -150,8 +152,8 @@ jobs:
         run: |
           cosign verify-blob \
             --bundle verification/results/sitmv_dvpr_manifest.json.sigstore.json \
-            --certificate-identity-regexp "^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/hardware-ci\.yml@.*$" \
-            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --certificate-identity-regexp '^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/hardware-ci\.yml@.*$' \
+            --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
             verification/results/sitmv_dvpr_manifest.json
 
       - name: Upload Signed Sigstore DVPR Bundle
@@ -162,3 +164,61 @@ jobs:
             verification/results/sitmv_dvpr_bundle.json
             verification/results/sitmv_dvpr_manifest.json
             verification/results/sitmv_dvpr_manifest.json.sigstore.json
+
+      - name: Publish Immutable Hardware Release (v* Tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+
+          tag = os.environ['GITHUB_REF_NAME']
+          repo = os.environ['GITHUB_REPOSITORY']
+          gerber_zip = Path(f'verification/results/sitmv-gerbers-{tag}.zip')
+          with zipfile.ZipFile(gerber_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
+              for p in sorted(Path('dist/gerbers').glob('*')):
+                  if p.is_file():
+                      zf.write(p, p.as_posix())
+
+          m = json.loads(Path('verification/results/sitmv_dvpr_manifest.json').read_text(encoding='utf-8'))
+          b = json.loads(Path('verification/results/sitmv_dvpr_bundle.json').read_text(encoding='utf-8'))
+          vc_sub = b.get('verifiable_credential', {}).get('credentialSubject', {})
+          git_sha = m.get('git_sha', '')
+          pcb_sha = m.get('artifacts_sha256', {}).get('SITMV.kicad_pcb', '')
+          merkle_root = vc_sub.get('merkleRoot', '')
+          gates_passed = vc_sub.get('gatesPassed', '')
+
+          notes = [
+              f'## SITMV (OMNINODE-V2) Cryptographically Attested Hardware Release `{tag}`',
+              '',
+              f'- **Commit SHA:** `{git_sha}`',
+              f'- **PCB SHA-256:** `{pcb_sha}`',
+              f'- **Merkle Root (10 DVPR Events):** `{merkle_root}`',
+              f'- **DVPR Gates Passed:** `{gates_passed}`',
+              '',
+              '### One-Command Zero-Trust Verification',
+              '```bash',
+              f'python verify_bundle.py --release {tag} --repo {repo}',
+              '```',
+          ]
+          notes_file = Path('verification/results/release_notes.md')
+          notes_file.write_text(chr(10).join(notes) + chr(10), encoding='utf-8')
+
+          assets = [
+              str(gerber_zip),
+              'verification/results/sitmv_dvpr_bundle.json',
+              'verification/results/sitmv_dvpr_manifest.json',
+              'verification/results/sitmv_dvpr_manifest.json.sigstore.json',
+          ]
+          exists = subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0
+          if exists:
+              subprocess.run(['gh', 'release', 'upload', tag, '--clobber', *assets], check=True)
+          else:
+              subprocess.run([
+                  'gh', 'release', 'create', tag, *assets,
+                  '--title', f'SITMV {tag} — Attested Hardware Release',
+                  '--notes-file', str(notes_file),
+              ], check=True)
+          PY
