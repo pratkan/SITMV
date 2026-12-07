@@ -152,7 +152,7 @@ jobs:
         run: |
           cosign verify-blob \
             --bundle verification/results/sitmv_dvpr_manifest.json.sigstore.json \
-            --certificate-identity-regexp '^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/hardware-ci\.yml@.*$' \
+            --certificate-identity-regexp "^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/hardware-ci\.yml@.*$" \
             --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
             verification/results/sitmv_dvpr_manifest.json
 
