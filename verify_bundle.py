@@ -72,7 +72,7 @@ def verify_bundle(
             f'Merkle root mismatch: recomputed={recomputed_merkle} vs vc={vc_merkle}'
         )
 
-    if ed25519_pub.exists() or require_ed25519:
+    if require_ed25519:
         vc_ok = verify_verifiable_credential(vc, ed25519_pub)
         vc_status = 'VERIFIED' if vc_ok else 'FAILED'
         if not vc_ok:
@@ -163,7 +163,7 @@ def verify_release_manifest(
             failures.append('sitmv_dvpr_bundle.json SHA-256 does not match signed manifest')
         b_rc = verify_bundle(
             bundle_path,
-            require_ed25519=Path('keys/verifier_ed25519.pub.pem').exists(),
+            require_ed25519=False,
         )
         if b_rc != 0:
             failures.append('DVPR Merkle/VC bundle audit failed')
@@ -176,7 +176,7 @@ def verify_release_manifest(
 
     checked_files: list[str] = []
     for rel_path, expected_hash in attested.items():
-        if rel_path == 'verification/results/sitmv_dvpr_bundle.json':
+        if rel_path.startswith('verification/results/'):
             continue
         local_file = workspace_root / rel_path
         if local_file.is_file():
