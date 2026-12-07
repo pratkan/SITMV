@@ -183,6 +183,71 @@ jobs:
             verification/results/sitmv_dvpr_manifest.json
             verification/results/sitmv_dvpr_manifest.json.sigstore.json
 
+      - name: Publish Immutable Hardware Release (v* Tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+
+          tag = os.environ['GITHUB_REF_NAME']
+          repo = os.environ['GITHUB_REPOSITORY']
+          gerber_zip = Path(f'verification/results/sitmv-gerbers-{tag}.zip')
+          with zipfile.ZipFile(gerber_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
+              for f in sorted(Path('dist/gerbers').glob('*')):
+                  if f.is_file():
+                      zf.write(f, f.as_posix())
+
+          m = json.loads(Path('verification/results/sitmv_dvpr_manifest.json').read_text(encoding='utf-8'))
+          b = json.loads(Path('verification/results/sitmv_dvpr_bundle.json').read_text(encoding='utf-8'))
+          note = json.loads(Path('verification/results/git_proof_note.json').read_text(encoding='utf-8'))
+          vc_sub = b.get('verifiable_credential', {}).get('credentialSubject', {})
+          git_sha = m.get('git_sha', '')
+          pcb_sha = m.get('artifacts_sha256', {}).get('SITMV.kicad_pcb', '')
+          merkle_root = vc_sub.get('merkleRoot', '')
+          gates_passed = vc_sub.get('gatesPassed', '')
+          rekor_idx = note.get('rekor_log_index', '')
+          rekor_url = note.get('rekor_url', 'https://search.sigstore.dev/')
+          twin_url = note.get('interactive_twin_url', 'https://pratkan.github.io/SITMV/')
+
+          notes = [
+              f'## SITMV (OMNINODE-V2) Cryptographically Attested Hardware Release `{tag}`',
+              '',
+              f'- **Commit SHA:** `{git_sha}`',
+              f'- **PCB SHA-256:** `{pcb_sha}`',
+              f'- **Merkle Root (10 DVPR Events):** `{merkle_root}`',
+              f'- **DVPR Gates Passed:** `{gates_passed}`',
+              f'- **Rekor Transparency Log:** [Index #{rekor_idx}]({rekor_url})',
+              f'- **Interactive Hardware & Proof Twin:** [{twin_url}]({twin_url})',
+              '',
+              '### One-Command Zero-Trust Verification',
+              '```bash',
+              f'python verify_bundle.py --release {tag} --repo {repo}',
+              'git proofs',
+              '```',
+          ]
+          notes_file = Path('verification/results/release_notes.md')
+          notes_file.write_text(chr(10).join(notes) + chr(10), encoding='utf-8')
+
+          assets = [
+              str(gerber_zip),
+              'verification/results/sitmv_dvpr_bundle.json',
+              'verification/results/sitmv_dvpr_manifest.json',
+              'verification/results/sitmv_dvpr_manifest.json.sigstore.json',
+          ]
+          exists = subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0
+          if exists:
+              subprocess.run(['gh', 'release', 'upload', tag, '--clobber', *assets], check=True)
+          else:
+              subprocess.run([
+                  'gh', 'release', 'create', tag, *assets,
+                  '--title', f'SITMV {tag} — Attested Hardware & Interactive Twin Release',
+                  '--notes-file', str(notes_file),
+              ], check=True)
+          PY
+
       - name: Upload GitHub Pages Interactive Portal Artifact
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-pages-artifact@v3

@@ -197,7 +197,7 @@ def main() -> None:
         '</style></head><body><div class="wrap">',
         '<div class="card">',
         '<h1>SITMV (OMNINODE-V2) &mdash; Interactive Hardware &amp; Zero-Trust Proof Twin</h1>',
-        f'<p>Bound to Git commit <a href="https://github.com/{repo}/commit/{sha}" target="_blank"><code>{sha[:12]}</code></a> (<code>{html.escape(ref)}</code>) &bull; <a href="https://github.com/{repo}/releases/tag/v1.0.0" target="_blank">Release v1.0.0</a> &bull; <a href="dossier.html" target="_blank">Virtual Bring-Up Dossier</a></p>',
+        f'<p>Bound to Git commit <a href="https://github.com/{repo}/commit/{sha}" target="_blank"><code>{sha[:12]}</code></a> (<code>{html.escape(ref)}</code>) &bull; <a href="https://github.com/{repo}/releases/latest" target="_blank">Immutable Hardware Release</a> &bull; <a href="dossier.html" target="_blank">Virtual Bring-Up Dossier</a></p>',
         '<div class="grid">',
         f'<div class="stat"><strong>Rekor Transparency Log</strong><br/><a href="{evidence["rekor_url"]}" target="_blank">Log Index #{html.escape(evidence["rekor_log_index"] or "N/A")} &nearr;</a><br/><small>{html.escape(evidence["rekor_integrated_utc"])}</small></div>',
         f'<div class="stat"><strong>Fulcio OIDC Identity</strong><br/><code>{html.escape(evidence["fulcio_workflow_san"].split("/")[-1] or "hardware-ci.yml")}</code><br/><small>{html.escape(evidence["fulcio_oidc_issuer"])}</small></div>',
