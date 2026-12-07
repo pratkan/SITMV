@@ -1,0 +1,110 @@
+(footprint "C8_100nF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C8"
+		(at 0.56 1.78 0)
+		(layer "F.SilkS")
+		(uuid "f607bee3-3dae-4c13-9bf2-ce263df6915f")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "100nF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4bc22a58-d462-40e1-8fe2-85f2b4c37963")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8aa4b390-5cdf-4e06-9d73-4695014c5dbb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d3b0d218-9479-44fc-8f75-6820ebab2ec4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.93 -0.46)
+		(end 0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8c0ce74d-9bfe-4414-a4f7-e16bc22cac83")
+	)
+	(fp_line
+		(start -0.93 0.459999)
+		(end -0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "30e07e36-86f0-4d60-bc26-a916ca6d0a68")
+	)
+	(fp_line
+		(start 0.93 -0.46)
+		(end 0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "00f92fd9-6269-4dce-b2d1-587edcb1fcf7")
+	)
+	(fp_line
+		(start 0.93 0.459999)
+		(end -0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5a509e8c-3345-4b32-af97-9f9006ee0964")
+	)
+	(pad "1" smd rect
+		(at -0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "0dce2e3f-0c7d-42e6-bcf6-dd639bb3e3d5")
+	)
+	(pad "2" smd rect
+		(at 0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "2e1a0af2-8264-4009-8193-a666eb157318")
+	)
+	(embedded_fonts no)
+)

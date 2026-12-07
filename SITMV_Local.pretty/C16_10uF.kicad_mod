@@ -1,0 +1,110 @@
+(footprint "C16_10uF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C16"
+		(at -2.92 0 90)
+		(layer "F.SilkS")
+		(uuid "62a794cd-95b9-4ce9-b560-c02eb9e5ca50")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "10uF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f5ac9529-5445-44ef-b5f6-5352fc5803a6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "37a0e080-4636-40a2-a4ab-1b320c9d2060")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b1146ca7-b572-437e-96c0-6b6ad2debcdb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.6 -0.775)
+		(end 1.599999 -0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5dcd4dc1-3a43-4443-81a9-a5e8bb696867")
+	)
+	(fp_line
+		(start -1.6 0.775)
+		(end -1.6 -0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8812c44a-c602-4fdc-b203-10fe9f8d7787")
+	)
+	(fp_line
+		(start 1.599999 -0.775)
+		(end 1.599999 0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "914cd4fd-8131-46e6-8961-ff5753324f45")
+	)
+	(fp_line
+		(start 1.599999 0.775)
+		(end -1.6 0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6f36bf7b-2921-434e-b606-b6be56866603")
+	)
+	(pad "1" smd rect
+		(at -0.95 0)
+		(size 1 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "92695f47-53ff-486a-83ef-99b03f9d027c")
+	)
+	(pad "2" smd rect
+		(at 0.95 0)
+		(size 1 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "dcbe3196-59e9-4f5b-8d1a-30912ae1bbd9")
+	)
+	(embedded_fonts no)
+)

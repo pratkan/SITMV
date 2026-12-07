@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Auto")(type "KiCad")(uri "${KIPRJMOD}/Auto.kicad_sym")(options "")(descr "Auto-generated symbols"))
+)

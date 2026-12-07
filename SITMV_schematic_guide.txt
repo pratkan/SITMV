@@ -1,0 +1,87 @@
+=== COMPONENTS (Reference | Value | Footprint) ===
+C1       | 100pF              | 
+C10      | 100nF              | 
+C11      | 100nF              | 
+C12      | 100nF              | 
+C13      | 100nF              | 
+C14      | 10uF               | 
+C15      | 100nF              | 
+C16      | 10uF               | 
+C17      | 10uF               | 
+C18      | 10uF               | 
+C19      | 10uF               | 
+C2       | 1nF                | 
+C20      | 10uF               | 
+C3       | 1nF                | 
+C4       | 3.3pF              | 
+C5       | 3.3pF              | 
+C6       | 100nF              | 
+C7       | 100nF              | 
+C8       | 100nF              | 
+C9       | 100nF              | 
+FID1     | FIDUCIAL_1MM       | 
+FID2     | FIDUCIAL_1MM       | 
+FID3     | FIDUCIAL_1MM       | 
+J1       | SMA_EDGE_50R       | 
+J2       | MEZZ_40P_050       | 
+J3       | SMA_EDGE_50R       | 
+L1       | 12nH               | 
+R1       | 49.9R              | 
+R2       | 49.9R              | 
+R3       | 49.9R              | 
+R4       | 49.9R              | 
+U1       | ADC_24B_TSSOP20    | 
+U2       | VGA_DIFF_TSSOP24   | 
+U3       | RF_SW_LNA_QFN20    | 
+U4       | SI4463_QFN20       | 
+U5       | ESP32-S3-WROOM-1   | 
+U6       | LDO_5V_ANA         | 
+U7       | LDO_3V3_ANA        | 
+U8       | LDO_3V3_RF         | 
+U9       | LDO_3V3_DIG        | 
+Y1       | OSC_24.576M        | 
+Y2       | TCXO_30M           | 
+
+=== NET CONNECTIONS ===
++3V3_ANA: C18.Pin1, C6.Pin1, C9.Pin1, U1.Pin1, U3.Pin18, U7.Pin1
++3V3_DIG: C10.Pin1, C11.Pin1, C14.Pin2, C15.Pin2, C20.Pin1, J2.Pin5, J2.Pin6, U1.Pin20, U5.Pin16, U9.Pin1, Y1.Pin1, Y1.Pin4
++3V3_RF: C12.Pin1, C13.Pin1, C19.Pin1, U4.Pin19, U4.Pin6, U8.Pin1, Y2.Pin1, Y2.Pin4
++5V_ANA: C17.Pin1, C7.Pin1, C8.Pin1, U2.Pin23, U2.Pin7, U6.Pin1, U7.Pin8
++5V_IN: C16.Pin1, J2.Pin1, J2.Pin2, U6.Pin8, U8.Pin8, U9.Pin8
+ADC_AIN0N: C2.Pin2, R2.Pin2, U1.Pin5
+ADC_AIN0P: C2.Pin1, R1.Pin2, U1.Pin4
+ADC_AIN1N: C3.Pin2, R4.Pin2, U1.Pin8
+ADC_AIN1P: C3.Pin1, R3.Pin2, U1.Pin7
+ADC_CLK: U1.Pin12, Y1.Pin3
+ADC_CS_N: U1.Pin15, U5.Pin20
+ADC_DRDY_N: U1.Pin14, U5.Pin21
+ADC_MISO: U1.Pin16, U5.Pin19
+ADC_MOSI: U1.Pin17, U5.Pin18
+ADC_SCLK: U1.Pin18, U5.Pin17
+EXP_GPIO0: J2.Pin19, U5.Pin37
+EXP_GPIO1: J2.Pin21, U5.Pin38
+EXP_GPIO2: J2.Pin23, U5.Pin39
+EXP_GPIO3: J2.Pin25
+EXP_I2C_SCL: J2.Pin13, U5.Pin34
+EXP_I2C_SDA: J2.Pin11, U5.Pin33
+EXP_UART_RX: J2.Pin17, U5.Pin36
+EXP_UART_TX: J2.Pin15, U5.Pin35
+GND: C10.Pin2, C11.Pin2, C12.Pin2, C13.Pin2, C14.Pin1, C15.Pin1, C16.Pin2, C17.Pin2, C18.Pin2, C19.Pin2, C20.Pin2, C4.Pin2, C5.Pin2, C6.Pin2, C7.Pin2, C8.Pin2, C9.Pin2, J1.Pin2, J1.Pin3, J1.Pin4, J1.Pin5, J2.Pin27, J2.Pin28, J2.Pin3, J2.Pin39, J2.Pin4, J2.Pin40, J2.Pin7, J2.Pin8, J3.Pin2, J3.Pin3, J3.Pin4, J3.Pin5, U1.Pin10, U1.Pin11, U1.Pin19, U1.Pin2, U1.Pin9, U2.Pin12, U2.Pin13, U2.Pin24, U2.Pin4, U2.Pin5, U2.Pin8, U3.Pin1, U3.Pin10, U3.Pin14, U3.Pin2, U3.Pin20, U3.Pin21, U3.Pin4, U3.Pin5, U3.Pin6, U3.Pin9, U4.Pin1, U4.Pin10, U4.Pin11, U4.Pin2, U4.Pin20, U4.Pin21, U4.Pin4, U4.Pin5, U4.Pin8, U5.Pin1, U5.Pin14, U5.Pin15, U5.Pin22, U5.Pin26, U5.Pin32, U5.Pin40, U5.Pin41, U6.Pin2, U6.Pin3, U6.Pin4, U6.Pin5, U6.Pin9, U7.Pin2, U7.Pin3, U7.Pin4, U7.Pin5, U7.Pin9, U8.Pin2, U8.Pin3, U8.Pin4, U8.Pin5, U8.Pin9, U9.Pin2, U9.Pin3, U9.Pin4, U9.Pin5, U9.Pin9, Y1.Pin2, Y2.Pin2
+RF_IN: J1.Pin1, U3.Pin3
+RF_SW_CTRL1: U3.Pin7, U5.Pin24
+RF_SW_CTRL2: U3.Pin8, U5.Pin25
+RF_SW_OUT: C1.Pin1, U3.Pin13
+RF_VGA_IN: C1.Pin2, U2.Pin3
+SI_CS_N: U4.Pin13, U5.Pin30
+SI_IRQ_N: U4.Pin12, U5.Pin31
+SI_MISO: U4.Pin14, U5.Pin29
+SI_MOSI: U4.Pin15, U5.Pin28
+SI_SCLK: U4.Pin18, U5.Pin27
+SUBG_MATCH: C5.Pin1, L1.Pin2, U4.Pin3
+SUBG_RF: C4.Pin1, J3.Pin1, L1.Pin1
+SUBG_XTAL_IN: U4.Pin9, Y2.Pin3
+VGA_GAIN_DAC: U2.Pin11, U5.Pin23
+VGA_OUT0N: R2.Pin1, U2.Pin20
+VGA_OUT0P: R1.Pin1, U2.Pin21
+VGA_OUT1N: R4.Pin1, U2.Pin16
+VGA_OUT1P: R3.Pin1, U2.Pin17

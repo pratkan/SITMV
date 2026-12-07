@@ -1,0 +1,110 @@
+(footprint "C7_100nF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C7"
+		(at 0 -3.63 0)
+		(layer "F.SilkS")
+		(uuid "33d14a00-e1c6-48af-9b23-a6f77d48cbda")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "100nF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3b6bc90f-ed38-4fda-8042-4167293969bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "69a946c6-0e75-4ccf-91c7-25c261860819")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "59ee0ea5-40ca-4a76-b795-8dc1e93d796a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.93 -0.46)
+		(end 0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "05ffbd9f-33ce-42c2-9269-45904250d38b")
+	)
+	(fp_line
+		(start -0.93 0.459999)
+		(end -0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "464c9fa1-7d1d-4ef2-bacd-e9e4ae6339f7")
+	)
+	(fp_line
+		(start 0.93 -0.46)
+		(end 0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1f7cad38-4ac6-4561-b3d0-f4b530ee9d52")
+	)
+	(fp_line
+		(start 0.93 0.459999)
+		(end -0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ff7edfba-3b99-48ee-98cb-2284f7970002")
+	)
+	(pad "1" smd rect
+		(at -0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "da966918-b40d-4758-99e5-5352ffec54f5")
+	)
+	(pad "2" smd rect
+		(at 0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "a020b80b-5021-45cd-bac5-521a648275f9")
+	)
+	(embedded_fonts no)
+)

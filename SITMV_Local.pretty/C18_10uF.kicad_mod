@@ -1,0 +1,110 @@
+(footprint "C18_10uF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C18"
+		(at 2.92 0 90)
+		(layer "F.SilkS")
+		(uuid "8d3e1cf1-de67-4cc4-906a-8524e589410b")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "10uF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "640c6347-de00-4e09-9577-928624b19423")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b9ea1b24-7ad6-429a-961e-7eb1e5ea33dd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4183f097-b59d-44ce-b6a8-fc7aca37a607")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -1.600001 -0.775)
+		(end 1.6 -0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a0b384eb-e471-4bb5-ad19-9944a75b8871")
+	)
+	(fp_line
+		(start -1.600001 0.775)
+		(end -1.600001 -0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3ec3a44e-d82f-44d7-84b6-93b25f1c3d48")
+	)
+	(fp_line
+		(start 1.6 -0.775)
+		(end 1.6 0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "94f3218a-e51e-4f72-bcd8-ee52ae97066d")
+	)
+	(fp_line
+		(start 1.6 0.775)
+		(end -1.600001 0.775)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a1684c1c-b3ca-4c1a-8e60-8fc093e97e61")
+	)
+	(pad "1" smd rect
+		(at -0.95 0)
+		(size 1 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "30e539e5-9317-46d5-bdc7-c14fb18b52fc")
+	)
+	(pad "2" smd rect
+		(at 0.95 0)
+		(size 1 1.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "8adc8bae-3a43-4c4b-8331-9f4494c5275f")
+	)
+	(embedded_fonts no)
+)

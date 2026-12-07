@@ -1,0 +1,110 @@
+(footprint "C12_100nF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C12"
+		(at 0 -1.780001 0)
+		(layer "F.SilkS")
+		(uuid "22b93bc0-d6ad-4f9f-8008-f6d01d7fd370")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "100nF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "59e663ba-55cc-450c-b652-40c6602f0507")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "078efc10-9e75-4ef5-9f51-da09bb7b20b2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd437235-75aa-4bec-96bc-d105a9c7a2d4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.93 -0.46)
+		(end 0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "80cb6f39-4f0f-49a0-868b-47f3135b38e3")
+	)
+	(fp_line
+		(start -0.93 0.46)
+		(end -0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a9a84414-bc77-4302-8ac9-d895c5318a1f")
+	)
+	(fp_line
+		(start 0.93 -0.46)
+		(end 0.93 0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "40744fd9-a14b-406c-accc-79e8b1999433")
+	)
+	(fp_line
+		(start 0.93 0.46)
+		(end -0.93 0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9ed30abc-b310-4582-b035-2493565aef8f")
+	)
+	(pad "1" smd rect
+		(at -0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "6e771733-a601-4d66-8608-3d0df2dfcc68")
+	)
+	(pad "2" smd rect
+		(at 0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "346061f9-e06b-453a-b4ed-494fdcf86273")
+	)
+	(embedded_fonts no)
+)

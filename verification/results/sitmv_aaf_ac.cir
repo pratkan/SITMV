@@ -1,0 +1,16 @@
+* SITMV Differential Anti-Aliasing Filter (U2 VGA -> R1/R2 49.9R -> C2 1nF -> U1 24-bit ADC)
+Vdiff in_p in_n DC 0 AC 1
+R1 in_p adc_p 49.9
+R2 in_n adc_n 49.9
+C2 adc_p c2_mid 1n
+Rc2 c2_mid c2_l 0.04
+Lc2 c2_l adc_n 0.4n
+Radc adc_p adc_n 10Meg
+Cadc adc_p adc_n 4p
+.ac dec 200 1k 100Meg
+.control
+run
+wrdata verification/results/aaf_ac.txt vdb(adc_p,adc_n) vp(adc_p,adc_n)
+quit
+.endc
+.end

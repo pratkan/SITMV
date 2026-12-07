@@ -1,0 +1,20 @@
+* SITMV +3V3_DIG PDN Transient (U9 LDO -> C20 10uF + C14 10uF + C15 100nF -> U5 ESP32-S3 TX Burst)
+Vldo n_ldo 0 DC 3.30
+Rldo n_ldo n_rail 0.08
+Lldo n_rail n_c20 3n
+C20 n_c20 c20_r 6.5u
+Rc20 c20_r 0 0.015
+Ltrace n_c20 n_u5 6n
+C14 n_u5 c14_r 6.5u
+Rc14 c14_r 0 0.015
+C15 n_u5 c15_r 100n
+Rc15 c15_r 0 0.025
+Lc15 c15_r 0 0.45n
+Iesp n_u5 0 PULSE(0.045 0.380 2u 200n 200n 15u 40u)
+.tran 10n 25u
+.control
+run
+wrdata verification/results/pdn_tran.txt v(n_u5)
+quit
+.endc
+.end

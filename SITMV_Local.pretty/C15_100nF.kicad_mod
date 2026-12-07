@@ -1,0 +1,110 @@
+(footprint "C15_100nF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C15"
+		(at 0.4515 -3.42 0)
+		(layer "F.SilkS")
+		(uuid "cc650cd2-0a47-427e-96c1-505f27b6ec1e")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "100nF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bc0d7b72-e3fc-4cb4-98d7-b341c533fd13")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "481a6f76-62a3-439d-b112-dccad0628089")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "49c09429-7a63-4521-ae1c-121a0922776b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.775 -1.6)
+		(end 0.775 -1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ff29b132-d343-4d4f-9bef-d4e1478bd33f")
+	)
+	(fp_line
+		(start -0.775 1.6)
+		(end -0.775 -1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "024e8dd0-3e57-4862-942d-4048208a69ff")
+	)
+	(fp_line
+		(start 0.775 -1.6)
+		(end 0.775 1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9532a8c0-9965-49c2-a769-fbae03a79bc9")
+	)
+	(fp_line
+		(start 0.775 1.6)
+		(end -0.775 1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a4fcd34e-f32e-4c4c-b542-43565c376364")
+	)
+	(pad "1" smd rect
+		(at 0 -0.95)
+		(size 1.25 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "072318c7-2340-4ebf-b0dd-8bf03ffa6e52")
+	)
+	(pad "2" smd rect
+		(at 0 0.95)
+		(size 1.25 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "1c03ec3c-09cb-41ca-b645-1422cfb910f7")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,62 @@
+(footprint "FID2_FIDUCIAL_1MM"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "FID2"
+		(at 0 -2.45 0)
+		(layer "F.SilkS")
+		(uuid "f0bd2de0-db6f-47fe-b817-e438e753c4be")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "FIDUCIAL_1MM"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f90ec208-27b9-46a3-90ea-97f5e4755c5c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "633b7a8b-88f2-474f-af0a-f1d73bae4d8c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3e0658a2-3b2e-4e6c-a7cb-9ee9a8f13112")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.5)
+		(clearance 0.8)
+		(uuid "5155fcf2-f888-41f2-9895-e85aadfa1d73")
+	)
+	(embedded_fonts no)
+)

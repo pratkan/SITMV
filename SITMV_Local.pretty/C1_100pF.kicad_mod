@@ -1,0 +1,110 @@
+(footprint "C1_100pF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C1"
+		(at 0 -1.780001 0)
+		(layer "F.SilkS")
+		(uuid "df13340a-d740-42a9-b768-c1539760f743")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "100pF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1237ef25-bbf8-46a6-b15e-6ca5a7d98d48")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eac20847-2c9f-4b36-8c5f-d58f06403986")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e0f1244a-a397-40d4-aaee-f67c8bb65cc2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.93 -0.46)
+		(end 0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0b006f17-5918-4b91-9d52-55da63ccaaca")
+	)
+	(fp_line
+		(start -0.93 0.459999)
+		(end -0.93 -0.46)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fa57a4af-5049-4f49-8e12-d30e3706c515")
+	)
+	(fp_line
+		(start 0.93 -0.46)
+		(end 0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c6838ea3-ff67-4afe-9150-e1aa1bfac7e2")
+	)
+	(fp_line
+		(start 0.93 0.459999)
+		(end -0.93 0.459999)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ed3f1b38-7b6c-4d8f-96b7-aeedeca43aa1")
+	)
+	(pad "1" smd rect
+		(at -0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "4b415f1b-aa8b-46e4-8771-4792ee757286")
+	)
+	(pad "2" smd rect
+		(at 0.5 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "69b596c0-8aa0-46be-a951-dedf55f4aed4")
+	)
+	(embedded_fonts no)
+)

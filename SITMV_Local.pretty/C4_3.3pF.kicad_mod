@@ -1,0 +1,110 @@
+(footprint "C4_3.3pF"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "C4"
+		(at 0 2.249999 0)
+		(layer "F.SilkS")
+		(uuid "f11bcf6a-fa44-4573-8cf2-f30475f3b72e")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.14)
+			)
+		)
+	)
+	(property "Value" "3.3pF"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "34e6e086-1589-44dd-9e1a-9db79150aa2a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "81a56143-29eb-44d6-b4e8-a4f00e85e82d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "08678ef2-89fd-4f0d-9a77-36d63ea1ca46")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.460001 -0.93)
+		(end 0.46 -0.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "bcfb58cd-6958-4955-b7fb-71dc3fe84fe0")
+	)
+	(fp_line
+		(start -0.460001 0.93)
+		(end -0.460001 -0.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "6dfbdebf-452b-43aa-b115-3aab3d0c458d")
+	)
+	(fp_line
+		(start 0.46 -0.93)
+		(end 0.46 0.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "98b80c55-0328-43c2-aa80-ba6eb10cc1b4")
+	)
+	(fp_line
+		(start 0.46 0.93)
+		(end -0.460001 0.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c86dbe95-0209-4eb1-b57f-7cd8883c17f3")
+	)
+	(pad "1" smd rect
+		(at 0 -0.5)
+		(size 0.62 0.56)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "83831d05-3c63-47f7-853d-3258b8690782")
+	)
+	(pad "2" smd rect
+		(at 0 0.5)
+		(size 0.62 0.56)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(thermal_bridge_angle 45)
+		(uuid "941e522d-9068-4db1-8f2e-77efad837385")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SITMV_Local")(type "KiCad")(uri "${KIPRJMOD}/SITMV_Local.pretty")(options "")(descr "Local exported footprints"))
+)
