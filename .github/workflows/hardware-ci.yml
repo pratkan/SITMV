@@ -29,7 +29,7 @@ jobs:
 
       - name: KiCad 9 ERC & DRC Gate (Zero-Error Policy)
         run: |
-          mkdir -p dist/gerbers verification/results docs site
+          mkdir -p dist/gerbers verification/results docs site/layers
           kicad-cli sch erc --exit-code-violations --severity-error -o verification/results/erc.json SITMV.kicad_sch
           kicad-cli pcb drc --exit-code-violations --severity-error -o verification/results/drc.json SITMV.kicad_pcb
 
@@ -37,8 +37,10 @@ jobs:
         run: |
           kicad-cli pcb export gerbers --layers 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,Edge.Cuts' -o dist/gerbers/ SITMV.kicad_pcb
           kicad-cli pcb export drill -o dist/gerbers/ SITMV.kicad_pcb
-          kicad-cli pcb export svg --layers 'F.Cu,B.Cu,F.SilkS,Edge.Cuts' --page-size-mode 2 -o site/board_preview.svg SITMV.kicad_pcb || true
-          INTERACTIVE_HTML_BOM_NO_DISPLAY=1 xvfb-run -a generate_interactive_bom.py --no-browser --dark-mode --dest-dir site --name-format ibom SITMV.kicad_pcb || true
+          kicad-cli pcb export svg --layers 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.SilkS,Edge.Cuts' --mode-multi --page-size-mode 2 -o site/layers/ SITMV.kicad_pcb
+          kicad-cli pcb export svg --layers 'F.Cu,B.Cu,F.SilkS,Edge.Cuts' --page-size-mode 2 -o site/board_preview.svg SITMV.kicad_pcb
+          INTERACTIVE_HTML_BOM_NO_DISPLAY=1 xvfb-run -a python3 -m InteractiveHtmlBom.generate_interactive_bom --no-browser --dark-mode --dest-dir site --name-format ibom SITMV.kicad_pcb
+          test -f site/ibom.html
 
       - name: Extract Geometry, Run RF MC + Ngspice + Physics Audit
         run: |

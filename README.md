@@ -58,6 +58,7 @@ python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("si
 ## Live Git-Linked Interactive Twin & Proof Ledger
 
 - **Interactive PCB, BOM & WebCrypto Proof Explorer:** [https://pratkan.github.io/SITMV/](https://pratkan.github.io/SITMV/)
+- **Virtual Bring-Up Dossier (RF Trade Study, AAF & PDN Waveforms):** [https://pratkan.github.io/SITMV/dossier.html](https://pratkan.github.io/SITMV/dossier.html)
 - **Immutable Hardware Release (`v1.0.0`):** [github.com/pratkan/SITMV/releases/tag/v1.0.0](https://github.com/pratkan/SITMV/releases/tag/v1.0.0)
 - **Inspect Commit-Attached Rekor & Merkle Proofs in Git:**
   ```bash
