@@ -257,6 +257,7 @@ jobs:
           path: site
 
   deploy-interactive-twin:
+    if: github.ref == 'refs/heads/main'
     needs: dvpr-sigstore-keyless
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
