@@ -1,0 +1,17 @@
+{
+  "schema": "sitmv.git.proof.note.v1",
+  "git_sha": "b4fa57cf243061ceae91506329152d159b23de7e",
+  "git_ref": "refs/heads/main",
+  "pcb_sha256": "a1b833b79735a0256795f56979397cf7f20f14a5a2a8f70388202676459bd20e",
+  "sch_sha256": "0a49741b78819ee63b6d60105124522de1f8b21c0f49469afc30641733b09b42",
+  "merkle_root": "417ac02a48261c96c30e7bb5e7bc7cdb240ad823517044cab7bb1338a9118741",
+  "gates_passed": "5/5",
+  "rekor_log_index": "4289523801",
+  "rekor_integrated_utc": "2026-12-08T00:24:01+00:00",
+  "rekor_url": "https://search.sigstore.dev/?logIndex=4289523801",
+  "fulcio_workflow_san": "https://github.com/pratkan/SITMV/.github/workflows/hardware-ci.yml@refs/heads/main",
+  "fulcio_oidc_issuer": "https://token.actions.githubusercontent.com",
+  "interactive_twin_url": "https://pratkan.github.io/SITMV/",
+  "virtual_bringup_dossier_url": "https://pratkan.github.io/SITMV/dossier.html",
+  "manifest_sha256": "79afa1fc71727ba2f685afe2bb958286379c34bb1801814b45bcf52b6dc1dceb"
+}
