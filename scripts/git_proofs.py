@@ -12,7 +12,7 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
 def main() -> int:
     rev = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
     run(['git', 'fetch', 'origin', 'refs/notes/dvpr-proofs:refs/notes/dvpr-proofs'])
-    sha_p = run(['git', 'rev-parse', rev])
+    sha_p = run(['git', 'rev-parse', f'{rev}^{{commit}}'])
     if sha_p.returncode != 0:
         print(f'Unknown revision: {rev}')
         return 1
