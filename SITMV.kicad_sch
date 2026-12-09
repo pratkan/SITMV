@@ -15033,7 +15033,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6pF"
+		(property "Value" "4.7pF"
 			(at 60.96 81.28 0)
 			(effects
 				(font
@@ -16545,7 +16545,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2nH"
+		(property "Value" "7.5nH"
 			(at 60.96 490.22 0)
 			(effects
 				(font

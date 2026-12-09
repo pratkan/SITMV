@@ -36,6 +36,23 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS" (type "Top Silk Screen"))
+			(layer "F.Paste" (type "Top Solder Paste"))
+			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
+			(layer "F.Cu" (type "copper") (thickness 0.035))
+			(layer "dielectric 1" (type "core") (thickness 0.2104) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+			(layer "In1.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 2" (type "prepreg") (thickness 1.065) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+			(layer "In2.Cu" (type "copper") (thickness 0.0152))
+			(layer "dielectric 3" (type "core") (thickness 0.2104) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+			(layer "B.Cu" (type "copper") (thickness 0.035))
+			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
+			(layer "B.Paste" (type "Bottom Solder Paste"))
+			(layer "B.SilkS" (type "Bottom Silk Screen"))
+			(copper_finish "ENIG")
+			(dielectric_constraints yes)
+		)
 		(pad_to_mask_clearance 0)
 		(solder_mask_min_width 0.08)
 		(allow_soldermask_bridges_in_footprints no)
@@ -191,7 +208,7 @@
 	(footprint "SITMV_Local:C14_10uF"
 		(layer "F.Cu")
 		(uuid "0086514b-f526-4ce0-8e86-d768e8707955")
-		(at 107.03 31.79)
+		(at 110.40 34.60)
 		(property "Reference" "C14"
 			(at 0 -2.92 0)
 			(layer "F.SilkS")
@@ -807,7 +824,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2nH"
+		(property "Value" "7.5nH"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1866,7 +1883,7 @@
 	(footprint "SITMV_Local:C11_100nF"
 		(layer "F.Cu")
 		(uuid "48ab0a90-265a-46ec-80cc-8476ad3608c7")
-		(at 93.93 47.59)
+		(at 112.60 35.10)
 		(property "Reference" "C11"
 			(at 0 2.25 0)
 			(layer "F.SilkS")
@@ -2512,7 +2529,7 @@
 	(footprint "SITMV_Local:C10_100nF"
 		(layer "F.Cu")
 		(uuid "5adc9dab-7ccc-4ad8-b86e-fd2d36164912")
-		(at 95.73 37.49)
+		(at 112.60 34.10)
 		(property "Reference" "C10"
 			(at 0.56 1.78 0)
 			(layer "F.SilkS")
@@ -4680,7 +4697,7 @@
 				)
 			)
 		)
-		(property "Value" "5.6pF"
+		(property "Value" "4.7pF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4797,7 +4814,7 @@
 	(footprint "SITMV_Local:C15_100nF"
 		(layer "F.Cu")
 		(uuid "872376d5-7adb-452c-8c02-f74011541f7f")
-		(at 111.670166 30.763752)
+		(at 112.20 33.40)
 		(property "Reference" "C15"
 			(at 0.4515 -3.42 0)
 			(layer "F.SilkS")
@@ -17856,4 +17873,8 @@
 		)
 	)
 	(embedded_fonts no)
+	(segment (start 113.58 34.575) (end 112.00 33.80) (width 0.35) (layer "F.Cu") (net 6) (uuid "61c1bf7f-f5f7-4db3-bbdb-52ddbfc08a13"))
+	(segment (start 113.58 34.575) (end 112.00 35.40) (width 0.35) (layer "F.Cu") (net 6) (uuid "013f2749-25a1-430c-a0db-7c06959af212"))
+	(via (at 110.40 33.80) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "04f14561-7d4a-4908-aac7-f28c2e6602db"))
+	(via (at 110.40 35.40) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 1) (uuid "f85447f7-6a41-4ea4-a8a4-eb8f113026aa"))
 )

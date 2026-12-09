@@ -1,0 +1,11 @@
+{
+  "schema": "sitmv.dvpr.manifest.v1",
+  "version": "v1.2.0",
+  "git_sha": "6730d0086b379bfc20a7b42de8880c1b1b71e786",
+  "git_ref": "main",
+  "artifacts_sha256": {
+    "SITMV.kicad_pcb": "03dd8d16803cc6aac49d3a17d53a5561634bfa4285b49484da3bb07916779406",
+    "SITMV.kicad_sch": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
+    "physics_audit.json": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd"
+  }
+}

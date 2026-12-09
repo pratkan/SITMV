@@ -1,0 +1,243 @@
+import json
+import math
+import re
+from pathlib import Path
+
+
+def parse_sexp(text):
+    stack = [[]]
+    i, n = 0, len(text)
+    while i < n:
+        c = text[i]
+        if c in ' \t\r\n':
+            i += 1
+        elif c == '(':
+            node = []
+            stack[-1].append(node)
+            stack.append(node)
+            i += 1
+        elif c == ')':
+            if len(stack) > 1:
+                stack.pop()
+            i += 1
+        elif c == '"':
+            i += 1
+            buf = []
+            while i < n:
+                if text[i] == '\\' and i + 1 < n:
+                    buf.append(text[i + 1])
+                    i += 2
+                elif text[i] == '"':
+                    i += 1
+                    break
+                else:
+                    buf.append(text[i])
+                    i += 1
+            stack[-1].append(''.join(buf))
+        else:
+            j = i
+            while j < n and text[j] not in ' \t\r\n()':
+                j += 1
+            stack[-1].append(text[i:j])
+            i = j
+    return stack[0][0] if stack[0] else []
+
+
+def parse_si(val_str):
+    s = val_str.strip().replace(chr(181), 'u').replace(chr(956), 'u').replace(chr(937), 'Ohm')
+    tok = re.split(r'[\s/]+', s)[0] if s else ''
+    m = re.match(r'^([0-9]*\.?[0-9]+)([pnumkKMG]?)(?:[fFhHrR]|[oO][hH][mM]|[hH][zZ])?$', tok)
+    if m:
+        num, pfx = float(m.group(1)), m.group(2)
+    else:
+        m2 = re.match(r'^([0-9]+)([pnumkKMGRr])([0-9]+)$', tok)
+        if not m2:
+            return None
+        num = float(m2.group(1) + '.' + m2.group(3))
+        pfx = '' if m2.group(2) in ('R', 'r') else m2.group(2)
+    scale = {'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'm': 1e-3, '': 1.0, 'k': 1e3, 'K': 1e3, 'M': 1e6, 'G': 1e9}
+    return num * scale.get(pfx, 1.0)
+
+
+def child_map(node):
+    out = {}
+    for x in node[1:]:
+        if isinstance(x, list) and x:
+            out.setdefault(x[0], []).append(x)
+    return out
+
+def extract_schematic(sch_path):
+    visited, comps = set(), []
+    def walk(p):
+        rp = p.resolve()
+        if rp in visited or not rp.exists():
+            return
+        visited.add(rp)
+        tree = parse_sexp(rp.read_text(encoding='utf-8', errors='ignore'))
+        for item in tree[1:]:
+            if not isinstance(item, list) or not item:
+                continue
+            if item[0] == 'symbol':
+                props = {sub[1]: sub[2] for sub in item[1:] if isinstance(sub, list) and len(sub) >= 3 and sub[0] == 'property'}
+                ref = props.get('Reference', '')
+                if ref and not ref.startswith('#'):
+                    val = props.get('Value', '')
+                    comps.append({'ref': ref, 'value': val, 'value_si': parse_si(val), 'footprint': props.get('Footprint', ''), 'mpn': props.get('MPN', props.get('LCSC', props.get('PartNumber', ''))), 'sheet': rp.name})
+            elif item[0] == 'sheet':
+                for sub in item[1:]:
+                    if isinstance(sub, list) and len(sub) >= 3 and sub[0] == 'property' and sub[1] in ('Sheetfile', 'Sheet file'):
+                        walk(rp.parent / sub[2])
+    walk(sch_path)
+    comps.sort(key=lambda c: (re.sub(r'[0-9]+', '', c['ref']), int(re.sub(r'[^0-9]', '', c['ref']) or 0)))
+    return comps, [p.name for p in sorted(visited)]
+
+
+
+def infer_pkg(span_mm):
+    if span_mm is None:
+        return 'multi'
+    if span_mm < 0.70:
+        return '0201'
+    if span_mm < 1.25:
+        return '0402'
+    if span_mm < 1.85:
+        return '0603'
+    if span_mm < 2.55:
+        return '0805'
+    if span_mm < 3.60:
+        return '1206'
+    return 'large'
+
+
+def extract_pcb(pcb_path):
+    tree = parse_sexp(pcb_path.read_text(encoding='utf-8', errors='ignore'))
+    nets, layers, stackup, segs, vias, fps = {}, [], [], {}, {}, []
+    for item in tree[1:]:
+        if not isinstance(item, list) or not item:
+            continue
+        tag = item[0]
+        if tag == 'net' and len(item) >= 3:
+            nets[str(item[1])] = item[2]
+        elif tag == 'layers':
+            for ly in item[1:]:
+                if isinstance(ly, list) and len(ly) >= 3:
+                    layers.append({'id': ly[0], 'name': ly[1], 'type': ly[2]})
+        elif tag == 'setup':
+            for sub in item[1:]:
+                if isinstance(sub, list) and sub and sub[0] == 'stackup':
+                    for ly in sub[1:]:
+                        if isinstance(ly, list) and ly and ly[0] == 'layer':
+                            cm = child_map(ly)
+                            stackup.append({'name': ly[1] if len(ly) > 1 else '', 'type': cm['type'][0][1] if 'type' in cm else '', 'thickness_mm': float(cm['thickness'][0][1]) if 'thickness' in cm else None, 'epsilon_r': float(cm['epsilon_r'][0][1]) if 'epsilon_r' in cm else None})
+        elif tag == 'segment':
+            cm = child_map(item)
+            nid = str(cm['net'][0][1]) if 'net' in cm else '0'
+            w = float(cm['width'][0][1]) if 'width' in cm else 0.0
+            ly = cm['layer'][0][1] if 'layer' in cm else ''
+            x1, y1 = float(cm['start'][0][1]), float(cm['start'][0][2])
+            x2, y2 = float(cm['end'][0][1]), float(cm['end'][0][2])
+            st = segs.setdefault(nid, {'count': 0, 'len_mm': 0.0, 'widths_mm': set(), 'layers': set()})
+            st['count'] += 1
+            st['len_mm'] += math.hypot(x2 - x1, y2 - y1)
+            st['widths_mm'].add(round(w, 4))
+            st['layers'].add(ly)
+        elif tag == 'via':
+            cm = child_map(item)
+            nid = str(cm['net'][0][1]) if 'net' in cm else '0'
+            dr = float(cm['drill'][0][1]) if 'drill' in cm else 0.0
+            vt = vias.setdefault(nid, {'count': 0, 'drills_mm': set()})
+            vt['count'] += 1
+            vt['drills_mm'].add(round(dr, 4))
+        elif tag == 'footprint':
+            cm = child_map(item)
+            ref, val = '', ''
+            for pr in cm.get('property', []):
+                if len(pr) >= 3 and pr[1] == 'Reference':
+                    ref = pr[2]
+                elif len(pr) >= 3 and pr[1] == 'Value':
+                    val = pr[2]
+            for ft in cm.get('fp_text', []):
+                if len(ft) >= 3 and ft[1] == 'reference' and not ref:
+                    ref = ft[2]
+                elif len(ft) >= 3 and ft[1] == 'value' and not val:
+                    val = ft[2]
+            at = cm.get('at', [[None, '0', '0']])[0]
+            pad_nets, pad_pts, pin_xy = [], [], {}
+            fx, fy = float(at[1]), float(at[2])
+            for pd in cm.get('pad', []):
+                pcm = child_map(pd)
+                pn = pcm['net'][0][2] if 'net' in pcm and len(pcm['net'][0]) >= 3 else ''
+                pat = pcm.get('at', [[None, '0', '0']])[0]
+                px, py = float(pat[1]), float(pat[2])
+                if pn:
+                    pad_nets.append(pn)
+                    pin_xy[pn] = (round(fx + px, 3), round(fy + py, 3))
+                pad_pts.append((px, py))
+            span = round(math.hypot(pad_pts[1][0] - pad_pts[0][0], pad_pts[1][1] - pad_pts[0][1]), 3) if len(pad_pts) == 2 else None
+            fps.append({'ref': ref, 'value': val, 'footprint': item[1] if len(item) > 1 else '', 'layer': cm['layer'][0][1] if 'layer' in cm else '', 'x_mm': round(float(at[1]), 3), 'y_mm': round(float(at[2]), 3), 'pad_count': len(pad_pts), 'pad_span_mm': span, 'pkg_est': infer_pkg(span), 'nets': sorted(set(pad_nets)), 'pin_xy': pin_xy})
+    net_out = {}
+    for nid, name in nets.items():
+        if not name:
+            continue
+        s = segs.get(nid, {'count': 0, 'len_mm': 0.0, 'widths_mm': set(), 'layers': set()})
+        v = vias.get(nid, {'count': 0, 'drills_mm': set()})
+        net_out[name] = {'segments': s['count'], 'length_mm': round(s['len_mm'], 3), 'widths_mm': sorted(s['widths_mm']), 'layers': sorted(s['layers']), 'vias': v['count'], 'via_drills_mm': sorted(v['drills_mm'])}
+    return {'layers': layers, 'stackup': stackup, 'nets': net_out, 'footprints': fps}
+
+
+def build_subsystems(comps, pcb_data):
+    sch_map = {c['ref']: c for c in comps}
+    fp_map = {f['ref']: f for f in pcb_data['footprints']}
+    def dist(r1, r2, rail=None):
+        if r1 not in fp_map or r2 not in fp_map:
+            return None
+        ax, ay = fp_map[r2]['x_mm'], fp_map[r2]['y_mm']
+        if rail and rail in fp_map[r2].get('pin_xy', {}):
+            ax, ay = fp_map[r2]['pin_xy'][rail]
+        return round(math.hypot(fp_map[r1]['x_mm'] - ax, fp_map[r1]['y_mm'] - ay), 2)
+    rails = {}
+    rail_anchors = {'+3V3_DIG': 'U5', '+3V3_RF': 'U4', '+3V3_ANA': 'U1', '+5V_ANA': 'U2', '+5V_IN': 'U6'}
+    for rail, anchor in rail_anchors.items():
+        caps = []
+        for f in pcb_data['footprints']:
+            if f['ref'].startswith('C') and rail in f['nets']:
+                sc = sch_map.get(f['ref'], {})
+                caps.append({'ref': f['ref'], 'value': sc.get('value', f['value']), 'value_si': sc.get('value_si'), 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'dist_to_' + anchor + '_mm': dist(f['ref'], anchor, rail), 'nets': f['nets']})
+        rails[rail] = {'anchor': anchor, 'net_geom': pcb_data['nets'].get(rail, {}), 'capacitors': sorted(caps, key=lambda x: x['ref'])}
+    rf_refs = [f for f in pcb_data['footprints'] if any(n in ('SUBG_RF', 'SUBG_MATCH', 'RF_IN', 'RF_SW_OUT', 'RF_VGA_IN') for n in f['nets'])]
+    rf_chain = [{'ref': f['ref'], 'value': sch_map.get(f['ref'], {}).get('value', f['value']), 'value_si': sch_map.get(f['ref'], {}).get('value_si'), 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'nets': f['nets']} for f in sorted(rf_refs, key=lambda x: x['ref'])]
+    aaf_refs = [f for f in pcb_data['footprints'] if any(n.startswith(('VGA_OUT', 'ADC_AIN')) for n in f['nets'])]
+    aaf_chain = [{'ref': f['ref'], 'value': sch_map.get(f['ref'], {}).get('value', f['value']), 'value_si': sch_map.get(f['ref'], {}).get('value_si'), 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'nets': f['nets']} for f in sorted(aaf_refs, key=lambda x: x['ref'])]
+    return {'pdn_rails': rails, 'rf_chain': rf_chain, 'aaf_chain': aaf_chain}
+
+
+def main():
+    sch = Path('SITMV.kicad_sch')
+    pcb = Path('SITMV.kicad_pcb')
+    comps, sheets = extract_schematic(sch)
+    pcb_data = extract_pcb(pcb)
+    subs = build_subsystems(comps, pcb_data)
+    cu_layers = [l['name'] for l in pcb_data['layers'] if l['name'].endswith('.Cu')]
+    payload = {'schema': 'sitmv.cad.extracted.v2', 'schematic_files': sheets, 'pcb_file': pcb.as_posix(), 'copper_layers': cu_layers, 'stackup_defined_in_pcb': len(pcb_data['stackup']) > 0, 'components': comps, 'subsystems': subs, 'pcb': pcb_data}
+    out = Path('verification/results/cad_extracted_params.json')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2), encoding='utf-8')
+    print('Copper layers:', cu_layers, '| Explicit stackup in PCB:', payload['stackup_defined_in_pcb'])
+    print('=== RF CHAIN TOPOLOGY ===')
+    for x in subs['rf_chain']:
+        print(' ', x['ref'], '|', x['value'], '| pkg=' + str(x['pkg_est']), 'span=' + str(x['pad_span_mm']) + 'mm', '| nets=' + str(x['nets']))
+    print('=== AAF CHAIN TOPOLOGY ===')
+    for x in subs['aaf_chain']:
+        print(' ', x['ref'], '|', x['value'], '| pkg=' + str(x['pkg_est']), 'span=' + str(x['pad_span_mm']) + 'mm', '| nets=' + str(x['nets']))
+    print('=== PDN DECOUPLING TOPOLOGY ===')
+    for rail, info in subs['pdn_rails'].items():
+        tot_uf = round(sum((c['value_si'] or 0.0) for c in info['capacitors']) * 1e6, 2)
+        ng = info['net_geom']
+        print(' ', rail, '| total=' + str(tot_uf) + 'uF | trace=' + str(ng.get('length_mm', 0)) + 'mm w=' + str(ng.get('widths_mm', [])) + ' vias=' + str(ng.get('vias', 0)))
+        for c in info['capacitors']:
+            dk = 'dist_to_' + info['anchor'] + '_mm'
+            print('    -', c['ref'], c['value'], '| pkg=' + str(c['pkg_est']), 'span=' + str(c['pad_span_mm']) + 'mm', '| dist=' + str(c[dk]) + 'mm')
+
+
+if __name__ == '__main__':
+    main()
