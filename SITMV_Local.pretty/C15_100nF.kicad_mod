@@ -3,9 +3,10 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(property "Reference" "C15"
+	(property "Reference" "REF**"
 		(at 0.4515 -3.42 0)
 		(layer "F.SilkS")
+		(hide yes)
 		(uuid "cc650cd2-0a47-427e-96c1-505f27b6ec1e")
 		(effects
 			(font
@@ -91,20 +92,32 @@
 		(uuid "a4fcd34e-f32e-4c4c-b542-43565c376364")
 	)
 	(pad "1" smd rect
-		(at 0 -0.95)
-		(size 1.25 1)
+		(at 0 -0.5)
+		(size 0.6 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.02)
+		(zone_connect 2)
 		(thermal_bridge_angle 45)
 		(uuid "072318c7-2340-4ebf-b0dd-8bf03ffa6e52")
 	)
 	(pad "2" smd rect
-		(at 0 0.95)
-		(size 1.25 1)
+		(at 0 0.5)
+		(size 0.6 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.02)
 		(thermal_bridge_angle 45)
 		(uuid "1c03ec3c-09cb-41ca-b645-1422cfb910f7")
 	)
 	(embedded_fonts no)
+	(model "C:\\Program Files\\KiCad\\9.0\\share\\kicad\\3dmodels\\Capacitor_SMD.3dshapes\\C_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
 )

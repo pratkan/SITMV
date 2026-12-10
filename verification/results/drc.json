@@ -1,41 +1,10 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-10T08:53:37+0530",
+    "date": "2026-12-10T09:58:08+0530",
     "kicad_version": "9.0.2",
     "schematic_parity": [],
     "source": "SITMV.kicad_pcb",
     "unconnected_items": [],
-    "violations": [
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [+3V3_DIG] on F.Cu, length 1.0500 mm",
-                    "pos": {
-                        "x": 93.93,
-                        "y": 46.04
-                    },
-                    "uuid": "295d716c-7d00-47ac-8f87-aaacb16a7bd7"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Footprint 'C15_100nF' does not match copy in library 'SITMV_Local'.",
-            "items": [
-                {
-                    "description": "Footprint C15",
-                    "pos": {
-                        "x": 112.17,
-                        "y": 31.714
-                    },
-                    "uuid": "872376d5-7adb-452c-8c02-f74011541f7f"
-                }
-            ],
-            "severity": "warning",
-            "type": "lib_footprint_mismatch"
-        }
-    ]
+    "violations": []
 }
