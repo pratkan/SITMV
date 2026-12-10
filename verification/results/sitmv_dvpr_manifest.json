@@ -1,11 +1,19 @@
 {
-  "schema": "sitmv.dvpr.manifest.v1",
-  "version": "v1.2.0",
-  "git_sha": "6730d0086b379bfc20a7b42de8880c1b1b71e786",
-  "git_ref": "main",
+  "schema": "sitmv.hardware.release.v1",
+  "release_tag": "v1.2.0",
+  "gerber_archive": "sitmv-gerbers-v1.2.0.zip",
+  "timestamp_utc": "2026-12-10T02:21:52.586225+00:00",
+  "git_sha": "994d359ce8b715ecfdc135b4da0680b62d18828a",
+  "dvpr_bundle_file": "dvpr_bundle_dvpr_e6e3b06df0_ebaa5f.json",
   "artifacts_sha256": {
-    "SITMV.kicad_pcb": "03dd8d16803cc6aac49d3a17d53a5561634bfa4285b49484da3bb07916779406",
+    "SITMV.kicad_pcb": "e6e3b06df0972a8edf3f485a5dcc23bcaff7e0aaad924f56a0f6a653f9f56ec9",
     "SITMV.kicad_sch": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-    "physics_audit.json": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd"
+    "verification/results/sim_summary.json": "245f67b0cb8245e8f3c181d6036176044cd5869b7427b64e49ea14dd8186310a",
+    "verification/results/physics_audit.json": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd",
+    "verification/results/sim_waveforms.json": "391a7f7220f9a7d8e505c4fd74226b3bfec2e13f23f39f9c03e431cc4edfaca2",
+    "verification/results/drc.json": "227e8ab3c287c9a937aa986a0a0bc43e330038b80e68b6757db3cdb456978524",
+    "verification/results/drc.rpt": "34d40e5fdd3a023ebe9b84e23df80d01267e48d222ffb51739e55b6d9f40f557",
+    "verification/results/sitmv_dvpr_bundle.json": "83c2e179c409356a91a181d823fd5d4c63800ee061dcf5a14ac81ef4f51c49d4",
+    "verification/results/sitmv-gerbers-v1.2.0.zip": "3b74e9ec88ff9e47596d0ceea4016d49e7dfe761bbb0a00eecb712fb60cf96fd"
   }
 }

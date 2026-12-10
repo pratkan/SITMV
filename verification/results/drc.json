@@ -1,7 +1,59 @@
 ** Drc report for SITMV.kicad_pcb **
-** Created on 2026-12-10T05:36:48+0530 **
+** Created on 2026-12-10T07:05:38+0530 **
 
-** Found 0 DRC violations **
+** Found 13 DRC violations **
+[shorting_items]: Items shorting two nets (nets GND and unconnected-(U5-Pad2))
+    Local override; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(129.3100 mm, 31.7900 mm): Pad 2 [unconnected-(U5-Pad2)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(119.1500 mm, 31.7900 mm): Pad 10 [unconnected-(U5-Pad10)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(117.8800 mm, 31.7900 mm): Pad 11 [unconnected-(U5-Pad11)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(116.6100 mm, 31.7900 mm): Pad 12 [unconnected-(U5-Pad12)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(129.3100 mm, 31.7900 mm): Pad 2 [unconnected-(U5-Pad2)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(128.0400 mm, 31.7900 mm): Pad 3 [unconnected-(U5-Pad3)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(126.7700 mm, 31.7900 mm): Pad 4 [unconnected-(U5-Pad4)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(125.5000 mm, 31.7900 mm): Pad 5 [unconnected-(U5-Pad5)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(124.2300 mm, 31.7900 mm): Pad 6 [unconnected-(U5-Pad6)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(122.9600 mm, 31.7900 mm): Pad 7 [unconnected-(U5-Pad7)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(121.6900 mm, 31.7900 mm): Pad 8 [unconnected-(U5-Pad8)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(120.4200 mm, 31.7900 mm): Pad 9 [unconnected-(U5-Pad9)] of U5 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
+    @(115.3400 mm, 31.7900 mm): Pad 13 [unconnected-(U5-Pad13)] of U5 on F.Cu
 
 ** Found 0 unconnected pads **
 

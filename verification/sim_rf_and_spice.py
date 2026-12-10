@@ -221,7 +221,7 @@ if __name__ == "__main__":
     ng_aaf, ng_pdn = run_ngspice_decks()
     summary = {
         "rf_pi_current_12nH_into_50ohm": simulate_pi_mc(3.3, 12.0, 3.3, 50.0 + 0j, save_csv=False),
-        "rf_pi_tuned_8n2H_into_50ohm": simulate_pi_mc(5.6, 8.2, 5.6, 50.0 + 0j, save_csv=True),
+        "rf_pi_tuned_8n2H_into_50ohm": simulate_pi_mc(json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][1]["value_si"]*1e12, json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][5]["value_si"]*1e9, json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][2]["value_si"]*1e12, 50.0 + 0j, save_csv=True),
         "rf_pi_current_12nH_into_si4463_die": simulate_pi_mc(3.3, 12.0, 3.3, 38.0 - 22.0j, save_csv=False),
         "aaf_filter": solve_aaf_exact(),
         "pdn_esp32_burst": solve_pdn_transient_exact(),

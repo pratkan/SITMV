@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 import re
@@ -218,7 +219,7 @@ def main():
     pcb_data = extract_pcb(pcb)
     subs = build_subsystems(comps, pcb_data)
     cu_layers = [l['name'] for l in pcb_data['layers'] if l['name'].endswith('.Cu')]
-    payload = {'schema': 'sitmv.cad.extracted.v2', 'schematic_files': sheets, 'pcb_file': pcb.as_posix(), 'copper_layers': cu_layers, 'stackup_defined_in_pcb': len(pcb_data['stackup']) > 0, 'components': comps, 'subsystems': subs, 'pcb': pcb_data}
+    sch_sha=hashlib.sha256(sch.read_bytes()).hexdigest(); pcb_sha=hashlib.sha256(pcb.read_bytes()).hexdigest(); payload = {'schema': 'sitmv.cad.extracted.v2', 'schematic_sha256': sch_sha, 'pcb_sha256': pcb_sha, 'schematic_files': sheets, 'pcb_file': pcb.as_posix(), 'copper_layers': cu_layers, 'stackup_defined_in_pcb': len(pcb_data['stackup']) > 0, 'components': comps, 'subsystems': subs, 'pcb': pcb_data}
     out = Path('verification/results/cad_extracted_params.json')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2), encoding='utf-8')

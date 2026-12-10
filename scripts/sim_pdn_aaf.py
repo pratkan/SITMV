@@ -1,3 +1,4 @@
+from component_models import compute_thermal_coupling, derate_mlcc_vdc_temp
 import cmath, math, shutil, subprocess, tempfile
 from pathlib import Path
 
@@ -6,14 +7,14 @@ def derate_mlcc(cap):
     if val >= 1e-6:
         # Distant bulk C20 (>15mm) acts as controlled-ESR damper (0.22 Ohm trace+damping) against 5.6MHz MLCC anti-resonance
         esr_b = 0.22 if (cap.get('dist_to_U5_mm') or 0) > 15.0 else 0.012
-        fac, esr, esl = (0.58, esr_b, 0.85e-9) if pkg == '0805' else (0.45, esr_b, 0.65e-9)
+        t_brd = compute_thermal_coupling()["t_board_c"]; fac = derate_mlcc_vdc_temp(val, pkg, 3.3, t_brd); esr, esl = (esr_b, 0.85e-9) if pkg == '0805' else (esr_b, 0.65e-9)
     else:
-        fac, esr, esl = (0.85, 0.025, 0.85e-9) if pkg == '0805' else (0.80, 0.035, 0.45e-9)
+        t_brd = compute_thermal_coupling()["t_board_c"]; fac = derate_mlcc_vdc_temp(val, pkg, 3.3, t_brd); esr, esl = (0.025, 0.85e-9) if pkg == '0805' else (0.035, 0.45e-9)
     dist = cap.get('dist_to_U5_mm') or 15.0
     lmnt = 0.22e-9 + 0.25e-9*max(0.5, dist)  # 4L microstrip over In1.Cu GND (~0.25 nH/mm + dual-via 0.22 nH)
     return {'ref': cap['ref'], 'pkg': pkg, 'c_nom_uf': round(val*1e6,3), 'c_eff_uf': round(val*fac*1e6,3), 'c_eff_f': val*fac, 'esr_ohm': esr, 'esl_total_nh': round((esl+lmnt)*1e9,2), 'esl_total_h': esl+lmnt, 'dist_mm': dist}
 
-def simulate_pdn(cad):
+def simulate_pdn(cad, require_ngspice=False):
     rail = cad['subsystems']['pdn_rails'].get('+3V3_DIG')
     if not rail or not rail['capacitors']:
         raise RuntimeError('FAIL-CLOSED: Missing +3V3_DIG PDN capacitors in CAD')
@@ -44,6 +45,7 @@ def simulate_pdn(cad):
                             tt = float(p[0])*1e6; t_us.append(round(tt,2)); v_mv.append(round(float(p[1])*1000.0,2)); i_ma.append(500.0 if 20.0<=tt<=140.0 else 50.0)
                     ng_ok = len(t_us) > 50
         except Exception: ng_ok = False
+    if require_ngspice and not ng_ok: raise RuntimeError('FAIL-CLOSED: ngspice required')
     if not ng_ok:
         ctot, rser = sum(c['c_eff_f'] for c in caps), r_ldo + r_tr
         esr_eq = 1.0/sum(1.0/c['esr_ohm'] for c in caps)
@@ -61,6 +63,9 @@ def simulate_aaf(cad):
     for r in ('R1','R2','R3','R4','C2','C3'):
         if r not in comps or comps[r]['value_si'] is None:
             raise RuntimeError('FAIL-CLOSED: Missing AAF part in KiCad schematic: ' + r)
+    fp_map = {f['ref']: set(f.get('nets', [])) for f in cad['pcb']['footprints']}
+    for ref, req in {'R1':{'VGA_OUT0P','ADC_AIN0P'},'R2':{'VGA_OUT0N','ADC_AIN0N'},'C2':{'ADC_AIN0P','ADC_AIN0N'}}.items():
+        if not req.issubset(fp_map.get(ref, set())): raise RuntimeError(f'FAIL-CLOSED: AAF topology mismatch on {ref}')
     rdiff, c2, esl, esr, cadc = comps['R1']['value_si']+comps['R2']['value_si'], comps['C2']['value_si'], 0.45e-9, 0.08, 5.0e-12
     nets = cad['pcb']['nets']
     skew = round(abs(nets.get('ADC_AIN0P',{}).get('length_mm',0.0) - nets.get('ADC_AIN0N',{}).get('length_mm',0.0)), 3)

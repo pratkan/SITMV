@@ -1,0 +1,236 @@
+name: SITMV Immutable-Safe Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_tag:
+        description: "Base SemVer tag (e.g. v1.2.0); auto-bumps patch if already published"
+        required: false
+        default: "v1.2.0"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: "sitmv-release-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build, Stamp, Sign & Publish Immutable-Safe Release
+    runs-on: ubuntu-latest
+    env:
+      BASE_TAG: ${{ inputs.base_tag || 'v1.2.0' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve unused tag (auto-bump patch if published)
+        id: resolve_tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BASE_TAG: ${{ env.BASE_TAG }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          base_tag = os.environ.get("BASE_TAG", "v1.2.0").strip()
+
+          def get_release(tag: str) -> dict | None:
+              proc = subprocess.run(
+                  ["gh", "api", f"repos/{repo}/releases/tags/{tag}"],
+                  text=True,
+                  capture_output=True,
+              )
+              if proc.returncode == 0:
+                  return json.loads(proc.stdout)
+              return None
+
+          def tag_exists_in_git(tag: str) -> bool:
+              proc = subprocess.run(
+                  ["git", "rev-parse", "--verify", f"refs/tags/{tag}"],
+                  text=True,
+                  capture_output=True,
+              )
+              return proc.returncode == 0
+
+          def bump_patch(tag: str) -> str:
+              m = re.fullmatch(r"^(v?)(\d+)\.(\d+)\.(\d+)([-.+].*)?$", tag)
+              if not m:
+                  raise ValueError(f"Cannot auto-bump non-SemVer tag '{tag}'. Pass a new SemVer base_tag.")
+              prefix, major, minor, patch, suffix = m.groups()
+              suffix = suffix or ""
+              return f"{prefix}{major}.{minor}.{int(patch) + 1}{suffix}"
+
+          candidate = base_tag
+          reuse_draft = False
+
+          for _ in range(100):
+              rel = get_release(candidate)
+              if rel is None and not tag_exists_in_git(candidate):
+                  break
+              if rel is not None and bool(rel.get("draft")) and not bool(rel.get("immutable")):
+                  reuse_draft = True
+                  break
+              next_tag = bump_patch(candidate)
+              print(f"[BUMP] '{candidate}' already exists/published -> trying '{next_tag}'")
+              candidate = next_tag
+          else:
+              raise RuntimeError(f"Exceeded 100 automatic patch bumps starting from '{base_tag}'")
+
+          zip_path = Path("verification/results") / f"sitmv-gerbers-{candidate}.zip"
+          print(f"[INFO] Resolved tag : {candidate} (reuse_draft={reuse_draft})")
+          print(f"[INFO] Target zip   : {zip_path}")
+
+          for env_file_var in ("GITHUB_OUTPUT", "GITHUB_ENV"):
+              env_path = os.environ.get(env_file_var)
+              if env_path:
+                  with open(env_path, "a", encoding="utf-8") as fh:
+                      if env_file_var == "GITHUB_OUTPUT":
+                          fh.write(f"release_tag={candidate}\n")
+                          fh.write(f"reuse_draft={str(reuse_draft).lower()}\n")
+                          fh.write(f"gerber_zip={zip_path}\n")
+                      else:
+                          fh.write(f"RESOLVED_RELEASE_TAG={candidate}\n")
+                          fh.write(f"REUSE_DRAFT={str(reuse_draft).lower()}\n")
+                          fh.write(f"GERBER_ZIP_PATH={zip_path}\n")
+          PY
+
+      - name: Generate / stage SITMV release artifacts with resolved tag
+        run: |
+          mkdir -p verification/results
+          # Keep your existing build / bundle generation commands here.
+          # If your build script wrote a fixed-version zip, normalize its name to "$GERBER_ZIP_PATH":
+          if [ ! -f "$GERBER_ZIP_PATH" ]; then
+            legacy_zip="$(ls verification/results/sitmv-gerbers-*.zip 2>/dev/null | head -n 1 || true)"
+            if [ -n "$legacy_zip" ] && [ -f "$legacy_zip" ]; then
+              cp "$legacy_zip" "$GERBER_ZIP_PATH"
+              echo "[INFO] Staged '$legacy_zip' -> '$GERBER_ZIP_PATH'"
+            fi
+          fi
+
+      - name: Stamp resolved release tag into manifest and bundle JSON before signing
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          tag = os.environ["RESOLVED_RELEASE_TAG"]
+          zip_name = Path(os.environ["GERBER_ZIP_PATH"]).name
+
+          json_targets = [
+              Path("verification/results/sitmv_dvpr_manifest.json"),
+              Path("verification/results/sitmv_dvpr_bundle.json"),
+          ]
+
+          for path in json_targets:
+              if not path.exists():
+                  raise FileNotFoundError(f"Expected JSON artifact missing before stamping: {path}")
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(data, dict):
+                  data = {"payload": data}
+              data["release_tag"] = tag
+              data["gerber_archive"] = zip_name
+              path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+              print(f"[OK] Stamped release_tag='{tag}' and gerber_archive='{zip_name}' into {path}")
+          PY
+
+      - name: Sign stamped release artifacts
+        run: |
+          # Place your signing step here (for example cosign sign-blob) so signatures
+          # cover the updated sitmv_dvpr_manifest.json and sitmv_dvpr_bundle.json.
+          test -f verification/results/sitmv_dvpr_manifest.json.sigstore.json
+
+      - name: Upload release artifacts via draft and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TARGET_TAG: ${{ steps.resolve_tag.outputs.release_tag }}
+          REUSE_DRAFT: ${{ steps.resolve_tag.outputs.reuse_draft }}
+          GERBER_ZIP: ${{ steps.resolve_tag.outputs.gerber_zip }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          target_tag = os.environ["TARGET_TAG"]
+          reuse_draft = os.environ.get("REUSE_DRAFT", "false").lower() == "true"
+          gerber_zip = Path(os.environ["GERBER_ZIP"])
+
+          assets = [
+              gerber_zip,
+              Path("verification/results/sitmv_dvpr_bundle.json"),
+              Path("verification/results/sitmv_dvpr_manifest.json"),
+              Path("verification/results/sitmv_dvpr_manifest.json.sigstore.json"),
+          ]
+
+          missing = [str(p) for p in assets if not p.exists()]
+          if missing:
+              raise FileNotFoundError(f"Missing release artifacts before upload: {missing}")
+
+          def run_gh(args: list[str]) -> subprocess.CompletedProcess:
+              return subprocess.run(["gh", *args], check=True, text=True, capture_output=True)
+
+          def get_release(tag: str) -> dict | None:
+              proc = subprocess.run(
+                  ["gh", "api", f"repos/{repo}/releases/tags/{tag}"],
+                  text=True,
+                  capture_output=True,
+              )
+              if proc.returncode == 0:
+                  return json.loads(proc.stdout)
+              return None
+
+          if not reuse_draft:
+              run_gh([
+                  "release", "create", target_tag,
+                  "--repo", repo,
+                  "--draft",
+                  "--title", f"SITMV {target_tag}",
+                  "--notes", f"Automated release bundle for {target_tag} (archive: {gerber_zip.name})",
+              ])
+
+          rel_now = get_release(target_tag) or {}
+          is_draft = bool(rel_now.get("draft", True))
+          is_immutable = bool(rel_now.get("immutable", False))
+          existing_names = {a.get("name") for a in rel_now.get("assets", [])}
+
+          for asset in assets:
+              if asset.name in existing_names:
+                  if is_draft and not is_immutable:
+                      run_gh(["release", "upload", target_tag, str(asset), "--clobber", "--repo", repo])
+                      print(f"[OK] Replaced draft asset: {asset.name}")
+                  else:
+                      raise RuntimeError(
+                          f"Asset '{asset.name}' already exists on non-draft/immutable release '{target_tag}'"
+                      )
+              else:
+                  run_gh(["release", "upload", target_tag, str(asset), "--repo", repo])
+                  print(f"[OK] Uploaded asset: {asset.name}")
+
+          run_gh(["release", "edit", target_tag, "--repo", repo, "--draft=false"])
+          print(f"[OK] Published release {target_tag} with {len(assets)} assets.")
+          PY
+
+      - name: Summary
+        run: |
+          echo "Published tag -> ${{ steps.resolve_tag.outputs.release_tag }}"
+          echo "Gerber zip    -> ${{ steps.resolve_tag.outputs.gerber_zip }}"

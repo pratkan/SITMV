@@ -49,7 +49,7 @@ jobs:
           fi
           python3 verification/sim_rf_and_spice.py
           python3 verification/verify_design.py
-          python3 scripts/generate_sim_waveforms.py
+          python3 scripts/generate_sim_waveforms.py --require-ngspice
 
       - name: Upload Hardware Verification Artifacts
         if: always()

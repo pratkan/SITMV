@@ -1,3 +1,4 @@
+from component_models import get_s2p_abcd
 import cmath, math, random
 
 C0 = 299792458.0
@@ -41,8 +42,19 @@ def s_params(f_hz, c4, l1, c5, lrf, wrf, lm, wm, h, er, zl, z0=50.0, par=True):
     t1, _ = abcd_line(f_hz, lrf, wrf, h, er) if (par and lrf>0) else ([[1+0j,0j],[0j,1+0j]], 50.0)
     t2, _ = abcd_line(f_hz, lm, wm, h, er) if (par and lm>0) else ([[1+0j,0j],[0j,1+0j]], 50.0)
     w = 2.0*math.pi*f_hz
-    y1, z_l, y2 = (y_cap0402(f_hz, c4), z_ind0402(f_hz, l1), y_cap0402(f_hz, c5)) if par else (complex(0, w*c4), complex(w*l1/45.0, w*l1), complex(0, w*c5))
-    m = mmul(mmul(mmul(mmul(t1, [[1+0j,0j],[y1,1+0j]]), [[1+0j,z_l],[0j,1+0j]]), [[1+0j,0j],[y2,1+0j]]), t2)
+    m_c4 = get_s2p_abcd("C", c4, f_hz) if par else None
+    m_l1 = get_s2p_abcd("L", l1, f_hz) if par else None
+    m_c5 = get_s2p_abcd("C", c5, f_hz) if par else None
+    if m_c4 is None:
+        y1 = y_cap0402(f_hz, c4) if par else complex(0, w*c4)
+        m_c4 = [[1+0j,0j],[y1,1+0j]]
+    if m_l1 is None:
+        z_l = z_ind0402(f_hz, l1) if par else complex(w*l1/45.0, w*l1)
+        m_l1 = [[1+0j,z_l],[0j,1+0j]]
+    if m_c5 is None:
+        y2 = y_cap0402(f_hz, c5) if par else complex(0, w*c5)
+        m_c5 = [[1+0j,0j],[y2,1+0j]]
+    m = mmul(mmul(mmul(mmul(t1, m_c4), m_l1), m_c5), t2)
     A, B, C, D = m[0][0], m[0][1], m[1][0], m[1][1]
     gin = ((A*zl+B)/(C*zl+D) - z0)/((A*zl+B)/(C*zl+D) + z0)
     s21 = (2.0*math.sqrt(z0*max(zl.real, 1.0)))/(A*zl+B+C*z0*zl+D*z0)
@@ -54,6 +66,9 @@ def simulate_rf(cad):
         if r not in comps or comps[r]['value_si'] is None:
             raise RuntimeError('FAIL-CLOSED: Missing RF part in KiCad schematic: ' + r)
     c4, c5, l1 = comps['C4']['value_si'], comps['C5']['value_si'], comps['L1']['value_si']
+    fp_map = {f['ref']: set(f.get('nets', [])) for f in cad['pcb']['footprints']}
+    for ref, req in {'C4':{'SUBG_RF','GND'},'L1':{'SUBG_RF','SUBG_MATCH'},'C5':{'SUBG_MATCH','GND'}}.items():
+        if not req.issubset(fp_map.get(ref, set())): raise RuntimeError(f'FAIL-CLOSED: Topology mismatch on {ref}')
     nets = cad['pcb']['nets']
     if 'SUBG_RF' not in nets or 'SUBG_MATCH' not in nets:
         raise RuntimeError('FAIL-CLOSED: Missing SUBG_RF or SUBG_MATCH in KiCad PCB')

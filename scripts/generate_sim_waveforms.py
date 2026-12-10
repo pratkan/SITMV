@@ -12,9 +12,11 @@ def h256(p):
 
 def main():
     cad_p = Path('verification/results/cad_extracted_params.json')
-    if not cad_p.exists(): subprocess.run([sys.executable, 'scripts/extract_cad_physics.py'], check=True)
+    req_ng = '--require-ngspice' in sys.argv
+    subprocess.run([sys.executable, 'scripts/extract_cad_physics.py'], check=True)
     cad = json.loads(cad_p.read_text(encoding='utf-8'))
-    rf, pdn, aaf = simulate_rf(cad), simulate_pdn(cad), simulate_aaf(cad)
+    if cad.get('schematic_sha256') != h256('SITMV.kicad_sch') or cad.get('pcb_sha256') != h256('SITMV.kicad_pcb'): raise RuntimeError('FAIL-CLOSED: Stale CAD hash')
+    rf, pdn, aaf = simulate_rf(cad), simulate_pdn(cad, require_ngspice=req_ng), simulate_aaf(cad)
     bidx = [i for i, fm in enumerate(rf['freq_mhz']) if 865.0 <= fm <= 928.0]
     w50 = max(rf['curves']['v1_2_tuned_50ohm']['s11_db'][i] for i in bidx)
     wsi = max(rf['curves']['v1_2_tuned_si4463']['s11_db'][i] for i in bidx)
