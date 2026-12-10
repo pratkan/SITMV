@@ -801,8 +801,8 @@
       },
       {
         "ref": "C4",
-        "value": "4.7pF",
-        "value_si": 4.7e-12,
+        "value": "7.5pF",
+        "value_si": 7.5e-12,
         "pkg_est": "0402",
         "pad_span_mm": 1.0,
         "nets": [
@@ -812,8 +812,8 @@
       },
       {
         "ref": "C5",
-        "value": "5.6pF",
-        "value_si": 5.5999999999999996e-12,
+        "value": "7.5pF",
+        "value_si": 7.5e-12,
         "pkg_est": "0402",
         "pad_span_mm": 1.0,
         "nets": [
@@ -845,8 +845,8 @@
       },
       {
         "ref": "L1",
-        "value": "7.5nH",
-        "value_si": 7.500000000000001e-09,
+        "value": "4.7nH",
+        "value_si": 4.7e-09,
         "pkg_est": "0402",
         "pad_span_mm": 1.0,
         "nets": [

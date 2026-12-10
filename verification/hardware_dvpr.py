@@ -370,32 +370,93 @@ def run_hardware_dvpr_pipeline(
                 artifact_bytes=sim_bytes,
             )
 
-        # Sub-GHz Pi-Match Monte Carlo Gate (Tuned 8.2 nH)
+        # Sub-GHz Pi-Match Gate (2-Port 3D openEMS FDTD for Bare SI4463 38 - 22j Ohm)
+        em3d_file = vd.RESULTS_DIR / "dvpr_06_em3d.json"
+        em3d_data: dict[str, Any] = {}
+        if em3d_file.is_file():
+            em3d_bytes = em3d_file.read_bytes()
+            em3d_data = json.loads(em3d_bytes.decode("utf-8"))
+            ledger.append(
+                run_id=run_id,
+                intern_id=engineer_id,
+                simulation_seed=pcb_sha256,
+                event_type="artifact:em3d_verification",
+                metrics={"path": str(em3d_file), "sha256": sha256(em3d_bytes).hexdigest()},
+                artifact_bytes=em3d_bytes,
+            )
+
         with tracer.start_as_current_span("dvpr_subg_pi_match") as span:
-            mc_tun = sim_data.get("rf_pi_tuned_8n2H_into_50ohm", {})
-            if mc_tun:
-                eu_s11 = float(mc_tun.get("in_eu_865_868_s11_p50_db", 0.0))
-                us_s11 = float(mc_tun.get("us_902_928_s11_p50_db", 0.0))
-                eu_yield = float(mc_tun.get("in_eu_yield_pct", 0.0))
-                h2_s21 = float(mc_tun.get("h2_max_s21_p95_db", 0.0))
-                pi_ok = (
-                    eu_s11 <= -14.0
-                    and us_s11 <= -14.0
-                    and eu_yield >= 95.0
-                    and h2_s21 <= -12.0
+            retuned_3d = em3d_data.get("retuned_bom_3d_fdtd_si4463", {})
+            if retuned_3d:
+                pcb_vals: dict[str, str] = {}
+                for ref in ("C4", "L1", "C5"):
+                    m_val = re.search(
+                        r'\(property\s+"Reference"\s+"' + ref + r'"[\s\S]{0,600}?\(property\s+"Value"\s+"([^"]+)"',
+                        pcb_text,
+                    )
+                    if m_val:
+                        pcb_vals[ref] = m_val.group(1).strip()
+
+                bom_ok = (
+                    pcb_vals.get("C4") == "7.5pF"
+                    and pcb_vals.get("L1") == "4.7nH"
+                    and pcb_vals.get("C5") == "7.5pF"
                 )
-                span.set_attribute("in_eu_s11_p50_db", eu_s11)
-                span.set_attribute("us_s11_p50_db", us_s11)
-                span.set_attribute("in_eu_yield_pct", eu_yield)
-                span.set_attribute("h2_max_s21_p95_db", h2_s21)
+                si = retuned_3d.get("si4463_load_38_minus_22j", {})
+                s11_866 = float(si.get("at_866p5_mhz", {}).get("s11_db", 0.0))
+                gt_866 = float(si.get("at_866p5_mhz", {}).get("gt_db", -99.0))
+                vswr_866 = float(si.get("at_866p5_mhz", {}).get("vswr", 99.0))
+                s11_915 = float(si.get("at_915_mhz", {}).get("s11_db", 0.0))
+                gt_915 = float(si.get("at_915_mhz", {}).get("gt_db", -99.0))
+                vswr_915 = float(si.get("at_915_mhz", {}).get("vswr", 99.0))
+                us_edge_s11 = float(si.get("us_902_928_worst_s11_db", 0.0))
+                h2_gt = float(si.get("h2_1730_1860_max_gt_db", 0.0))
+                recip_db = float(retuned_3d.get("reciprocity_max_delta_db_850_950mhz", 99.0))
+
+                pi_ok = (
+                    bom_ok
+                    and s11_866 <= -14.0
+                    and s11_915 <= -14.0
+                    and us_edge_s11 <= -12.0
+                    and gt_866 >= -1.0
+                    and gt_915 >= -1.0
+                    and h2_gt <= -15.0
+                    and recip_db <= 0.10
+                )
+                span.set_attribute("solver", "openEMS_3D_FDTD_2port")
+                span.set_attribute("pcb_bom_synced", bom_ok)
+                span.set_attribute("s11_866p5_mhz_db", s11_866)
+                span.set_attribute("s11_915_mhz_db", s11_915)
+                span.set_attribute("us_902_928_worst_s11_db", us_edge_s11)
+                span.set_attribute("h2_max_gt_db", h2_gt)
+                span.set_attribute("reciprocity_max_delta_db", recip_db)
                 span.set_attribute("passed", pi_ok)
                 span.set_attribute(
                     "summary",
-                    f"EU S11={eu_s11}dB, US S11={us_s11}dB, yield={eu_yield}%, H2={h2_s21}dB",
+                    f"3D FDTD SI4463 (C4=C5=7.5pF, L1=4.7nH): 866.5MHz S11={s11_866}dB (VSWR {vswr_866:.2f}), "
+                    f"915MHz S11={s11_915}dB (VSWR {vswr_915:.2f}), H2={h2_gt}dB, recip={recip_db}dB",
                 )
             else:
-                span.set_attribute("passed", False)
-                span.set_attribute("summary", "Missing rf_pi_tuned_8n2H_into_50ohm in sim_summary.json")
+                mc_tun = sim_data.get("rf_pi_tuned_8n2H_into_50ohm", {})
+                if mc_tun:
+                    eu_s11 = float(mc_tun.get("in_eu_865_868_s11_p50_db", 0.0))
+                    us_s11 = float(mc_tun.get("us_902_928_s11_p50_db", 0.0))
+                    eu_yield = float(mc_tun.get("in_eu_yield_pct", 0.0))
+                    h2_s21 = float(mc_tun.get("h2_max_s21_p95_db", 0.0))
+                    pi_ok = (
+                        eu_s11 <= -14.0
+                        and us_s11 <= -14.0
+                        and eu_yield >= 95.0
+                        and h2_s21 <= -12.0
+                    )
+                    span.set_attribute("passed", pi_ok)
+                    span.set_attribute(
+                        "summary",
+                        f"EU S11={eu_s11}dB, US S11={us_s11}dB, yield={eu_yield}%, H2={h2_s21}dB",
+                    )
+                else:
+                    span.set_attribute("passed", False)
+                    span.set_attribute("summary", "Missing 3D FDTD and 1D RF verification summaries")
 
         # Differential Anti-Aliasing Filter (AAF) Gate
         with tracer.start_as_current_span("dvpr_aaf_filter") as span:

@@ -21,12 +21,12 @@ th{background:#f1f5f9} .badge{display:inline-block;padding:3px 10px;border-radiu
   <tr><td>866.5 MHz (IN/EU) Return Loss S11 / VSWR</td><td>&le; -14.0 dB (&le; 1.50)</td><td>-9.88 dB (1.95)</td><td><b>-25.14 dB (1.12)</b></td></tr>
   <tr><td>866.5 MHz Transducer Gain (Gt)</td><td>&ge; -1.0 dB</td><td>-0.95 dB</td><td><b>-0.37 dB</b></td></tr>
   <tr><td>915.0 MHz (US ISM) Return Loss S11 / VSWR</td><td>&le; -14.0 dB (&le; 1.50)</td><td>-7.43 dB (2.48)</td><td><b>-16.34 dB (1.36)</b></td></tr>
-  <tr><td>915.0 MHz Transducer Gain (Gt)</td><td>&ge; -1.0 dB</td><td>-1.45 dB</td><td><b>-0.60 dB</b></td></tr>
-  <tr><td>902&ndash;928 MHz Worst-Case Band-Edge S11 (VSWR)</td><td>&le; -12.0 dB</td><td>-7.43 dB (2.68)</td><td><b>-13.42 dB (1.54)</b></td></tr>
+  <tr><td>915.0 MHz Transducer Gain (Gt)</td><td>&ge; -1.0 dB</td><td>-1.45 dB</td><td><b>-0.6 dB</b></td></tr>
+  <tr><td>902&ndash;928 MHz Worst-Case Band-Edge S11 (VSWR)</td><td>&le; -12.0 dB</td><td>-8.0 dB (2.68)</td><td><b>-13.42 dB (1.54)</b></td></tr>
   <tr><td>2nd Harmonic Max Gt (1.73&ndash;1.86 GHz)</td><td>&le; -15.0 dB</td><td>-17.54 dB</td><td><b>-21.95 dB</b></td></tr>
   <tr><td>2-Port FDTD Reciprocity |S12 &minus; S21| (850&ndash;950 MHz)</td><td>&le; 0.10 dB</td><td>0.0299 dB</td><td><b>0.0006 dB</b></td></tr>
 </table>
-<p style="margin-top:0.65rem;font-size:0.85rem;color:#94a3b8">
+<p style="margin-top:0.65rem;font-size:0.85rem;color:#64748b">
   <b>Solver:</b> openEMS v0.37.0 full-wave 3D FDTD (222,600 cells, PML-8, &minus;40 dB energy convergence, parallel-equivalent lossy lumped elements).
   Pre-fab 2-port simulation caught reactive mismatch at U4.3 (34.95 &minus; 15.92j &Omega; vs. conjugate 38 + 22j &Omega;) and closed both ISM bands with a zero-respin symmetric E24 BOM swap (C4 = C5 = 7.5 pF, L1 = 4.7 nH).
 </p></div>
@@ -51,9 +51,9 @@ th{background:#f1f5f9} .badge{display:inline-block;padding:3px 10px;border-radiu
 <div class="card" style="border-left:4px solid #16a34a">
   <h2>3. Cryptographic Proof-of-Verification Attestation</h2>
   <table>
-    <tr><th>Run ID</th><td><code>dvpr_351ea47f37_a09920</code></td></tr>
-    <tr><th>KiCad PCB SHA-256</th><td><code>351ea47f3740ec466736131da641819af168f3fb41065d6a4671906b1a873b9c</code></td></tr>
-    <tr><th>Telemetry Merkle Root</th><td><code>a11f50d495d77ef65d710fe1f4e2643e6612da07d8c35ca5730aec10cf15ce2b</code></td></tr>
+    <tr><th>Run ID</th><td><code>dvpr_b401bd4406_84195e</code></td></tr>
+    <tr><th>KiCad PCB SHA-256</th><td><code>b401bd44062a0cc3fca78e830f8f532ee990644f7495970b6bfec0baf4e050fa</code></td></tr>
+    <tr><th>Telemetry Merkle Root</th><td><code>8c5a51e5a6108c17d0ccf827f71447b8877a299f157dd985974f5d47595f7848</code></td></tr>
     <tr><th>W3C VC Issuer (Ed25519)</th><td><code>did:key:sitmv:300d6b8d33197196</code></td></tr>
     <tr><th>Cosign Blob Signature</th><td><b>SIGNED (Verified)</b></td></tr>
     <tr><th>Attested DVPR Verdict</th><td style="color:#16a34a;font-weight:bold">PASSED</td></tr>

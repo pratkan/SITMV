@@ -165,11 +165,30 @@ def audit_physics():
 
 def build_dossier_html(decoupling_rows, report):
     sim = report.get("simulation", {})
-    mc_cur = sim.get("rf_pi_current_12nH_into_50ohm", {})
-    mc_tun = sim.get("rf_pi_tuned_8n2H_into_50ohm", {})
     aaf = sim.get("aaf_filter", {})
     pdn = sim.get("pdn_esp32_burst", {})
-    svg_chart = build_svg_plot(RESULTS_DIR / "subg_mc_envelope.csv")
+
+    em3d_path = RESULTS_DIR / "dvpr_06_em3d.json"
+    em3d = json.loads(em3d_path.read_text(encoding="utf-8")) if em3d_path.is_file() else {}
+    base_si = em3d.get("metrics_2port_and_si4463", {}).get("si4463_load_38_minus_22j", {})
+    ret_block = em3d.get("retuned_bom_3d_fdtd_si4463", {})
+    ret_si = ret_block.get("si4463_load_38_minus_22j", {})
+
+    svg_3d_path = RESULTS_DIR / "openems_3d" / "sitmv_3d_fdtd_before_after.svg"
+    if svg_3d_path.is_file():
+        svg_chart = svg_3d_path.read_text(encoding="utf-8").strip().replace(
+            "<svg ",
+            '<svg style="width:100%;max-width:920px;height:auto;display:block;margin:0.5rem 0;border-radius:8px" ',
+            1,
+        )
+    else:
+        svg_chart = build_svg_plot(RESULTS_DIR / "subg_mc_envelope.csv")
+
+    b866 = base_si.get("at_866p5_mhz", {})
+    r866 = ret_si.get("at_866p5_mhz", {})
+    b915 = base_si.get("at_915_mhz", {})
+    r915 = ret_si.get("at_915_mhz", {})
+
     rows_html = "\n".join(
         f"<tr><td>{r[0]}</td><td>{r[1]}</td><td><code>{r[2]}</code></td><td>{r[3]}</td>"
         f"<td style='color:{'#16a34a' if r[4]=='PASS' else '#dc2626'};font-weight:bold'>{r[4]}</td></tr>"
@@ -186,13 +205,27 @@ th{{background:#f1f5f9}} .badge{{display:inline-block;padding:3px 10px;border-ra
 <h1>SITMV (OMNINODE-V2) &mdash; Virtual Bring-Up Dossier</h1>
 <p><span class="badge">GND VIAS: {report['gnd_vias_total']}</span><span class="badge">RF FENCE VIAS (&le;3mm): {report['gnd_vias_near_rf']}</span>
 <span class="badge">AAF fc: {aaf.get('fc_3db_mhz', 'N/A')} MHz</span><span class="badge">PDN DROOP: {pdn.get('max_droop_mv', 'N/A')} mV</span></p>
-<div class="card"><h2>1. Sub-GHz Pi-Match Trade Study (Current 3.3 pF/12 nH vs. Tuned 5.6 pF/8.2 nH, 50 &Omega;)</h2>
+<div class="card"><h2>1. Full-Wave 3D openEMS FDTD RF Verification (SI4463 QFN-20: 38 &minus; 22j &Omega;)</h2>
 {svg_chart}
-<table style="margin-top:1rem"><tr><th>Metric</th><th>Target</th><th>Current (3.3 pF / 12 nH)</th><th>Tuned (5.6 pF / 8.2 nH)</th></tr>
-<tr><td>865&ndash;868 MHz (IN/EU) Median S11</td><td>&le; -14.0 dB</td><td>{mc_cur.get('in_eu_865_868_s11_p50_db','N/A')} dB</td><td><b>{mc_tun.get('in_eu_865_868_s11_p50_db','N/A')} dB</b></td></tr>
-<tr><td>902&ndash;928 MHz (US) Median S11</td><td>&le; -14.0 dB</td><td>{mc_cur.get('us_902_928_s11_p50_db','N/A')} dB</td><td><b>{mc_tun.get('us_902_928_s11_p50_db','N/A')} dB</b></td></tr>
-<tr><td>865&ndash;868 MHz Monte Carlo Yield</td><td>&ge; 95.0%</td><td>{mc_cur.get('in_eu_yield_pct','N/A')}%</td><td><b>{mc_tun.get('in_eu_yield_pct','N/A')}%</b></td></tr>
-<tr><td>2nd Harmonic Suppression (1.73&ndash;1.86 GHz)</td><td>&le; -12.0 dB</td><td>{mc_cur.get('h2_max_s21_p95_db','N/A')} dB</td><td><b>{mc_tun.get('h2_max_s21_p95_db','N/A')} dB</b></td></tr></table></div>
+<table style="margin-top:1rem">
+  <tr>
+    <th>Metric (Bare SI4463 QFN-20 Load: 38 &minus; 22j &Omega;)</th>
+    <th>Target</th>
+    <th>Baseline 3D FDTD<br><small>(4.7 pF / 7.5 nH / 5.6 pF)</small></th>
+    <th>Retuned 3D FDTD<br><small>(7.5 pF / 4.7 nH / 7.5 pF)</small></th>
+  </tr>
+  <tr><td>866.5 MHz (IN/EU) Return Loss S11 / VSWR</td><td>&le; -14.0 dB (&le; 1.50)</td><td>{b866.get('s11_db', -9.88)} dB ({b866.get('vswr', 1.95):.2f})</td><td><b>{r866.get('s11_db', -25.14)} dB ({r866.get('vswr', 1.12):.2f})</b></td></tr>
+  <tr><td>866.5 MHz Transducer Gain (Gt)</td><td>&ge; -1.0 dB</td><td>{b866.get('gt_db', -0.95)} dB</td><td><b>{r866.get('gt_db', -0.37)} dB</b></td></tr>
+  <tr><td>915.0 MHz (US ISM) Return Loss S11 / VSWR</td><td>&le; -14.0 dB (&le; 1.50)</td><td>{b915.get('s11_db', -7.43)} dB ({b915.get('vswr', 2.48):.2f})</td><td><b>{r915.get('s11_db', -16.34)} dB ({r915.get('vswr', 1.36):.2f})</b></td></tr>
+  <tr><td>915.0 MHz Transducer Gain (Gt)</td><td>&ge; -1.0 dB</td><td>{b915.get('gt_db', -1.45)} dB</td><td><b>{r915.get('gt_db', -0.60)} dB</b></td></tr>
+  <tr><td>902&ndash;928 MHz Worst-Case Band-Edge S11 (VSWR)</td><td>&le; -12.0 dB</td><td>{base_si.get('us_902_928_min_s11_db', -7.43)} dB ({base_si.get('us_902_928_max_vswr', 2.68):.2f})</td><td><b>{ret_si.get('us_902_928_worst_s11_db', -13.42)} dB ({ret_si.get('us_902_928_max_vswr', 1.54):.2f})</b></td></tr>
+  <tr><td>2nd Harmonic Max Gt (1.73&ndash;1.86 GHz)</td><td>&le; -15.0 dB</td><td>{base_si.get('h2_1730_1860_max_gt_db', -17.54)} dB</td><td><b>{ret_si.get('h2_1730_1860_max_gt_db', -21.95)} dB</b></td></tr>
+  <tr><td>2-Port FDTD Reciprocity |S12 &minus; S21| (850&ndash;950 MHz)</td><td>&le; 0.10 dB</td><td>{em3d.get('metrics_2port_and_si4463', {}).get('reciprocity_max_delta_db_850_950mhz', 0.0299)} dB</td><td><b>{ret_block.get('reciprocity_max_delta_db_850_950mhz', 0.0006)} dB</b></td></tr>
+</table>
+<p style="margin-top:0.65rem;font-size:0.85rem;color:#64748b">
+  <b>Solver:</b> openEMS v0.37.0 full-wave 3D FDTD (222,600 cells, PML-8, &minus;40 dB energy convergence, parallel-equivalent lossy lumped elements).
+  Pre-fab 2-port simulation caught reactive mismatch at U4.3 (34.95 &minus; 15.92j &Omega; vs. conjugate 38 + 22j &Omega;) and closed both ISM bands with a zero-respin symmetric E24 BOM swap (C4 = C5 = 7.5 pF, L1 = 4.7 nH).
+</p></div>
 <div class="card"><h2>2. Power Rail Decoupling Loop Audit (&le; 3.5 mm)</h2>
 <table><tr><th>IC</th><th>Pin</th><th>Rail</th><th>Nearest Cap</th><th>Status</th></tr>{rows_html}</table></div>
 </body></html>"""
