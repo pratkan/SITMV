@@ -18,17 +18,17 @@
       }
     },
     "rf_pi_tuned_8n2H_into_50ohm": {
-      "in_eu_865_868_s11_p50_db": -15.52,
-      "us_902_928_s11_p50_db": -15.06,
-      "in_eu_yield_pct": 97.0,
-      "us_yield_pct": 85.0,
-      "in_eu_s21_p50_db": -0.56,
-      "us_s21_p50_db": -0.66,
-      "h2_max_s21_p95_db": -14.86,
+      "in_eu_865_868_s11_p50_db": -8.05,
+      "us_902_928_s11_p50_db": -11.22,
+      "in_eu_yield_pct": 0.0,
+      "us_yield_pct": 2.0,
+      "in_eu_s21_p50_db": -1.17,
+      "us_s21_p50_db": -0.96,
+      "h2_max_s21_p95_db": -19.04,
       "bom": {
-        "C4_pf": 4.7,
-        "L1_nh": 7.500000000000001,
-        "C5_pf": 5.6
+        "C4_pf": 7.5,
+        "L1_nh": 4.700000000000001,
+        "C5_pf": 7.5
       }
     },
     "rf_pi_current_12nH_into_si4463_die": {
@@ -61,14 +61,14 @@
       "pass": true
     },
     "pdn_esp32_burst": {
-      "v_nom_v": 3.2977,
-      "v_min_v": 3.2694,
-      "max_droop_mv": 28.25,
-      "max_z_pdn_mohm": 99.34,
-      "z_100mhz_mohm": 99.34,
+      "v_nom_v": 3.2975,
+      "v_min_v": 3.2682,
+      "max_droop_mv": 29.29,
+      "max_z_pdn_mohm": 83.55,
+      "z_100mhz_mohm": 83.55,
       "anti_res_mhz": 100.0,
-      "nominal_cap_uf": 69.4,
-      "derated_cap_uf": 35.98,
+      "nominal_cap_uf": 69.6,
+      "derated_cap_uf": 36.15,
       "cross_solver_max_err_pct": 0.049,
       "solver_backend": "ngspice.dll",
       "independent_cn_ref": {
