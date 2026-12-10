@@ -146,6 +146,8 @@ jobs:
               'dvpr_bundle_file': bundle_src.name,
               'artifacts_sha256': artifacts_map,
           }
+          if os.environ.get('GITHUB_REF', '').startswith('refs/tags/'):
+              manifest['release_tag'] = os.environ.get('GITHUB_REF_NAME', '')
           out = Path('verification/results/sitmv_dvpr_manifest.json')
           out.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
           PY
@@ -220,20 +222,13 @@ jobs:
           reuse_draft = False
           for _ in range(100):
               ex, rdata = rel_exists(tag)
-              tg_ex = subprocess.run(["git", "rev-parse", "--verify", f"refs/tags/{tag}"], capture_output=True).returncode == 0
-              if not ex and not tg_ex: break
-              if ex and rdata and bool(rdata.get("draft")) and not bool(rdata.get("immutable")): reuse_draft = True; break
+              if not ex: break
+              if rdata and bool(rdata.get("draft")) and not bool(rdata.get("immutable")): reuse_draft = True; break
               tag = bump_patch(tag)
-          if "gerber_zip" in locals() and gerber_zip is not None:
-              gz = Path(gerber_zip); target_gz = gz.parent / f"sitmv-gerbers-{tag}.zip"
-              if gz.exists() and gz != target_gz: shutil.copy2(gz, target_gz)
-              gerber_zip = target_gz
-          else:
-              gerber_zip = Path("verification/results") / f"sitmv-gerbers-{tag}.zip"
-          for jf in (Path("verification/results/sitmv_dvpr_manifest.json"), Path("verification/results/sitmv_dvpr_bundle.json")):
-              if jf.exists():
-                  js = json.loads(jf.read_text(encoding="utf-8"))
-                  if isinstance(js, dict): js["release_tag"] = tag; jf.write_text(json.dumps(js, indent=2) + "\n", encoding="utf-8")
+          target_gz = Path("verification/results") / f"sitmv-gerbers-{tag}.zip"
+          if gerber_zip.exists() and gerber_zip != target_gz:
+              shutil.copy2(gerber_zip, target_gz)
+          gerber_zip = target_gz
           pcb_sha = m.get('artifacts_sha256', {}).get('SITMV.kicad_pcb', '')
           merkle_root = vc_sub.get('merkleRoot', '')
           gates_passed = vc_sub.get('gatesPassed', '')
