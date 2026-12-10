@@ -1,0 +1,20 @@
+* SITMV AAF Differential Bode
+Vp inp 0 DC 0 AC 0.5
+Vn inn 0 DC 0 AC -0.5
+R1 inp midp 49.9000
+R2 inn midn 49.9000
+Lp midp ainp 4.018240e-09
+Ln midn ainn 4.049280e-09
+Cp ainp 0 2.878990e-12
+Cn ainn 0 2.885780e-12
+Radc ainp ainn 1e6
+Cadc ainp ainn 5.000000e-12
+Rc2 ainp c2a 0.0800
+Lc2 c2a c2b 4.500000e-10
+C2 c2b ainn 1.000000e-09
+.control
+set wr_singlescale
+ac dec 40 10k 200meg
+wrdata aaf_diff.txt vdb(ainp,ainn) vp(ainp,ainn)
+.endc
+.end

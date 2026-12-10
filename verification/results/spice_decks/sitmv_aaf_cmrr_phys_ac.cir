@@ -1,0 +1,30 @@
+* SITMV AAF Physical PCB + Active ADC/VGA Worst-Case CMRR
+Vcm vcm 0 DC 0 AC 1.0
+Rvp vcm drv_p 10.0
+Rvn vcm drv_n 12.0
+R1 drv_p midp 50.3990
+R2 drv_n midn 49.4010
+Lp midp c2p 4.018240e-09
+Ln midn c2n 4.049280e-09
+Cp c2p 0 3.378990e-12
+Cn c2n 0 2.885780e-12
+Rc2 c2p c2a 0.0800
+Lc2 c2a c2b 0.85e-9
+C2 c2b c2n 1.000000e-09
+Lstub_p c2p ainp 1.2e-9
+Lstub_n c2n ainn 1.8e-9
+Cpin_p ainp 0 2.0e-12
+Cpin_n ainn 0 2.6e-12
+Radc ainp ainn 1e6
+Cadc ainp ainn 5.000000e-12
+Ecm1 cm_h 0 ainp 0 0.5
+Ecm2 cm_buf cm_h ainn 0 0.5
+Ccm_f cm_buf cm_hp 1.59e-12
+Rcm_g cm_hp 0 1e3
+Eadc_cm ainp_eff ainp cm_hp 0 0.006
+.control
+set wr_singlescale
+ac dec 40 10k 200meg
+wrdata aaf_cm_phys.txt vdb(ainp_eff,ainn)
+.endc
+.end

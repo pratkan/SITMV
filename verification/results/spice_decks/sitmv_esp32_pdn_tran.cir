@@ -1,0 +1,41 @@
+* SITMV +3V3_DIG PDN Transient (Behavioral Closed-Loop LDO U9 + CAD Caps)
+Vsrc vsrc 0 DC 3.3
+Rldo_dc vsrc n_ldo1 0.02500
+Lldo_loop n_ldo1 n_ldo2 1.114085e-07
+Rldo_ol n_ldo1 n_ldo2 0.35000
+Rtr n_ldo2 n_tr 0.02560
+Ltr n_tr vdd 7.068147e-09
+Rmod vdd n_mod 0.04
+Lmod n_mod n_mod2 0.35e-9
+Cmod n_mod2 0 1.0e-6
+R0 vdd n0a 0.03200
+L0 n0a n0b 1.041200e-09
+C0 n0b 0 8.652820e-08
+R1 vdd n1a 0.03200
+L1 n1a n1b 1.032600e-09
+C1 n1b 0 8.652820e-08
+R2 vdd n2a 0.01500
+L2 n2a n2b 2.235200e-09
+C2 n2b 0 2.427135e-05
+R3 vdd n3a 0.03200
+L3 n3a n3b 1.411000e-09
+C3 n3b 0 8.652820e-08
+R4 vdd n4a 0.02500
+L4 n4a n4b 7.936000e-09
+C4 n4b 0 1.136106e-05
+R5 vdd n5a 0.03200
+L5 n5a n5b 5.021000e-09
+C5 n5b 0 8.652820e-08
+R6 vdd n6a 0.03200
+L6 n6a n6b 1.742000e-09
+C6 n6b 0 8.652820e-08
+R7 vdd n7a 0.03200
+L7 n7a n7b 2.009000e-09
+C7 n7b 0 8.652820e-08
+Iload vdd 0 PULSE(0.05 0.50 20u 1u 1u 120u 500u)
+.control
+set wr_singlescale
+tran 0.25u 250u
+wrdata pdn_tran.txt v(vdd)
+.endc
+.end

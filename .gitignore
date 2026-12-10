@@ -25,3 +25,10 @@ fp-info-cache
 dist/
 *.rpt
 verification/results/fab/
+
+# Transient openEMS time-domain dumps
+verification/results/openems_3d/et
+verification/results/openems_3d/ht
+verification/results/openems_3d/port_*
+verification/results/openems_3d/sitmv_rf_3d.xml
+verification/results/*_local.json

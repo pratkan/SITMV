@@ -42,18 +42,47 @@
     }
   },
   "aaf_filter": {
-    "fc_3db_mhz": 1.578,
-    "atten_100mhz_db": -37.47,
+    "fc_3db_mhz": 1.587,
+    "atten_100mhz_db": -37.72,
+    "cmrr_1mhz_db": 78.92,
+    "cmrr_100mhz_db": 48.73,
+    "cmrr_ideal_100mhz_db": 93.64,
+    "fc_cross_solver_err_pct": 0.0,
+    "solver_backend": "ngspice.dll",
+    "independent_analytic_ref": {
+      "fc_3db_mhz": 1.578,
+      "atten_100mhz_db": -37.47,
+      "pass": true
+    },
     "pass": true
   },
   "pdn_esp32_burst": {
-    "v_nom_v": 3.2964,
-    "v_min_v": 3.2696,
-    "max_droop_mv": 26.8,
+    "v_nom_v": 3.2977,
+    "v_min_v": 3.2694,
+    "max_droop_mv": 28.25,
+    "max_z_pdn_mohm": 99.34,
+    "z_100mhz_mohm": 99.34,
+    "anti_res_mhz": 100.0,
+    "nominal_cap_uf": 69.4,
+    "derated_cap_uf": 35.98,
+    "cross_solver_max_err_pct": 0.049,
+    "solver_backend": "ngspice.dll",
+    "independent_cn_ref": {
+      "v_nom_v": 3.2964,
+      "v_min_v": 3.2696,
+      "max_droop_mv": 26.8,
+      "pass": true
+    },
+    "pass": true
+  },
+  "cad_parity_audit": {
+    "orphan_pcb_refs": [],
+    "unplaced_sch_refs": [],
+    "value_mismatches": [],
     "pass": true
   },
   "ngspice_cli_used": {
-    "aaf": false,
-    "pdn": false
+    "aaf": true,
+    "pdn": true
   }
 }

@@ -1,0 +1,19 @@
+** Drc report for SITMV.kicad_pcb **
+** Created on 2026-12-10T15:59:38+0530 **
+
+** Found 3 DRC violations **
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(64.4800 mm, 43.3150 mm): Via [+5V_ANA] on F.Cu - B.Cu
+[lib_footprint_mismatch]: Footprint 'C10_100nF' does not match copy in library 'SITMV_Local'.
+    Local override; warning
+    @(111.3000 mm, 29.9000 mm): Footprint C24
+[lib_footprint_mismatch]: Footprint 'C10_100nF' does not match copy in library 'SITMV_Local'.
+    Local override; warning
+    @(111.3000 mm, 28.4000 mm): Footprint C25
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

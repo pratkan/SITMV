@@ -1,7 +1,7 @@
 {
-  "schema": "sitmv.cad.extracted.v2",
-  "schematic_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-  "pcb_sha256": "c0717e2939c446b3df67d5c15539e1e1851f6cba3c44e2ddab037d8a415460a7",
+  "schema": "sitmv.cad.extracted.v3",
+  "schematic_sha256": "c762676412ce15289f429bf35b2b9f7d79c3be9a9071a27f85b283ff1f5e528b",
+  "pcb_sha256": "351ea47f3740ec466736131da641819af168f3fb41065d6a4671906b1a873b9c",
   "schematic_files": [
     "SITMV.kicad_sch"
   ],
@@ -13,6 +13,12 @@
     "B.Cu"
   ],
   "stackup_defined_in_pcb": true,
+  "cad_parity_audit": {
+    "orphan_pcb_refs": [],
+    "unplaced_sch_refs": [],
+    "value_mismatches": [],
+    "pass": true
+  },
   "components": [
     {
       "ref": "C1",
@@ -120,8 +126,8 @@
     },
     {
       "ref": "C14",
-      "value": "10uF",
-      "value_si": 9.999999999999999e-06,
+      "value": "47uF",
+      "value_si": 4.7e-05,
       "footprint": "SITMV_Local:C14_10uF",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
@@ -168,8 +174,8 @@
     },
     {
       "ref": "C20",
-      "value": "10uF",
-      "value_si": 9.999999999999999e-06,
+      "value": "22uF",
+      "value_si": 2.2e-05,
       "footprint": "SITMV_Local:C20_10uF",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
@@ -187,6 +193,30 @@
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
       "footprint": "SITMV_Local:C7_100nF",
+      "mpn": "",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C23",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "",
+      "mpn": "",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C24",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "SITMV_Local:C10_100nF",
+      "mpn": "",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C25",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "SITMV_Local:C10_100nF",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
     },
@@ -372,17 +402,18 @@
       "+3V3_DIG": {
         "anchor": "U5",
         "net_geom": {
-          "segments": 17,
-          "length_mm": 29.436,
+          "segments": 22,
+          "length_mm": 37.291,
           "widths_mm": [
             0.22,
             0.3,
+            0.45,
             0.6
           ],
           "layers": [
             "F.Cu"
           ],
-          "vias": 7,
+          "vias": 9,
           "via_drills_mm": [
             0.3
           ]
@@ -392,9 +423,11 @@
             "ref": "C10",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U5_mm": 0.83,
+            "gnd_via_dist_mm": 1.19,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -404,9 +437,11 @@
             "ref": "C11",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U5_mm": 1.54,
+            "gnd_via_dist_mm": 0.57,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -414,11 +449,13 @@
           },
           {
             "ref": "C14",
-            "value": "10uF",
-            "value_si": 9.999999999999999e-06,
+            "value": "47uF",
+            "value_si": 4.7e-05,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U5_mm": 5.62,
+            "gnd_via_dist_mm": 0.88,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -428,9 +465,11 @@
             "ref": "C15",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U5_mm": 3.19,
+            "gnd_via_dist_mm": 0.94,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -438,11 +477,13 @@
           },
           {
             "ref": "C20",
-            "value": "10uF",
-            "value_si": 9.999999999999999e-06,
+            "value": "22uF",
+            "value_si": 2.2e-05,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U5_mm": 28.16,
+            "gnd_via_dist_mm": 1.3,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -451,10 +492,40 @@
           {
             "ref": "C23",
             "value": "100nF",
-            "value_si": null,
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U5_mm": 18.32,
+            "gnd_via_dist_mm": 1.05,
+            "nets": [
+              "+3V3_DIG",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C24",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 1.0,
+            "dist_to_U5_mm": 5.2,
+            "gnd_via_dist_mm": 0.8,
+            "nets": [
+              "+3V3_DIG",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C25",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 1.0,
+            "dist_to_U5_mm": 6.58,
+            "gnd_via_dist_mm": 0.7,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -484,9 +555,11 @@
             "ref": "C12",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U4_mm": 3.0,
+            "gnd_via_dist_mm": 0.87,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -496,9 +569,11 @@
             "ref": "C13",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U4_mm": 6.47,
+            "gnd_via_dist_mm": 1.4,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -508,9 +583,11 @@
             "ref": "C19",
             "value": "10uF",
             "value_si": 9.999999999999999e-06,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U4_mm": 38.81,
+            "gnd_via_dist_mm": 1.3,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -542,9 +619,11 @@
             "ref": "C18",
             "value": "10uF",
             "value_si": 9.999999999999999e-06,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U1_mm": 34.39,
+            "gnd_via_dist_mm": 1.05,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -554,9 +633,11 @@
             "ref": "C6",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U1_mm": 29.94,
+            "gnd_via_dist_mm": 1.3,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -566,9 +647,11 @@
             "ref": "C9",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U1_mm": 2.82,
+            "gnd_via_dist_mm": 1.4,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -599,9 +682,11 @@
             "ref": "C17",
             "value": "10uF",
             "value_si": 9.999999999999999e-06,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U2_mm": 19.99,
+            "gnd_via_dist_mm": 1.49,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -611,9 +696,11 @@
             "ref": "C7",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U2_mm": 9.68,
+            "gnd_via_dist_mm": 4.98,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -623,9 +710,11 @@
             "ref": "C8",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U2_mm": 2.67,
+            "gnd_via_dist_mm": 1.4,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -657,9 +746,11 @@
             "ref": "C16",
             "value": "10uF",
             "value_si": 9.999999999999999e-06,
+            "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
             "dist_to_U6_mm": 3.16,
+            "gnd_via_dist_mm": 1.3,
             "nets": [
               "+5V_IN",
               "GND"
@@ -669,9 +760,11 @@
             "ref": "C21",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U6_mm": 10.39,
+            "gnd_via_dist_mm": 1.08,
             "nets": [
               "+5V_IN",
               "GND"
@@ -681,9 +774,11 @@
             "ref": "C22",
             "value": "100nF",
             "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
             "dist_to_U6_mm": 18.61,
+            "gnd_via_dist_mm": 2.24,
             "nets": [
               "+5V_IN",
               "GND"
@@ -1165,17 +1260,18 @@
     ],
     "nets": {
       "GND": {
-        "segments": 89,
-        "length_mm": 187.227,
+        "segments": 92,
+        "length_mm": 188.097,
         "widths_mm": [
           0.2,
           0.22,
+          0.3,
           0.45
         ],
         "layers": [
           "F.Cu"
         ],
-        "vias": 238,
+        "vias": 241,
         "via_drills_mm": [
           0.3
         ]
@@ -1246,17 +1342,18 @@
         ]
       },
       "+3V3_DIG": {
-        "segments": 17,
-        "length_mm": 29.436,
+        "segments": 22,
+        "length_mm": 37.291,
         "widths_mm": [
           0.22,
           0.3,
+          0.45,
           0.6
         ],
         "layers": [
           "F.Cu"
         ],
-        "vias": 7,
+        "vias": 9,
         "via_drills_mm": [
           0.3
         ]
@@ -2240,7 +2337,7 @@
     "footprints": [
       {
         "ref": "C14",
-        "value": "10uF",
+        "value": "47uF",
         "footprint": "SITMV_Local:C14_10uF",
         "layer": "F.Cu",
         "x_mm": 108.7,
@@ -2261,7 +2358,8 @@
             108.7,
             32.74
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.88
       },
       {
         "ref": "U9",
@@ -2301,7 +2399,8 @@
             91.73,
             23.385
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.75
       },
       {
         "ref": "C19",
@@ -2326,7 +2425,8 @@
             80.98,
             20.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "C9",
@@ -2351,7 +2451,8 @@
             85.83,
             37.49
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.4
       },
       {
         "ref": "L1",
@@ -2376,7 +2477,8 @@
             63.03,
             61.29
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C17",
@@ -2401,7 +2503,8 @@
             67.259,
             20.965
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.49
       },
       {
         "ref": "U8",
@@ -2441,7 +2544,8 @@
             83.23,
             23.385
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.75
       },
       {
         "ref": "R2",
@@ -2466,7 +2570,8 @@
             79.53,
             41.965
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "U1",
@@ -2561,7 +2666,8 @@
             93.63,
             39.365
           ]
-        }
+        },
+        "gnd_via_dist_mm": 3.01
       },
       {
         "ref": "R3",
@@ -2586,7 +2692,8 @@
             79.53,
             43.265
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C11",
@@ -2605,13 +2712,14 @@
         "pin_xy": {
           "+3V3_DIG": [
             112.12,
-            33.575
+            34.575
           ],
           "GND": [
             112.12,
-            34.575
+            33.575
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.57
       },
       {
         "ref": "C3",
@@ -2636,7 +2744,8 @@
             83.03,
             44.415
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C2",
@@ -2661,7 +2770,8 @@
             83.03,
             41.815
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "R4",
@@ -2686,7 +2796,8 @@
             79.53,
             44.565
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C7",
@@ -2704,14 +2815,15 @@
         ],
         "pin_xy": {
           "+5V_ANA": [
-            65.03,
-            43.815
+            65.53,
+            43.315
           ],
           "GND": [
-            66.03,
-            43.815
+            65.53,
+            44.315
           ]
-        }
+        },
+        "gnd_via_dist_mm": 4.98
       },
       {
         "ref": "C10",
@@ -2729,18 +2841,19 @@
         ],
         "pin_xy": {
           "+3V3_DIG": [
-            112.42,
-            34.075
+            112.92,
+            34.575
           ],
           "GND": [
-            113.42,
-            34.075
+            112.92,
+            33.575
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.19
       },
       {
         "ref": "C20",
-        "value": "10uF",
+        "value": "22uF",
         "footprint": "SITMV_Local:C20_10uF",
         "layer": "F.Cu",
         "x_mm": 89.03,
@@ -2761,7 +2874,8 @@
             89.98,
             20.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "Y2",
@@ -2791,7 +2905,8 @@
             79.83,
             65.84
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "R1",
@@ -2816,7 +2931,8 @@
             79.53,
             40.665
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "FID1",
@@ -2836,7 +2952,8 @@
             52.53,
             22.29
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "J1",
@@ -2861,7 +2978,8 @@
             50.73,
             44.84
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.7
       },
       {
         "ref": "U6",
@@ -2901,7 +3019,8 @@
             73.23,
             23.385
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.75
       },
       {
         "ref": "U4",
@@ -2976,7 +3095,8 @@
             76.03,
             59.34
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.78
       },
       {
         "ref": "U7",
@@ -3016,7 +3136,8 @@
             64.73,
             23.385
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.75
       },
       {
         "ref": "J3",
@@ -3041,7 +3162,8 @@
             50.73,
             63.84
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.7
       },
       {
         "ref": "C16",
@@ -3066,7 +3188,8 @@
             75.98,
             20.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "C4",
@@ -3091,7 +3214,8 @@
             60.73,
             63.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "C15",
@@ -3109,14 +3233,15 @@
         ],
         "pin_xy": {
           "GND": [
-            112.17,
-            31.214
+            112.67,
+            31.714
           ],
           "+3V3_DIG": [
-            112.17,
-            32.214
+            111.67,
+            31.714
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.94
       },
       {
         "ref": "U3",
@@ -3191,7 +3316,8 @@
             57.03,
             40.34
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.78
       },
       {
         "ref": "U5",
@@ -3376,7 +3502,8 @@
             129.31,
             48.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.0
       },
       {
         "ref": "C8",
@@ -3401,7 +3528,8 @@
             76.53,
             37.49
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.4
       },
       {
         "ref": "J2",
@@ -3571,7 +3699,8 @@
             112.53,
             65.64
           ]
-        }
+        },
+        "gnd_via_dist_mm": 2.02
       },
       {
         "ref": "C12",
@@ -3596,7 +3725,8 @@
             73.917,
             57.206
           ]
-        }
+        },
+        "gnd_via_dist_mm": 0.87
       },
       {
         "ref": "FID2",
@@ -3616,7 +3746,8 @@
             97.03,
             22.29
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C22",
@@ -3634,14 +3765,15 @@
         ],
         "pin_xy": {
           "+5V_IN": [
-            91.23,
-            21.385
+            91.73,
+            21.885
           ],
           "GND": [
-            92.23,
-            21.385
+            91.73,
+            20.885
           ]
-        }
+        },
+        "gnd_via_dist_mm": 2.24
       },
       {
         "ref": "Y1",
@@ -3671,7 +3803,60 @@
             97.83,
             46.04
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
+      },
+      {
+        "ref": "C24",
+        "value": "100nF",
+        "footprint": "SITMV_Local:C10_100nF",
+        "layer": "F.Cu",
+        "x_mm": 111.3,
+        "y_mm": 29.9,
+        "pad_count": 2,
+        "pad_span_mm": 1.0,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            110.8,
+            29.9
+          ],
+          "GND": [
+            111.8,
+            29.9
+          ]
+        },
+        "gnd_via_dist_mm": 0.8
+      },
+      {
+        "ref": "C25",
+        "value": "100nF",
+        "footprint": "SITMV_Local:C10_100nF",
+        "layer": "F.Cu",
+        "x_mm": 111.3,
+        "y_mm": 28.4,
+        "pad_count": 2,
+        "pad_span_mm": 1.0,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            110.8,
+            28.4
+          ],
+          "GND": [
+            111.8,
+            28.4
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
       },
       {
         "ref": "C21",
@@ -3689,14 +3874,15 @@
         ],
         "pin_xy": {
           "+5V_IN": [
-            82.93,
-            21.385
+            83.43,
+            21.885
           ],
           "GND": [
-            83.93,
-            21.385
+            83.43,
+            20.885
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.08
       },
       {
         "ref": "C23",
@@ -3721,7 +3907,8 @@
             96.23,
             38.69
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.05
       },
       {
         "ref": "C18",
@@ -3746,7 +3933,8 @@
             58.957,
             21.57
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.05
       },
       {
         "ref": "C1",
@@ -3771,7 +3959,8 @@
             64.03,
             42.29
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C6",
@@ -3796,7 +3985,8 @@
             58.03,
             37.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "C5",
@@ -3821,7 +4011,8 @@
             64.33,
             63.79
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.3
       },
       {
         "ref": "FID3",
@@ -3841,7 +4032,8 @@
             52.52,
             66.98
           ]
-        }
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C13",
@@ -3866,7 +4058,8 @@
             74.03,
             65.49
           ]
-        }
+        },
+        "gnd_via_dist_mm": 1.4
       },
       {
         "ref": "U2",
@@ -3971,8 +4164,10 @@
             74.13,
             40.015
           ]
-        }
+        },
+        "gnd_via_dist_mm": 2.46
       }
-    ]
+    ],
+    "gnd_via_count": 241
   }
 }

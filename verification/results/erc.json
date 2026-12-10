@@ -1,0 +1,9 @@
+ERC report (2026-12-10T16:43:12+0530, Encoding UTF8)
+
+***** Sheet /
+[multiple_net_names]: Both +5V_IN and GND are attached to the same items; +5V_IN will be used in the netlist
+    ; warning
+    @(168.91 mm, 527.05 mm): Global Label '+5V_IN'
+    @(76.20 mm, 289.56 mm): Global Label 'GND'
+
+ ** ERC messages: 1  Errors 0  Warnings 1

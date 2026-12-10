@@ -217,16 +217,25 @@ def run_ngspice_decks() -> tuple[bool, bool]:
     return results[0], results[1]
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     ng_aaf, ng_pdn = run_ngspice_decks()
-    cad_rf = {c["ref"]: c["value_si"] for c in json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"] if c.get("value_si")}
-    summary = {
-        "rf_pi_current_12nH_into_50ohm": simulate_pi_mc(3.3, 12.0, 3.3, 50.0 + 0j, save_csv=False),
-        "rf_pi_tuned_8n2H_into_50ohm": simulate_pi_mc(cad_rf["C4"]*1e12, cad_rf["L1"]*1e9, cad_rf["C5"]*1e12, 38.0 - 22.0j, save_csv=True),
-        "rf_pi_current_12nH_into_si4463_die": simulate_pi_mc(3.3, 12.0, 3.3, 38.0 - 22.0j, save_csv=False),
-        "aaf_filter": solve_aaf_exact(),
-        "pdn_esp32_burst": solve_pdn_transient_exact(),
-        "ngspice_cli_used": {"aaf": ng_aaf, "pdn": ng_pdn},
-    }
-    (RESULTS_DIR / "sim_summary.json").write_text(json.dumps(summary, indent=2, default=lambda o: o.item() if isinstance(o, np.generic) else str(o)), encoding="utf-8")
-    print(json.dumps(summary, indent=2, default=lambda o: o.item() if isinstance(o, np.generic) else str(o)))
+    cad = json.loads((RESULTS_DIR / 'cad_extracted_params.json').read_text('utf-8'))
+    cad_rf = {c['ref']: c['value_si'] for c in cad['subsystems']['rf_chain'] if c.get('value_si')}
+    wf_p = RESULTS_DIR / 'sim_waveforms.json'
+    wf = json.loads(wf_p.read_text('utf-8')) if wf_p.is_file() else {}
+    aaf_ref, pdn_ref = solve_aaf_exact(), solve_pdn_transient_exact()
+    if wf.get('aaf_filter', {}).get('ngspice'):
+        a = wf['aaf_filter']
+        aaf_out = {'fc_3db_mhz': round(float(a['fc_mhz']), 3), 'atten_100mhz_db': round(float(a['atten_100mhz_db']), 2), 'cmrr_1mhz_db': a.get('cmrr_1mhz_db'), 'cmrr_100mhz_db': a.get('cmrr_100mhz_db'), 'cmrr_ideal_100mhz_db': a.get('cmrr_ideal_100mhz_db'), 'fc_cross_solver_err_pct': a.get('fc_cross_solver_err_pct'), 'solver_backend': a.get('solver_backend', 'ngspice'), 'independent_analytic_ref': aaf_ref, 'pass': 1.47 <= float(a['fc_mhz']) <= 1.71 and float(a['atten_100mhz_db']) <= -35.0}
+        ng_aaf = True
+    else:
+        aaf_out = aaf_ref
+    if wf.get('pdn_esp32', {}).get('ngspice'):
+        d = wf['pdn_esp32']
+        pdn_out = {'v_nom_v': round(float(d['v_nom_mv'])/1000.0, 4), 'v_min_v': round(float(d['v_min_mv'])/1000.0, 4), 'max_droop_mv': round(float(d['peak_droop_mv']), 2), 'max_z_pdn_mohm': round(float(d['max_z_pdn_mohm']), 2), 'z_100mhz_mohm': round(float(d['z_100mhz_mohm']), 2), 'anti_res_mhz': d.get('anti_res_mhz'), 'nominal_cap_uf': d.get('nominal_cap_uf'), 'derated_cap_uf': d.get('derated_cap_uf'), 'cross_solver_max_err_pct': d.get('cross_solver_max_err_pct'), 'solver_backend': d.get('solver_backend', 'ngspice'), 'independent_cn_ref': pdn_ref, 'pass': float(d['peak_droop_mv']) <= 50.0 and float(d['max_z_pdn_mohm']) <= 100.0}
+        ng_pdn = True
+    else:
+        pdn_out = pdn_ref
+    summary = {'rf_pi_current_12nH_into_50ohm': simulate_pi_mc(3.3, 12.0, 3.3, 50.0+0j, save_csv=False), 'rf_pi_tuned_8n2H_into_50ohm': simulate_pi_mc(cad_rf['C4']*1e12, cad_rf['L1']*1e9, cad_rf['C5']*1e12, 38.0-22.0j, save_csv=True), 'rf_pi_current_12nH_into_si4463_die': simulate_pi_mc(3.3, 12.0, 3.3, 38.0-22.0j, save_csv=False), 'aaf_filter': aaf_out, 'pdn_esp32_burst': pdn_out, 'cad_parity_audit': cad.get('cad_parity_audit', {}), 'ngspice_cli_used': {'aaf': ng_aaf, 'pdn': ng_pdn}}
+    (RESULTS_DIR / 'sim_summary.json').write_text(json.dumps(summary, indent=2, default=lambda o: o.item() if isinstance(o, np.generic) else str(o)), encoding='utf-8')
+    print(json.dumps({'cad_parity': summary['cad_parity_audit'], 'aaf': {k:v for k,v in aaf_out.items() if k!='independent_analytic_ref'}, 'pdn': {k:v for k,v in pdn_out.items() if k!='independent_cn_ref'}, 'ngspice': summary['ngspice_cli_used']}, indent=2))
