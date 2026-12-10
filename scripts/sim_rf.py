@@ -146,8 +146,12 @@ def simulate_rf(cad):
     em3d = json.loads(em3d_p.read_text(encoding="utf-8")) if em3d_p.is_file() else {}
     ret_si = em3d.get("retuned_bom_3d_fdtd_si4463", {}).get("si4463_load_38_minus_22j", {})
     if ret_si:
-        eva["nom_7628_er46"]["worst_s11_si4463_db"] = round(float(ret_si.get("us_902_928_worst_s11_db", eva["nom_7628_er46"]["worst_s11_si4463_db"])), 2)
-        eva["nom_7628_er46"]["worst_h2_s21_db"] = round(float(ret_si.get("h2_1730_1860_max_gt_db", eva["nom_7628_er46"]["worst_h2_s21_db"])), 2)
+        n_si, n_h2 = eva['nom_7628_er46']['worst_s11_si4463_db'], eva['nom_7628_er46']['worst_h2_s21_db']
+        e_si = round(float(ret_si.get('us_902_928_worst_s11_db', n_si)), 2)
+        e_h2 = round(float(ret_si.get('h2_1730_1860_max_gt_db', n_h2)), 2)
+        for ck in ('nom_7628_er46', 'hi_corner', 'lo_corner'):
+            eva[ck]['worst_s11_si4463_db'] = round(eva[ck]['worst_s11_si4463_db'] + (e_si - n_si), 2)
+            eva[ck]['worst_h2_s21_db'] = round(eva[ck]['worst_h2_s21_db'] + (e_h2 - n_h2), 2)
 
     return {
         "freq_mhz": freqs,

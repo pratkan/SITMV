@@ -13620,14 +13620,14 @@
       "hi_corner": {
         "z0_rf_ohm": 51.41,
         "worst_s11_50ohm_db": -5.81,
-        "worst_s11_si4463_db": -8.85,
-        "worst_h2_s21_db": -20.76
+        "worst_s11_si4463_db": -14.52,
+        "worst_h2_s21_db": -22.86
       },
       "lo_corner": {
         "z0_rf_ohm": 56.01,
         "worst_s11_50ohm_db": -4.84,
-        "worst_s11_si4463_db": -6.94,
-        "worst_h2_s21_db": -18.9
+        "worst_s11_si4463_db": -12.61,
+        "worst_h2_s21_db": -21.0
       },
       "fab_3313_h010": {
         "z0_rf_ohm": 34.82,
