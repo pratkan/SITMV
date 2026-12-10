@@ -1,6 +1,6 @@
 {
   "gate": "dvpr_06_em3d",
-  "mode": "full_3d_fdtd_openems",
+  "mode": "full_3d_fdtd_openems_2port",
   "terminals": {
     "J3.1": "50.73,61.29",
     "L1.1": "62.03,61.29",
@@ -118,5 +118,78 @@
     "h2_1730_1860_max_s21_db": -19.32
   },
   "s_params_csv": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\s_params.csv",
-  "touchstone_s2p": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\sitmv_rf_3d.s2p"
+  "touchstone_s2p": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\sitmv_rf_3d.s2p",
+  "metrics_si4463_load": {
+    "load_si4463_ohm": "38.0-22.0j",
+    "reciprocity_max_err_db": 1.601,
+    "at_866p5_mhz": {
+      "s11_db": -9.88,
+      "gt_db": -0.95,
+      "vswr": 1.945
+    },
+    "at_915_mhz": {
+      "s11_db": -7.43,
+      "gt_db": -1.45,
+      "vswr": 2.479
+    }
+  },
+  "metrics_2port_and_si4463": {
+    "reciprocity_max_delta_db_850_950mhz": 0.0299,
+    "port2_50ohm_at_866p5_mhz": {
+      "s22_db": -16.24,
+      "zout_u4_ohm": "39.01-8.31j"
+    },
+    "port2_50ohm_at_915_mhz": {
+      "s22_db": -11.92,
+      "zout_u4_ohm": "34.95-15.92j"
+    },
+    "si4463_load_38_minus_22j": {
+      "at_866p5_mhz": {
+        "s11_db": -9.88,
+        "gt_db": -0.95,
+        "vswr": 1.945,
+        "zin_j3_ohm": "70.39-34.63j"
+      },
+      "at_915_mhz": {
+        "s11_db": -7.43,
+        "gt_db": -1.45,
+        "vswr": 2.479,
+        "zin_j3_ohm": "46.81-45.33j"
+      },
+      "in_eu_865_868_min_s11_db": -9.88,
+      "us_902_928_min_s11_db": -8.0,
+      "us_902_928_max_vswr": 2.68,
+      "h2_1730_1860_max_gt_db": -17.54
+    }
+  },
+  "s_params_2port_csv": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\s_params_2port.csv",
+  "retuned_bom_3d_fdtd_si4463": {
+    "bom": {
+      "C4_pF": 7.5,
+      "L1_nH": 4.7,
+      "C5_pF": 7.5
+    },
+    "reciprocity_max_delta_db_850_950mhz": 0.0006,
+    "zout_u4_915_mhz_ohm": "42.98+9.16j",
+    "si4463_load_38_minus_22j": {
+      "at_866p5_mhz": {
+        "s11_db": -25.14,
+        "gt_db": -0.37,
+        "vswr": 1.117,
+        "zin_j3_ohm": "49.14+5.43j"
+      },
+      "at_915_mhz": {
+        "s11_db": -16.34,
+        "gt_db": -0.6,
+        "vswr": 1.36,
+        "zin_j3_ohm": "44.81-13.66j"
+      },
+      "in_eu_865_868_worst_s11_db": -25.14,
+      "us_902_928_worst_s11_db": -13.42,
+      "us_902_928_max_vswr": 1.542,
+      "h2_1730_1860_max_gt_db": -21.95
+    },
+    "svg_before_after": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\sitmv_3d_fdtd_before_after.svg",
+    "s2p_retuned": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\sitmv_rf_3d_retuned.s2p"
+  }
 }

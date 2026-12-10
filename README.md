@@ -9,7 +9,7 @@
 ## Hardware Architecture
 
 - **EDA Stack:** KiCad 9 (`SITMV.kicad_pro`, `SITMV.kicad_sch`, `SITMV.kicad_pcb`) with local footprint and symbol libraries (`SITMV_Local.pretty`, `Auto.kicad_sym`).
-- **Sub-GHz RF Front-End:** Dual-band 868 MHz (EU) / 915 MHz (US) Pi-matching network (`C4 = C5 = 5.6 pF`, `L1 = 8.2 nH`) with 48 ground fence vias within 3.0 mm of 12 RF trace segments.
+- **Sub-GHz RF Front-End:** Dual-band 865-868 MHz (IN/EU) / 902-928 MHz (US) Pi-matching network (`C4 = C5 = 7.5 pF`, `L1 = 4.7 nH`, retuned for bare SI4463 QFN-20 `38 - 22j Ohm` load) with 48 ground fence vias within 3.0 mm of 12 RF trace segments.
 - **Power Distribution & Analog Front-End:** Low-inductance ESP32 PDN (16 decoupling loops audited <= 3.5 mm) and a 1.58 MHz anti-aliasing filter (AAF).
 
 ---
@@ -20,7 +20,7 @@
 | :--- | :--- | :--- | :--- | :---: |
 | **`dvpr_decoupling_loops`** | PCB Geometry Audit | Max loop <= `3.50 mm` | 16 pins audited, max = `3.46 mm` (0 failures) | PASS |
 | **`dvpr_rf_via_fencing`** | PCB Geometry Audit | GND fence <= `3.00 mm` | 48 GND fence vias along 12 RF segments (238 GND vias total) | PASS |
-| **`dvpr_subg_pi_match`** | RF Monte Carlo (`C4=C5=5.6pF, L1=8.2nH`) | $S_{11} < -15\text{ dB}$, 100% yield | EU $S_{11} = -25.07\text{ dB}$, US $S_{11} = -23.56\text{ dB}$, yield = `100.0%`, $H_2 = -20.35\text{ dB}$ | PASS |
+| **`dvpr_06_em3d`** | 2-Port 3D openEMS FDTD (`C4=C5=7.5pF, L1=4.7nH`) | $S_{11} \le -14\text{ dB}$, $H_2 \le -15\text{ dB}$ | 866.5 MHz $S_{11} = -25.14\text{ dB}$ (VSWR 1.12), 915 MHz $S_{11} = -16.34\text{ dB}$ (VSWR 1.36), $G_T = -0.37/-0.60\text{ dB}$, $H_2 = -21.95\text{ dB}$, reciprocity = `0.0006 dB` | PASS |
 | **`dvpr_aaf_filter`** | Ngspice AC Analysis | $f_c \approx 1.58\text{ MHz}$ | $f_c = 1.578\text{ MHz}$, attenuation @ 100 MHz = `-37.47 dB` | PASS |
 | **`dvpr_esp32_pdn`** | Ngspice Transient Analysis | Droop < `50 mV` | Droop = `26.8 mV`, $V_{\min} = 3.2696\text{ V}$ | PASS |
 

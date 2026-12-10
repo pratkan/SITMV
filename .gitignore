@@ -32,3 +32,6 @@ verification/results/openems_3d/ht
 verification/results/openems_3d/port_*
 verification/results/openems_3d/sitmv_rf_3d.xml
 verification/results/*_local.json
+verification/results/openems_3d/p2/
+verification/results/openems_3d/retuned_p*/
+verification/results/openems_3d/port2_run/
