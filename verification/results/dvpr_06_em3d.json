@@ -1,0 +1,122 @@
+{
+  "gate": "dvpr_06_em3d",
+  "mode": "full_3d_fdtd_openems",
+  "terminals": {
+    "J3.1": "50.73,61.29",
+    "L1.1": "62.03,61.29",
+    "C4.1": "60.73,62.79",
+    "L1.2": "63.03,61.29",
+    "C5.1": "64.33,62.79",
+    "U4.3": "74.08,61.29"
+  },
+  "csx_xml": "verification\\results\\openems_3d\\sitmv_rf_3d.xml",
+  "rf_nets": {
+    "23": "SUBG_RF",
+    "29": "SUBG_MATCH"
+  },
+  "rf_segments_count": 5,
+  "total_feedline_mm": 25.35,
+  "gnd_fence_vias_count": 39,
+  "pi_components": [
+    {
+      "ref": "L1",
+      "value": "7.5nH",
+      "topology": "series",
+      "axis": "x",
+      "x_mm": 62.53,
+      "y_mm": 61.29,
+      "rotation_deg": 0.0,
+      "pad1_xy": [
+        62.03,
+        61.29
+      ],
+      "pad2_xy": [
+        63.03,
+        61.29
+      ],
+      "rf_pad_xy": [
+        62.03,
+        61.29
+      ]
+    },
+    {
+      "ref": "C4",
+      "value": "4.7pF",
+      "topology": "shunt",
+      "axis": "z",
+      "x_mm": 60.73,
+      "y_mm": 63.29,
+      "rotation_deg": 0.0,
+      "pad1_xy": [
+        60.73,
+        62.79
+      ],
+      "pad2_xy": [
+        60.73,
+        63.79
+      ],
+      "rf_pad_xy": [
+        60.73,
+        62.79
+      ]
+    },
+    {
+      "ref": "C5",
+      "value": "5.6pF",
+      "topology": "shunt",
+      "axis": "z",
+      "x_mm": 64.33,
+      "y_mm": 63.29,
+      "rotation_deg": 0.0,
+      "pad1_xy": [
+        64.33,
+        62.79
+      ],
+      "pad2_xy": [
+        64.33,
+        63.79
+      ],
+      "rf_pad_xy": [
+        64.33,
+        62.79
+      ]
+    }
+  ],
+  "fdtd_mesh": {
+    "cells_xyz": [
+      104,
+      52,
+      39
+    ],
+    "total_cells": 210912,
+    "min_d_mm": [
+      0.16,
+      0.16,
+      0.1052
+    ],
+    "cfl_dt_fs": 256.98,
+    "nr_ts_max": 60000,
+    "end_criteria": 0.0001
+  },
+  "metrics_50ohm": {
+    "at_915_mhz": {
+      "s11_db": -13.5,
+      "s21_db": -0.7,
+      "vswr": 1.536,
+      "zin_ohm": "58.91-21.70j"
+    },
+    "at_866p5_mhz": {
+      "s11_db": -20.34,
+      "s21_db": -0.43,
+      "vswr": 1.213,
+      "zin_ohm": "60.36-2.33j"
+    },
+    "in_eu_865_868_min_s11_db": -20.34,
+    "us_902_928_min_s11_db": -14.96,
+    "us_902_928_max_vswr": 1.669,
+    "us_902_928_min_s21_db": -0.81,
+    "h2_1730_1860_max_s21_db": -19.32
+  },
+  "s_params_csv": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\s_params.csv",
+  "touchstone_s2p": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\openems_3d\\sitmv_rf_3d.s2p"
+}
