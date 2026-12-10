@@ -207,6 +207,33 @@ jobs:
           note = json.loads(Path('verification/results/git_proof_note.json').read_text(encoding='utf-8'))
           vc_sub = b.get('verifiable_credential', {}).get('credentialSubject', {})
           git_sha = m.get('git_sha', '')
+          import re, shutil
+          repo_slug = os.environ.get("GITHUB_REPOSITORY", "pratkan/SITMV")
+          def rel_exists(t):
+              r = subprocess.run(["gh", "api", f"repos/{repo_slug}/releases/tags/{t}"], capture_output=True, text=True)
+              return (r.returncode == 0, json.loads(r.stdout) if r.returncode == 0 else None)
+          def bump_patch(t):
+              m = re.fullmatch(r"^(v?)(\d+)\.(\d+)\.(\d+)([-.+].*)?$", t.strip())
+              if not m: raise ValueError(f"Non-SemVer tag: {t}")
+              pre, maj, min_, pat, suf = m.groups()
+              return f"{pre}{maj}.{min_}.{int(pat)+1}{suf or ''}"
+          reuse_draft = False
+          for _ in range(100):
+              ex, rdata = rel_exists(tag)
+              tg_ex = subprocess.run(["git", "rev-parse", "--verify", f"refs/tags/{tag}"], capture_output=True).returncode == 0
+              if not ex and not tg_ex: break
+              if ex and rdata and bool(rdata.get("draft")) and not bool(rdata.get("immutable")): reuse_draft = True; break
+              tag = bump_patch(tag)
+          if "gerber_zip" in locals() and gerber_zip is not None:
+              gz = Path(gerber_zip); target_gz = gz.parent / f"sitmv-gerbers-{tag}.zip"
+              if gz.exists() and gz != target_gz: shutil.copy2(gz, target_gz)
+              gerber_zip = target_gz
+          else:
+              gerber_zip = Path("verification/results") / f"sitmv-gerbers-{tag}.zip"
+          for jf in (Path("verification/results/sitmv_dvpr_manifest.json"), Path("verification/results/sitmv_dvpr_bundle.json")):
+              if jf.exists():
+                  js = json.loads(jf.read_text(encoding="utf-8"))
+                  if isinstance(js, dict): js["release_tag"] = tag; jf.write_text(json.dumps(js, indent=2) + "\n", encoding="utf-8")
           pcb_sha = m.get('artifacts_sha256', {}).get('SITMV.kicad_pcb', '')
           merkle_root = vc_sub.get('merkleRoot', '')
           gates_passed = vc_sub.get('gatesPassed', '')
@@ -233,21 +260,22 @@ jobs:
           notes_file = Path('verification/results/release_notes.md')
           notes_file.write_text(chr(10).join(notes) + chr(10), encoding='utf-8')
 
-          assets = [
-              str(gerber_zip),
-              'verification/results/sitmv_dvpr_bundle.json',
-              'verification/results/sitmv_dvpr_manifest.json',
-              'verification/results/sitmv_dvpr_manifest.json.sigstore.json',
-          ]
-          exists = subprocess.run(['gh', 'release', 'view', tag], capture_output=True).returncode == 0
-          if exists:
-              subprocess.run(['gh', 'release', 'upload', tag, '--clobber', *assets], check=True)
-          else:
-              subprocess.run([
-                  'gh', 'release', 'create', tag, *assets,
-                  '--title', f'SITMV {tag} — Attested Hardware & Interactive Twin Release',
-                  '--notes-file', str(notes_file),
-              ], check=True)
+          assets = [str(gerber_zip), "verification/results/sitmv_dvpr_bundle.json", "verification/results/sitmv_dvpr_manifest.json", "verification/results/sitmv_dvpr_manifest.json.sigstore.json"]
+          for ap in assets:
+              if not Path(ap).exists(): raise FileNotFoundError(f"Missing release asset: {ap}")
+          if not reuse_draft:
+              subprocess.run(["gh", "release", "create", tag, "--draft", "--title", f"SITMV {tag} - Attested Hardware & Interactive Twin Release", "--notes-file", str(notes_file)], check=True)
+          _, r_now = rel_exists(tag); r_now = r_now or {}
+          is_draft = bool(r_now.get("draft", True)); is_imm = bool(r_now.get("immutable", False))
+          existing = {a.get("name") for a in r_now.get("assets", [])}
+          for ap in assets:
+              bn = Path(ap).name
+              if bn in existing:
+                  if is_draft and not is_imm: subprocess.run(["gh", "release", "upload", tag, "--clobber", ap], check=True)
+                  else: raise RuntimeError(f"Asset {bn} already exists on immutable/published release {tag}")
+              else:
+                  subprocess.run(["gh", "release", "upload", tag, ap], check=True)
+          subprocess.run(["gh", "release", "edit", tag, "--draft=false"], check=True)
           PY
 
       - name: Upload GitHub Pages Interactive Portal Artifact
