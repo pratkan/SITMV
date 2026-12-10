@@ -1,0 +1,119 @@
+{
+  "gate_id": "ADVERSARIAL-MUTATION-KILL-MATRIX",
+  "baseline_clean": true,
+  "mutants_killed": 12,
+  "mutants_total": 12,
+  "kill_rate_pct": 100.0,
+  "overall_pass": true,
+  "mutants": [
+    {
+      "mutant_id": "M01_PREPREG_010MM",
+      "injected_defect": "Unauthorized JLC3313 0.10 mm prepreg swap",
+      "expected_gate": "STACKUP-LOCK",
+      "triggered_gates": [
+        "STACKUP-LOCK"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M02_ER_DRIFT_52",
+      "injected_defect": "High-loss substrate Er=5.25 drift",
+      "expected_gate": "STACKUP-LOCK",
+      "triggered_gates": [
+        "STACKUP-LOCK",
+        "RF-REAL-MATCH"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M03_L1_TYPO_4U7",
+      "injected_defect": "BOM inductance order-of-magnitude typo (4.7 uH vs 4.7 nH)",
+      "expected_gate": "RF-REAL-MATCH",
+      "triggered_gates": [
+        "RF-REAL-MATCH"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M04_50R_ASSUMPTION",
+      "injected_defect": "Pi-match tuned for 50R instead of SI4463 (38-22j)",
+      "expected_gate": "RF-REAL-MATCH",
+      "triggered_gates": [
+        "RF-REAL-MATCH"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M05_MISSING_BULK_CAP",
+      "injected_defect": "Omitted 22 uF bulk MLCC on +3V3_DIG rail",
+      "expected_gate": "PDN-DC-BIAS",
+      "triggered_gates": [
+        "PDN-DC-BIAS"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M06_AAF_CAP_100PF",
+      "injected_defect": "Wrong AAF C_diff (100 pF -> fc=15.8 MHz aliasing)",
+      "expected_gate": "AAF-PASSIVE-DIFF",
+      "triggered_gates": [
+        "AAF-PASSIVE-DIFF"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M07_NONCAUSAL_S2P",
+      "injected_defect": "Synthetic .s2p with -1.5 ns pre-echo & active gain",
+      "expected_gate": "EM-AXIOMS-KK",
+      "triggered_gates": [
+        "EM-AXIOMS-KK"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M08_UNFILTERED_PA",
+      "injected_defect": "Series-L match without shunt harmonic trap (+20 dBm)",
+      "expected_gate": "PA-HARMONIC-SOA",
+      "triggered_gates": [
+        "PA-HARMONIC-SOA"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M09_UNSHIELDED_AAF",
+      "injected_defect": "SUBG_RF routed 0.85 mm from skewed AAF without via fence",
+      "expected_gate": "CROSS-DOMAIN-RFI",
+      "triggered_gates": [
+        "CROSS-DOMAIN-RFI"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M10_TOMBSTONE_PAD",
+      "injected_defect": "0402 L1 pad tied directly to solid pour (132% torque asym)",
+      "expected_gate": "DFM-SYMMETRY",
+      "triggered_gates": [
+        "DFM-SYMMETRY"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M11_STRIPPED_GUARD_VIAS",
+      "injected_defect": "RF ground stitching fence deleted (< 20 vias)",
+      "expected_gate": "PCB-GEOM-RULES",
+      "triggered_gates": [
+        "PCB-GEOM-RULES"
+      ],
+      "killed": true
+    },
+    {
+      "mutant_id": "M12_UNTRACKED_CAD_EDIT",
+      "injected_defect": "Manual PCB edit after manifest SHA-256 lock",
+      "expected_gate": "ZERO-TRANSCRIPTION-SHA256",
+      "triggered_gates": [
+        "ZERO-TRANSCRIPTION-SHA256"
+      ],
+      "killed": true
+    }
+  ]
+}

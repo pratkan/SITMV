@@ -1,0 +1,115 @@
+{
+  "gate_id": "CROSS-DOMAIN-AND-DFM-SYMMETRY",
+  "solver_backend": "KiCad-PCB-Polygon-Parser + ngspice (dll)",
+  "symmetric_invariants": {
+    "rf_to_aaf_rectification_nominal": {
+      "rf_to_aaf_sep_mm": 11.14,
+      "diff_skew_mm": 0.172,
+      "gnd_via_shielding": true,
+      "coupled_cap_ff": 0.17,
+      "rectified_dc_offset_uv": 0.0,
+      "residual_rf_ripple_mv": 0.0,
+      "limit_uv": 50.0,
+      "pass": true
+    },
+    "rogue_wave_pdn_derated": {
+      "total_cap_uf": 36.15,
+      "v_nom_v": 3.2989,
+      "v_min_v": 3.2702,
+      "rogue_wave_droop_mv": 28.76,
+      "limit_mv": 45.0,
+      "pass": true
+    },
+    "pcb_dfm_and_meniscus_symmetry": {
+      "rf_to_aaf_min_separation_mm": 11.14,
+      "meniscus_0402_symmetry": {
+        "C4": {
+          "pad_sizes_mm": [
+            [
+              0.62,
+              0.56
+            ],
+            [
+              0.62,
+              0.56
+            ]
+          ],
+          "wetting_torque_asymmetry_pct": 0.0,
+          "tombstone_safe": true
+        },
+        "L1": {
+          "pad_sizes_mm": [
+            [
+              0.56,
+              0.62
+            ],
+            [
+              0.56,
+              0.62
+            ]
+          ],
+          "wetting_torque_asymmetry_pct": 0.0,
+          "tombstone_safe": true
+        },
+        "C5": {
+          "pad_sizes_mm": [
+            [
+              0.62,
+              0.56
+            ],
+            [
+              0.62,
+              0.56
+            ]
+          ],
+          "wetting_torque_asymmetry_pct": 0.0,
+          "tombstone_safe": true
+        }
+      },
+      "max_wetting_torque_asymmetry_pct": 0.0,
+      "layer_copper_area_mm2": {
+        "F.Cu": 3719.3,
+        "In1.Cu": 4355.9,
+        "In2.Cu": 2145.2,
+        "B.Cu": 4134.5
+      },
+      "inner_plane_imbalance_pct": 68.01,
+      "outer_layer_imbalance_pct": 10.57,
+      "inner_split_plane_fill_ratio_pct": 49.25,
+      "dfm_symmetry_pass": true
+    }
+  },
+  "asymmetric_falsification_controls": {
+    "unshielded_skewed_aaf_mutant": {
+      "rf_to_aaf_sep_mm": 0.85,
+      "diff_skew_mm": 2.1,
+      "gnd_via_shielding": false,
+      "coupled_cap_ff": 2400.0,
+      "rectified_dc_offset_uv": 8.574,
+      "residual_rf_ripple_mv": 0.979,
+      "degradation_factor": 85740.0,
+      "mutant_caught": true
+    },
+    "naive_un_derated_mlcc_control": {
+      "total_cap_uf": 69.6,
+      "v_nom_v": 3.2989,
+      "v_min_v": 3.2739,
+      "rogue_wave_droop_mv": 25.07,
+      "hidden_droop_underestimation_mv": 3.69,
+      "bias_collapse_proven": true
+    },
+    "asymmetric_pour_tombstone_mutant": {
+      "pad1_mm": [
+        0.65,
+        0.7
+      ],
+      "pad2_solid_pour_mm": [
+        1.6,
+        1.4
+      ],
+      "wetting_torque_asymmetry_pct": 132.47,
+      "mutant_caught": true
+    }
+  },
+  "overall_pass": true
+}
