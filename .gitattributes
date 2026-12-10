@@ -5,3 +5,4 @@
 *.yml text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+*.s2p text eol=lf

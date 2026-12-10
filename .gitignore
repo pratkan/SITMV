@@ -24,3 +24,4 @@ SITMV-backups/
 fp-info-cache
 dist/
 *.rpt
+verification/results/fab/
