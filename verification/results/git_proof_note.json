@@ -1,10 +1,10 @@
 {
   "schema": "sitmv.git.proof.note.v1",
-  "git_sha": "994d359ce8b715ecfdc135b4da0680b62d18828a",
+  "git_sha": "da0cec3c32ee7bcad6adb86aaf640edc3a16edd8",
   "git_ref": "",
-  "pcb_sha256": "e6e3b06df0972a8edf3f485a5dcc23bcaff7e0aaad924f56a0f6a653f9f56ec9",
+  "pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
   "sch_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-  "merkle_root": "631c24c8befc52283b26705a1a89e441863ca3d272d67605577b89e4a6fb3886",
+  "merkle_root": "fd815ed15fb73827d3916728cdc8086f179c264db41170adf7ced53fed5f0f32",
   "gates_passed": "5/5",
   "rekor_log_index": "local-pending",
   "rekor_integrated_utc": "",
@@ -13,5 +13,5 @@
   "fulcio_oidc_issuer": "https://token.actions.githubusercontent.com",
   "interactive_twin_url": "https://pratkan.github.io/SITMV/",
   "virtual_bringup_dossier_url": "https://pratkan.github.io/SITMV/dossier.html",
-  "manifest_sha256": "47960e51ce57a5e08a1199665da74852cb24dc6653ed583c47f4412e31f15946"
+  "manifest_sha256": "a956d780ed23ff3da27f8efe932e61339fd45688b9733b924ab1ca6417e5c046"
 }

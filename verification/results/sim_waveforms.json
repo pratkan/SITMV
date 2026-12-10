@@ -2,8 +2,8 @@
   "schema": "sitmv.sim.waveforms.v2.cad_coupled",
   "cad_binding": {
     "kicad_sch_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-    "kicad_pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
-    "cad_extracted_sha256": "e29592c32955a03ba27a4ea22e3ad0a6b932faad5260fb2ec0f568816322d436"
+    "kicad_pcb_sha256": "243cfab39ec2ca7a5bb526c57b509ce002db81f7eed8630c705df05875dfb3e5",
+    "cad_extracted_sha256": "f1ac8e289232d84ba3019a2dc7c4a0b3855cd96ea63549ade6ac16d8e9b13bfd"
   },
   "ngspice_executed": {
     "pdn_tran": false,

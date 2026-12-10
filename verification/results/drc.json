@@ -1,62 +1,41 @@
-** Drc report for SITMV.kicad_pcb **
-** Created on 2026-12-10T07:05:38+0530 **
-
-** Found 13 DRC violations **
-[shorting_items]: Items shorting two nets (nets GND and unconnected-(U5-Pad2))
-    Local override; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(129.3100 mm, 31.7900 mm): Pad 2 [unconnected-(U5-Pad2)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(119.1500 mm, 31.7900 mm): Pad 10 [unconnected-(U5-Pad10)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(117.8800 mm, 31.7900 mm): Pad 11 [unconnected-(U5-Pad11)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(116.6100 mm, 31.7900 mm): Pad 12 [unconnected-(U5-Pad12)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(129.3100 mm, 31.7900 mm): Pad 2 [unconnected-(U5-Pad2)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(128.0400 mm, 31.7900 mm): Pad 3 [unconnected-(U5-Pad3)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(126.7700 mm, 31.7900 mm): Pad 4 [unconnected-(U5-Pad4)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(125.5000 mm, 31.7900 mm): Pad 5 [unconnected-(U5-Pad5)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(124.2300 mm, 31.7900 mm): Pad 6 [unconnected-(U5-Pad6)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(122.9600 mm, 31.7900 mm): Pad 7 [unconnected-(U5-Pad7)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(121.6900 mm, 31.7900 mm): Pad 8 [unconnected-(U5-Pad8)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(120.4200 mm, 31.7900 mm): Pad 9 [unconnected-(U5-Pad9)] of U5 on F.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(130.5800 mm, 31.7900 mm): Track [GND] on F.Cu, length 18.2000 mm
-    @(115.3400 mm, 31.7900 mm): Pad 13 [unconnected-(U5-Pad13)] of U5 on F.Cu
-
-** Found 0 unconnected pads **
-
-** Found 0 Footprint errors **
-
-** End of Report **
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T08:53:37+0530",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "SITMV.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3_DIG] on F.Cu, length 1.0500 mm",
+                    "pos": {
+                        "x": 93.93,
+                        "y": 46.04
+                    },
+                    "uuid": "295d716c-7d00-47ac-8f87-aaacb16a7bd7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Footprint 'C15_100nF' does not match copy in library 'SITMV_Local'.",
+            "items": [
+                {
+                    "description": "Footprint C15",
+                    "pos": {
+                        "x": 112.17,
+                        "y": 31.714
+                    },
+                    "uuid": "872376d5-7adb-452c-8c02-f74011541f7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

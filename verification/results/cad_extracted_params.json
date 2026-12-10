@@ -1,7 +1,7 @@
 {
   "schema": "sitmv.cad.extracted.v2",
   "schematic_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-  "pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
+  "pcb_sha256": "243cfab39ec2ca7a5bb526c57b509ce002db81f7eed8630c705df05875dfb3e5",
   "schematic_files": [
     "SITMV.kicad_sch"
   ],
@@ -2355,7 +2355,7 @@
       },
       {
         "ref": "L1",
-        "value": "8.2nH",
+        "value": "7.5nH",
         "footprint": "SITMV_Local:L1_12nH",
         "layer": "F.Cu",
         "x_mm": 62.53,
@@ -3070,7 +3070,7 @@
       },
       {
         "ref": "C4",
-        "value": "5.6pF",
+        "value": "4.7pF",
         "footprint": "SITMV_Local:C4_3.3pF",
         "layer": "F.Cu",
         "x_mm": 60.73,
