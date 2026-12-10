@@ -101,6 +101,10 @@ def build_dvpr_rows(physics: dict, sim: dict, bundle: dict | None = None) -> str
     return ''.join(rows)
 
 
+def safe_json(obj) -> str:
+    return json.dumps(obj).replace('</', '<\\/')
+
+
 def main() -> None:
     res = Path('verification/results')
     site = Path('site')
@@ -261,11 +265,11 @@ def main() -> None:
         '<div class="card"><h2>Git-Native &amp; CLI Verification Commands</h2>',
         '<pre style="background:#090d13;padding:14px;border-radius:8px;overflow:auto;">git proofs                                   # Sync refs/notes/dvpr-proofs and verify HEAD' + chr(10) + 'python verify_bundle.py --release v1.0.0     # Audit immutable v1.0.0 release assets &amp; CAD</pre></div>',
         '</div></div><script>',
-        f'const BUNDLE = {json.dumps(bundle)};',
-        f'const MANIFEST = {json.dumps(manifest)};',
-        f'const LAYERS = {json.dumps(layer_items)};',
-        f'const WAVEFORMS = {json.dumps(waveforms)};',
-        f'const EM3D_SCENE = {json.dumps(em3d_scene)};',
+        f'const BUNDLE = {safe_json(bundle)};',
+        f'const MANIFEST = {safe_json(manifest)};',
+        f'const LAYERS = {safe_json(layer_items)};',
+        f'const WAVEFORMS = {safe_json(waveforms)};',
+        f'const EM3D_SCENE = {safe_json(em3d_scene)};',
         'function showTab(idx,btn){document.querySelectorAll(".panel").forEach((p,i)=>p.classList.toggle("active",i===idx));document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(idx===1&&window.renderAllCharts)setTimeout(window.renderAllCharts,20);}',
         'let scale=1,tx=0,ty=0,drag=false,sx=0,sy=0;',
         'const canvas=document.getElementById("pcb-canvas"),stage=document.getElementById("pcb-stage"),ctrl=document.getElementById("layer-controls");',
