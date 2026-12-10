@@ -219,9 +219,10 @@ def run_ngspice_decks() -> tuple[bool, bool]:
 
 if __name__ == "__main__":
     ng_aaf, ng_pdn = run_ngspice_decks()
+    cad_rf = {c["ref"]: c["value_si"] for c in json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"] if c.get("value_si")}
     summary = {
         "rf_pi_current_12nH_into_50ohm": simulate_pi_mc(3.3, 12.0, 3.3, 50.0 + 0j, save_csv=False),
-        "rf_pi_tuned_8n2H_into_50ohm": simulate_pi_mc(json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][1]["value_si"]*1e12, json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][5]["value_si"]*1e9, json.loads((RESULTS_DIR / "cad_extracted_params.json").read_text("utf-8"))["subsystems"]["rf_chain"][2]["value_si"]*1e12, 50.0 + 0j, save_csv=True),
+        "rf_pi_tuned_8n2H_into_50ohm": simulate_pi_mc(cad_rf["C4"]*1e12, cad_rf["L1"]*1e9, cad_rf["C5"]*1e12, 38.0 - 22.0j, save_csv=True),
         "rf_pi_current_12nH_into_si4463_die": simulate_pi_mc(3.3, 12.0, 3.3, 38.0 - 22.0j, save_csv=False),
         "aaf_filter": solve_aaf_exact(),
         "pdn_esp32_burst": solve_pdn_transient_exact(),

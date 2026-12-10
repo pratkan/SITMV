@@ -1,15 +1,15 @@
 {
   "schema": "sitmv.hardware_dvpr_bundle.v1",
-  "exported_utc": "2026-12-10T02:37:23.483665+00:00",
+  "exported_utc": "2026-12-10T02:59:38.383939+00:00",
   "hardware_artifacts": {
     "pcb_path": "SITMV.kicad_pcb",
     "pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
     "verify_design_sha256": "5ae087f64c9dc99044cf1e3607b421da4c35c85c746e21206ac0d09cab9767c7",
-    "physics_audit_sha256": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd",
-    "sim_summary_sha256": "245f67b0cb8245e8f3c181d6036176044cd5869b7427b64e49ea14dd8186310a"
+    "physics_audit_sha256": "e75db712274e679e1794836db471e3addfe5ed808a69263bce7965b04a1061d7",
+    "sim_summary_sha256": "d89aedee8fcbb50b252964a960be88aa34fb88174e9ad68adc4adc459be7d0e6"
   },
   "audit_report": {
-    "run_id": "dvpr_91a2205ec5_e362b6",
+    "run_id": "dvpr_91a2205ec5_1e418e",
     "engineer_id": "local-release",
     "pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
     "design_fingerprint": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
@@ -26,7 +26,7 @@
       },
       "dvpr_subg_pi_match": {
         "passed": true,
-        "summary": "EU S11=-25.07dB, US S11=-23.56dB, yield=100.0%, H2=-20.35dB"
+        "summary": "EU S11=-15.52dB, US S11=-15.06dB, yield=97.0%, H2=-14.86dB"
       },
       "dvpr_aaf_filter": {
         "passed": true,
@@ -37,20 +37,21 @@
         "summary": "droop=26.8mV, vmin=3.2696V"
       }
     },
-    "merkle_root": "7e9f25150dc9ea246d636a64c4ff89a93a5b020e051d5e35820f93baee9f6524",
+    "merkle_root": "fd815ed15fb73827d3916728cdc8086f179c264db41170adf7ced53fed5f0f32",
     "verdict": "PASSED",
     "failures": []
   },
   "trajectory_audit": {
-    "git_tracked": true,
-    "scope": "SITMV.kicad_pcb",
-    "head_commit": "da0cec3c32ee7bcad6adb86aaf640edc3a16edd8",
-    "commit_count": 6,
-    "signed_commits": 3,
-    "active_span_hours": 52.24,
-    "max_single_commit_loc": 6000,
+    "git_tracked": false,
+    "scope": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\SITMV.kicad_pcb",
+    "commit_count": 0,
+    "signed_commits": 0,
+    "active_span_hours": 0.0,
+    "max_single_commit_loc": 0,
     "max_timestamp_drift_hours": 0.0,
-    "anomalies": []
+    "anomalies": [
+      "NO_GIT_HISTORY: authorship trajectory unverified"
+    ]
   },
   "verifiable_credential": {
     "@context": [
@@ -61,36 +62,36 @@
       "HardwareDVPRCredential"
     ],
     "issuer": "did:key:sitmv:300d6b8d33197196",
-    "issuanceDate": "2026-12-10T02:37:23.479042+00:00",
+    "issuanceDate": "2026-12-10T02:59:38.379327+00:00",
     "credentialSubject": {
       "project": "SITMV (OMNINODE-V2)",
       "engineerId": "local-release",
-      "runId": "dvpr_91a2205ec5_e362b6",
+      "runId": "dvpr_91a2205ec5_1e418e",
       "pcbPath": "SITMV.kicad_pcb",
       "pcbSha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
-      "physicsAuditSha256": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd",
-      "simSummarySha256": "245f67b0cb8245e8f3c181d6036176044cd5869b7427b64e49ea14dd8186310a",
+      "physicsAuditSha256": "e75db712274e679e1794836db471e3addfe5ed808a69263bce7965b04a1061d7",
+      "simSummarySha256": "d89aedee8fcbb50b252964a960be88aa34fb88174e9ad68adc4adc459be7d0e6",
       "eventCount": 10,
       "gatesPassed": "5/5",
-      "merkleRoot": "7e9f25150dc9ea246d636a64c4ff89a93a5b020e051d5e35820f93baee9f6524",
+      "merkleRoot": "fd815ed15fb73827d3916728cdc8086f179c264db41170adf7ced53fed5f0f32",
       "verdict": "PASSED"
     },
     "proof": {
       "type": "Ed25519Signature2020",
-      "created": "2026-12-10T02:37:23.479439+00:00",
+      "created": "2026-12-10T02:59:38.379859+00:00",
       "publicKeySha256": "300d6b8d33197196c14e152e73919763a16f60d353e1d5d31d4a4221d26f0c3b",
-      "proofValue": "8c0014ea5357849f7c164b159a15f40cfd55bb8257ddc842dc8fc324a274d13cd9a69af50646ce8b38155610234172f89d9f810f12b61564f6e79e6e884a870e"
+      "proofValue": "b5c6a9d5f2bf9883fc45fba79b75d7df76458a4bb3a3b2f081aa50ce27ad4223bc18d644fd127a035f318c17104c2d5f2e466fe3be07dc311540c45cbbcc420b"
     }
   },
   "events": [
     {
       "seq": 0,
-      "event_id": "05263a05-d5b8-46cf-b24b-376635ba074a",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "a99feb98-d682-45ba-bd12-15ce4dc5312f",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "artifact:kicad_pcb",
-      "timestamp_utc": "2026-12-10T02:37:23.288127+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.223186+00:00",
       "metrics": {
         "bytes": 759690,
         "path": "SITMV.kicad_pcb",
@@ -98,178 +99,179 @@
       },
       "artifact_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "prev_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "event_hash": "8e7aa61733d1d2bcf976e98ff1907c8c7c5744d4c362a8f2b86ad4cb21976c51"
+      "event_hash": "a7cf45f77f989462c03d272f80455e22e54092436293221f67f86a1051b43301"
     },
     {
       "seq": 1,
-      "event_id": "0b3b6e32-58e0-4398-849b-15d32f49a765",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "68513a89-0e21-4231-9213-d73600f72c97",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "artifact:verify_design_script",
-      "timestamp_utc": "2026-12-10T02:37:23.351114+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.247767+00:00",
       "metrics": {
         "path": "verify_design.py",
         "sha256": "5ae087f64c9dc99044cf1e3607b421da4c35c85c746e21206ac0d09cab9767c7"
       },
       "artifact_sha256": "5ae087f64c9dc99044cf1e3607b421da4c35c85c746e21206ac0d09cab9767c7",
-      "prev_event_hash": "8e7aa61733d1d2bcf976e98ff1907c8c7c5744d4c362a8f2b86ad4cb21976c51",
-      "event_hash": "88998e83a0f1579208c029250a7f63cc9d255145f3ad4425ce167e7333e0c983"
+      "prev_event_hash": "a7cf45f77f989462c03d272f80455e22e54092436293221f67f86a1051b43301",
+      "event_hash": "34def0b8b5c307c03e794557faea424a0f93a159c19405b8d10f0c4c5e223321"
     },
     {
       "seq": 2,
-      "event_id": "0f610621-262c-4fa9-9c8d-238d6931e210",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "0def8585-4232-4054-9fdf-1f46153ce004",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "trajectory:git_audit",
-      "timestamp_utc": "2026-12-10T02:37:23.359285+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.255402+00:00",
       "metrics": {
-        "active_span_hours": 52.24,
-        "anomalies": [],
-        "commit_count": 6,
-        "git_tracked": true,
-        "head_commit": "da0cec3c32ee7bcad6adb86aaf640edc3a16edd8",
-        "max_single_commit_loc": 6000,
+        "active_span_hours": 0.0,
+        "anomalies": [
+          "NO_GIT_HISTORY: authorship trajectory unverified"
+        ],
+        "commit_count": 0,
+        "git_tracked": false,
+        "max_single_commit_loc": 0,
         "max_timestamp_drift_hours": 0.0,
-        "scope": "SITMV.kicad_pcb",
-        "signed_commits": 3
+        "scope": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\SITMV.kicad_pcb",
+        "signed_commits": 0
       },
-      "artifact_sha256": "097c1d58ee072bd29cae4e87d4d71a63349f076b72859ce2e87741709806909b",
-      "prev_event_hash": "88998e83a0f1579208c029250a7f63cc9d255145f3ad4425ce167e7333e0c983",
-      "event_hash": "2706cb1283a40e41bd61719964187955207b86e48204ba7ff01733dfa15685ed"
+      "artifact_sha256": "f16ede3abdd3b9a0fce1259bf2be0a32cd6cee741141f0cb18122071c2f99f98",
+      "prev_event_hash": "34def0b8b5c307c03e794557faea424a0f93a159c19405b8d10f0c4c5e223321",
+      "event_hash": "1835cc51155f9f1229817b50d712a4abf47e02138e7455e027132db7c0b20901"
     },
     {
       "seq": 3,
-      "event_id": "03731da8-a676-4b61-bb04-19acf78c608d",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "09f88f01-39da-401e-9523-2f49e219ba6f",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "otel:dvpr_decoupling_loops",
-      "timestamp_utc": "2026-12-10T02:37:23.396564+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.298611+00:00",
       "metrics": {
         "checked_power_pins": 16,
-        "duration_ms": 0.5908,
+        "duration_ms": 0.5082,
         "failure_count": 0,
         "limit_mm": 3.5,
         "max_loop_mm": 3.459,
         "passed": true,
         "summary": "16 pins audited, max=3.46mm (limit <=3.5mm), failures=0"
       },
-      "artifact_sha256": "06f5c3498cbfd676cdb7053c67d957850468cc6d0589a6b5da764ec5d86b089f",
-      "prev_event_hash": "2706cb1283a40e41bd61719964187955207b86e48204ba7ff01733dfa15685ed",
-      "event_hash": "f4a2f5a6e8c1e75fd0a30bde3163d277fe11b4c73a302d949f71155a2bbbf858"
+      "artifact_sha256": "c8f9ab689b24fbd24eb10e37bec865145a5b1ee71cfcd666c66100dbfdcaf5a9",
+      "prev_event_hash": "1835cc51155f9f1229817b50d712a4abf47e02138e7455e027132db7c0b20901",
+      "event_hash": "5d3da922d100b1eefbdb2607c5e6eed2fc259656db15c7150b3dab97bf846789"
     },
     {
       "seq": 4,
-      "event_id": "2d244ce9-bad1-431a-abe4-9baea40a69ab",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "7a5158e7-e766-4d84-894a-7053d4b49865",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "otel:dvpr_rf_via_fencing",
-      "timestamp_utc": "2026-12-10T02:37:23.408549+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.310268+00:00",
       "metrics": {
-        "duration_ms": 2.9337,
+        "duration_ms": 3.357,
         "gnd_vias_total": 238,
         "gnd_vias_within_3mm_rf": 48,
         "passed": true,
         "rf_segments_total": 12,
         "summary": "48 GND fence vias <=3.0mm of 12 RF segments (238 GND vias total)"
       },
-      "artifact_sha256": "212c4e181af044a6057f464c09059bcc37aa2e31171e81cca4e47412ce254251",
-      "prev_event_hash": "f4a2f5a6e8c1e75fd0a30bde3163d277fe11b4c73a302d949f71155a2bbbf858",
-      "event_hash": "b91283a3b8225baedc248f1accca5ce433369e57b9f2daf80693a4614fc3542b"
+      "artifact_sha256": "a09b302d0354dc64dcb5f0d31ba6ee6dee0baf5ca1dd78d052d47a3e08db21c4",
+      "prev_event_hash": "5d3da922d100b1eefbdb2607c5e6eed2fc259656db15c7150b3dab97bf846789",
+      "event_hash": "971c0b1f1e1fdaebce5effcad2f9d57273d2bc22060d026463be41592661c6de"
     },
     {
       "seq": 5,
-      "event_id": "5417a2a0-756f-477d-9af7-a3fdd13a8be9",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "df3b1c5d-ebb8-4f71-be29-1f38d45c2d2a",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "artifact:sim_summary",
-      "timestamp_utc": "2026-12-10T02:37:23.418774+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.319065+00:00",
       "metrics": {
         "path": "verification\\results\\sim_summary.json",
-        "sha256": "245f67b0cb8245e8f3c181d6036176044cd5869b7427b64e49ea14dd8186310a"
+        "sha256": "d89aedee8fcbb50b252964a960be88aa34fb88174e9ad68adc4adc459be7d0e6"
       },
-      "artifact_sha256": "245f67b0cb8245e8f3c181d6036176044cd5869b7427b64e49ea14dd8186310a",
-      "prev_event_hash": "b91283a3b8225baedc248f1accca5ce433369e57b9f2daf80693a4614fc3542b",
-      "event_hash": "837f9e07a3626e326ef2fb3deedb3ee715dfe6335d9f47829e149f221829002e"
+      "artifact_sha256": "d89aedee8fcbb50b252964a960be88aa34fb88174e9ad68adc4adc459be7d0e6",
+      "prev_event_hash": "971c0b1f1e1fdaebce5effcad2f9d57273d2bc22060d026463be41592661c6de",
+      "event_hash": "9f6b8aaaf04bd46618fbe9812db2f2ae8681a7c3679d3269a29c535b47f66129"
     },
     {
       "seq": 6,
-      "event_id": "709ac60c-0cb5-4388-af0d-d28b3e817e9b",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "99cb67f4-8244-43e5-b381-e35c65174b86",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "otel:dvpr_subg_pi_match",
-      "timestamp_utc": "2026-12-10T02:37:23.428062+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.327670+00:00",
       "metrics": {
-        "duration_ms": 0.0826,
-        "h2_max_s21_p95_db": -20.35,
-        "in_eu_s11_p50_db": -25.07,
-        "in_eu_yield_pct": 100.0,
+        "duration_ms": 0.0622,
+        "h2_max_s21_p95_db": -14.86,
+        "in_eu_s11_p50_db": -15.52,
+        "in_eu_yield_pct": 97.0,
         "passed": true,
-        "summary": "EU S11=-25.07dB, US S11=-23.56dB, yield=100.0%, H2=-20.35dB",
-        "us_s11_p50_db": -23.56
+        "summary": "EU S11=-15.52dB, US S11=-15.06dB, yield=97.0%, H2=-14.86dB",
+        "us_s11_p50_db": -15.06
       },
-      "artifact_sha256": "18cbb4c09e0a298f108052c99b26bd80e309681c24c974a841428b319ffda998",
-      "prev_event_hash": "837f9e07a3626e326ef2fb3deedb3ee715dfe6335d9f47829e149f221829002e",
-      "event_hash": "2afefb1c8b4115b556bb3041e875bde9697898780f1536f7f4b6e9fae803888b"
+      "artifact_sha256": "9c22845cb1d0592e3b8ec6079a5a05b61039105ac7cd4efcc2a1f852cda25f0d",
+      "prev_event_hash": "9f6b8aaaf04bd46618fbe9812db2f2ae8681a7c3679d3269a29c535b47f66129",
+      "event_hash": "c2edc36a961367312de74489c9f71f53283abd805ba22bf1a7db03973ee6e0ba"
     },
     {
       "seq": 7,
-      "event_id": "a7122322-6792-497f-b6ab-890012acace4",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "c443a4ad-8329-4073-b638-7de98cf3be40",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "otel:dvpr_aaf_filter",
-      "timestamp_utc": "2026-12-10T02:37:23.435768+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.336199+00:00",
       "metrics": {
         "atten_100mhz_db": -37.47,
-        "duration_ms": 0.0529,
+        "duration_ms": 0.0674,
         "fc_3db_mhz": 1.578,
         "passed": true,
         "summary": "fc=1.578MHz, atten@100MHz=-37.47dB"
       },
-      "artifact_sha256": "605b5fb803d1ae307307de5d3839d08fe38cb3678ebee8876dbfa9aef21d3e6e",
-      "prev_event_hash": "2afefb1c8b4115b556bb3041e875bde9697898780f1536f7f4b6e9fae803888b",
-      "event_hash": "e87ebe92d397c1156b6576db5daf1cfccc662ab9f8966a23e9e812ad32168e44"
+      "artifact_sha256": "f90d4eaec29008e15a1d1c9e09cc721f7232be572b2f257dc4c27064e6fd30b9",
+      "prev_event_hash": "c2edc36a961367312de74489c9f71f53283abd805ba22bf1a7db03973ee6e0ba",
+      "event_hash": "f83f6fd107f9d48aa44f5a2a39de87207603168c740670c7c92d120d99ae4de9"
     },
     {
       "seq": 8,
-      "event_id": "a9c8b9a9-aa4f-4573-a3fd-c235ac977f63",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "729205f5-ceae-424d-8b03-145d0de65711",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "otel:dvpr_esp32_pdn",
-      "timestamp_utc": "2026-12-10T02:37:23.443343+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.343608+00:00",
       "metrics": {
-        "duration_ms": 0.0586,
+        "duration_ms": 0.0516,
         "max_droop_mv": 26.8,
         "passed": true,
         "summary": "droop=26.8mV, vmin=3.2696V",
         "v_min_v": 3.2696
       },
-      "artifact_sha256": "bab887462bab859b2e7b95f07964da18da27f61055442938dc16bbec4aba77c1",
-      "prev_event_hash": "e87ebe92d397c1156b6576db5daf1cfccc662ab9f8966a23e9e812ad32168e44",
-      "event_hash": "87ecf89c27862031bb0ecf97ad606bc4faf984f7bbf8f963bf648ab2a8d370eb"
+      "artifact_sha256": "94dcc2876055d0576cde06695d4534f6a8558e3d3cae7fb01d861601b5945c67",
+      "prev_event_hash": "f83f6fd107f9d48aa44f5a2a39de87207603168c740670c7c92d120d99ae4de9",
+      "event_hash": "9edada7424c60cd268cbb5d9697750520426f698d1736760ec83e820f302c007"
     },
     {
       "seq": 9,
-      "event_id": "07c04949-8dee-43be-a5cd-c12f8f3567ec",
-      "run_id": "dvpr_91a2205ec5_e362b6",
+      "event_id": "1fcf00b2-fd45-40e5-8bbe-449a1488a6b6",
+      "run_id": "dvpr_91a2205ec5_1e418e",
       "intern_id": "local-release",
       "simulation_seed": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
       "event_type": "artifact:physics_audit_json",
-      "timestamp_utc": "2026-12-10T02:37:23.465667+00:00",
+      "timestamp_utc": "2026-12-10T02:59:38.365103+00:00",
       "metrics": {
         "path": "verification\\results\\physics_audit.json",
-        "sha256": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd"
+        "sha256": "e75db712274e679e1794836db471e3addfe5ed808a69263bce7965b04a1061d7"
       },
-      "artifact_sha256": "c7de244f805c560b0943023016944bd02fe38bfd4aad68d3d9b27936de0bfbcd",
-      "prev_event_hash": "87ecf89c27862031bb0ecf97ad606bc4faf984f7bbf8f963bf648ab2a8d370eb",
-      "event_hash": "eaf92fd58cac50b42d7fb5a58a2a1d5a500712618356b2272f3838e67b838141"
+      "artifact_sha256": "e75db712274e679e1794836db471e3addfe5ed808a69263bce7965b04a1061d7",
+      "prev_event_hash": "9edada7424c60cd268cbb5d9697750520426f698d1736760ec83e820f302c007",
+      "event_hash": "0b601a47b6601c86f9bc8ec916f0ed6ad1d8a18a825f9fae8458ca50ad857d93"
     }
   ]
 }
