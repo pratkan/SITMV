@@ -1,17 +1,17 @@
 {
   "schema": "sitmv.git.proof.note.v1",
   "git_sha": "b32412a016876298632161f4205e1f8054e955c8",
-  "git_ref": "refs/heads/main",
+  "git_ref": "refs/tags/v1.2.5",
   "pcb_sha256": "edcc408fa79e31ac5fd130b059db72fff88b88651605ca0d34b0978f72efa54b",
   "sch_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-  "merkle_root": "1de40fa9b7c8b3ab08c35f445843cf74848eaad08989989a4e5ec72950964b43",
+  "merkle_root": "30b9c5282cade1fe7c6c10ceba7a83c87397154cedb303c8165bdea8c67c0f5c",
   "gates_passed": "5/5",
-  "rekor_log_index": "4322936674",
-  "rekor_integrated_utc": "2026-12-10T03:14:36+00:00",
-  "rekor_url": "https://search.sigstore.dev/?logIndex=4322936674",
-  "fulcio_workflow_san": "https://github.com/pratkan/SITMV/.github/workflows/hardware-ci.yml@refs/heads/main",
+  "rekor_log_index": "4322953015",
+  "rekor_integrated_utc": "2026-12-10T03:18:25+00:00",
+  "rekor_url": "https://search.sigstore.dev/?logIndex=4322953015",
+  "fulcio_workflow_san": "https://github.com/pratkan/SITMV/.github/workflows/hardware-ci.yml@refs/tags/v1.2.5",
   "fulcio_oidc_issuer": "https://token.actions.githubusercontent.com",
   "interactive_twin_url": "https://pratkan.github.io/SITMV/",
   "virtual_bringup_dossier_url": "https://pratkan.github.io/SITMV/dossier.html",
-  "manifest_sha256": "f16e52bb6efb5786c4ae30de9b12ab66de26b9a484b11e5e603504e77b9798ed"
+  "manifest_sha256": "4451d1d658823a4a96ec38c7f85a89c952c074f99f48f17b248d258075fbb46d"
 }
