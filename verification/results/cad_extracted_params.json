@@ -1,7 +1,7 @@
 {
   "schema": "sitmv.cad.extracted.v2",
   "schematic_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-  "pcb_sha256": "e6e3b06df0972a8edf3f485a5dcc23bcaff7e0aaad924f56a0f6a653f9f56ec9",
+  "pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
   "schematic_files": [
     "SITMV.kicad_sch"
   ],
@@ -450,7 +450,7 @@
           },
           {
             "ref": "C23",
-            "value": "",
+            "value": "100nF",
             "value_si": null,
             "pkg_est": "0402",
             "pad_span_mm": 1.0,
@@ -3700,7 +3700,7 @@
       },
       {
         "ref": "C23",
-        "value": "",
+        "value": "100nF",
         "footprint": "",
         "layer": "F.Cu",
         "x_mm": 95.73,

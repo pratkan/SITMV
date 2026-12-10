@@ -7429,7 +7429,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "100nF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "ae7fb7f1-b3d7-4694-8461-451188d2762f")

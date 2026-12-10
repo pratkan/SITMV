@@ -2,8 +2,8 @@
   "schema": "sitmv.sim.waveforms.v2.cad_coupled",
   "cad_binding": {
     "kicad_sch_sha256": "a25e001f9887e7e6559ad2bfb99844d8d0728dff98cef26a679eefc9343914bc",
-    "kicad_pcb_sha256": "e6e3b06df0972a8edf3f485a5dcc23bcaff7e0aaad924f56a0f6a653f9f56ec9",
-    "cad_extracted_sha256": "d2394f4ae97ecab48bdcc5f2a43c3b188968f66aa0ef07c78703b5a52ff2472e"
+    "kicad_pcb_sha256": "91a2205ec5888e02778d9bff24ba91901cf92971d4b405e63645b3ed0cba7967",
+    "cad_extracted_sha256": "e29592c32955a03ba27a4ea22e3ad0a6b932faad5260fb2ec0f568816322d436"
   },
   "ngspice_executed": {
     "pdn_tran": false,
@@ -7183,9 +7183,9 @@
       3297.3,
       3297.3,
       3297.3,
-      3282.58,
-      3274.06,
-      3273.11,
+      3282.51,
+      3274.11,
+      3273.12,
       3273.01,
       3273.0,
       3273.0,
@@ -7303,9 +7303,9 @@
       3273.0,
       3273.0,
       3273.0,
-      3287.71,
-      3296.24,
-      3297.19,
+      3287.79,
+      3296.19,
+      3297.17,
       3297.29,
       3297.3,
       3297.3,
@@ -8047,15 +8047,6 @@
         "esr_ohm": 0.22,
         "esl_total_nh": 8.11,
         "dist_mm": 28.16
-      },
-      {
-        "ref": "C23",
-        "pkg": "0402",
-        "c_nom_uf": 0.0,
-        "c_eff_uf": 0.0,
-        "esr_ohm": 0.035,
-        "esl_total_nh": 5.25,
-        "dist_mm": 18.32
       }
     ]
   },

@@ -18,7 +18,7 @@ def simulate_pdn(cad, require_ngspice=False):
     rail = cad['subsystems']['pdn_rails'].get('+3V3_DIG')
     if not rail or not rail['capacitors']:
         raise RuntimeError('FAIL-CLOSED: Missing +3V3_DIG PDN capacitors in CAD')
-    caps = [derate_mlcc(c) for c in rail['capacitors']]
+    caps = [derate_mlcc(c) for c in rail['capacitors'] if (c.get('value_si') or 0.0) > 0.0]
     ng = rail['net_geom']
     tlen, wavg = ng.get('length_mm', 0.0), sum(ng.get('widths_mm', [0.3]))/max(len(ng.get('widths_mm', [0.3])), 1)
     r_tr = 0.00049*((0.55*tlen)/max(wavg, 0.1))
@@ -27,16 +27,17 @@ def simulate_pdn(cad, require_ngspice=False):
     y_mod = lambda f: 1.0/complex(0.04, 2*math.pi*f*0.35e-9 - 1.0/(2*math.pi*f*1.0e-6))  # WROOM-1 internal 1uF module cap
     z_pdn = [round((1.0/abs(1.0/complex(r_ldo+r_tr, 2*math.pi*f*l_ldo) + sum(1.0/complex(c['esr_ohm'], 2*math.pi*f*c['esl_total_h'] - 1.0/max(2*math.pi*f*c['c_eff_f'], 1e-18)) for c in caps) + y_mod(f)))*1000.0, 2) for f in freqs]
     max_z = max(z_pdn)
-    t_us, v_mv, i_ma, ng_ok = [], [], [], False
+    t_us, v_mv, i_ma, ng_ok, ng_err = [], [], [], False, ""
     if shutil.which('ngspice'):
         try:
             lines = ['* SITMV CAD PDN', 'Vsrc vsrc 0 DC 3.3', f'Rldo vsrc n_ldo {r_ldo+r_tr:.5f}', f'Lldo n_ldo vdd {l_ldo:.6e}']
             for idx, c in enumerate(caps):
                 lines += [f'R{idx} vdd n{idx}a {c["esr_ohm"]:.5f}', f'L{idx} n{idx}a n{idx}b {c["esl_total_h"]:.6e}', f'C{idx} n{idx}b 0 {c["c_eff_f"]:.6e}']
-            lines += ['Iload vdd 0 PULSE(0.05 0.50 20u 1u 1u 120u 500u)', '.tran 1u 250u uic', '.control', 'run', 'wrdata pdn_out.txt v(vdd)', '.endc', '.end']
+            lines += ['Iload vdd 0 PULSE(0.05 0.50 20u 1u 1u 120u 500u)', '.control', 'set wr_singlescale', 'tran 1u 250u', 'wrdata pdn_out.txt v(vdd)', '.endc', '.end']
             with tempfile.TemporaryDirectory() as td:
                 sp = Path(td)/'pdn.cir'; sp.write_text(chr(10).join(lines), encoding='utf-8')
-                subprocess.run(['ngspice','-b',str(sp)], cwd=td, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                res = subprocess.run(['ngspice','-b',str(sp)], cwd=td, capture_output=True, text=True)
+                if res.returncode != 0: ng_err = (res.stderr or res.stdout or '').strip()
                 out_f = Path(td)/'pdn_out.txt'
                 if out_f.exists():
                     for ln in out_f.read_text().splitlines():
@@ -44,8 +45,10 @@ def simulate_pdn(cad, require_ngspice=False):
                         if len(p) >= 2:
                             tt = float(p[0])*1e6; t_us.append(round(tt,2)); v_mv.append(round(float(p[1])*1000.0,2)); i_ma.append(500.0 if 20.0<=tt<=140.0 else 50.0)
                     ng_ok = len(t_us) > 50
-        except Exception: ng_ok = False
-    if require_ngspice and not ng_ok: raise RuntimeError('FAIL-CLOSED: ngspice required')
+                elif not ng_err:
+                    ng_err = f'pdn_out.txt missing (rc={res.returncode}): {(res.stderr or res.stdout or "").strip()}'
+        except Exception as exc: ng_err = str(exc); ng_ok = False
+    if require_ngspice and not ng_ok: raise RuntimeError(f'FAIL-CLOSED: ngspice required ({ng_err})')
     if not ng_ok:
         ctot, rser = sum(c['c_eff_f'] for c in caps), r_ldo + r_tr
         esr_eq = 1.0/sum(1.0/c['esr_ohm'] for c in caps)
