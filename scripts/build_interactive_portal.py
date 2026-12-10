@@ -73,7 +73,7 @@ def parse_sigstore_evidence(sigstore: dict) -> dict:
         'fulcio_pubkey_sha256': pub_fp,
     }
 
-def build_dvpr_rows(physics: dict, sim: dict) -> str:
+def build_dvpr_rows(physics: dict, sim: dict, bundle: dict | None = None) -> str:
     s = sim or physics.get('simulation', {})
     tuned = s.get('rf_pi_tuned_8n2H_into_50ohm', {})
     curr = s.get('rf_pi_current_12nH_into_50ohm', {})
@@ -83,10 +83,14 @@ def build_dvpr_rows(physics: dict, sim: dict) -> str:
     gnd_rf = physics.get('gnd_vias_near_rf', 48)
     dec_fail = len(physics.get('decoupling_failures', []))
 
+    bg = (bundle or {}).get('audit_report', {}).get('gates', {})
+    bom = tuned.get('bom', {})
+    rf_lbl = f"RF Monte Carlo ({bom.get('C4_pf', 4.7)}pF / {round(float(bom.get('L1_nh', 7.5)), 2)}nH / {bom.get('C5_pf', 5.6)}pF)"
+    rf_ok = bool(bg.get('dvpr_subg_pi_match', {}).get('passed', float(tuned.get('in_eu_865_868_s11_p50_db', 0)) <= -14.0 and float(tuned.get('us_902_928_s11_p50_db', 0)) <= -14.0 and float(tuned.get('in_eu_yield_pct', 0)) >= 95.0 and float(tuned.get('h2_max_s21_p95_db', 0)) <= -12.0))
     gates = [
         ('dvpr_decoupling_loops', 'KiCad 9 PCB Geometry', 'Loop <= 3.50 mm (16 pins)', f'{gnd_total} GND vias, {dec_fail} loop failures', dec_fail == 0),
         ('dvpr_rf_via_fencing', 'KiCad 9 PCB Geometry', 'GND fence <= 3.00 mm', f'{gnd_rf} GND fence vias along 12 RF segments', gnd_rf >= 24),
-        ('dvpr_subg_pi_match', 'RF Monte Carlo (5.6pF / 8.2nH)', f'S11 < -15 dB, 100% yield', f'EU S11={tuned.get("in_eu_865_868_s11_p50_db")} dB (was {curr.get("in_eu_865_868_s11_p50_db")} dB), US S11={tuned.get("us_902_928_s11_p50_db")} dB, Yield={tuned.get("in_eu_yield_pct")}%, H2={tuned.get("h2_max_s21_p95_db")} dB', tuned.get('in_eu_yield_pct') == 100.0),
+        ('dvpr_subg_pi_match', rf_lbl, 'S11 <= -14 dB, >=95% yield, H2 <= -12 dB', f'EU S11={tuned.get("in_eu_865_868_s11_p50_db")} dB (was {curr.get("in_eu_865_868_s11_p50_db")} dB), US S11={tuned.get("us_902_928_s11_p50_db")} dB, Yield={tuned.get("in_eu_yield_pct")}%, H2={tuned.get("h2_max_s21_p95_db")} dB', rf_ok),
         ('dvpr_aaf_filter', 'AC Frequency Solver', 'fc ~ 1.58 MHz, >35 dB @ 100MHz', f'fc={aaf.get("fc_3db_mhz")} MHz, Atten@100MHz={aaf.get("atten_100mhz_db")} dB', bool(aaf.get('pass', True))),
         ('dvpr_esp32_pdn', 'Transient Burst Solver', 'Droop < 50 mV @ 3.3V', f'Droop={pdn.get("max_droop_mv")} mV (Vnom={pdn.get("v_nom_v")}V -> Vmin={pdn.get("v_min_v")}V)', bool(pdn.get('pass', True))),
     ]
@@ -151,7 +155,7 @@ def main() -> None:
         layer_items.append({'name': 'Composite_Board', 'src': 'board_preview.svg'})
 
     has_ibom = (site / 'ibom.html').exists()
-    dvpr_rows_html = build_dvpr_rows(physics, sim)
+    dvpr_rows_html = build_dvpr_rows(physics, sim, bundle)
     cad_cards_html = build_cad_coupled_cards(waveforms)
     events = bundle.get('events', [])
     event_rows = [

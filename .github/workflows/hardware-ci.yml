@@ -174,9 +174,13 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git fetch origin refs/notes/dvpr-proofs:refs/notes/dvpr-proofs || true
-          git notes --ref=refs/notes/dvpr-proofs add -f -F verification/results/git_proof_note.json "${GITHUB_SHA}"
-          git push origin refs/notes/dvpr-proofs
+          for i in 1 2 3 4 5; do
+            git fetch origin +refs/notes/dvpr-proofs:refs/notes/dvpr-proofs || true
+            git notes --ref=refs/notes/dvpr-proofs add -f -F verification/results/git_proof_note.json "${GITHUB_SHA}"
+            if git push origin refs/notes/dvpr-proofs; then break; fi
+            [ "$i" -eq 5 ] && exit 1
+            sleep $((i * 2))
+          done
 
       - name: Upload Signed Sigstore DVPR Bundle
         uses: actions/upload-artifact@v4

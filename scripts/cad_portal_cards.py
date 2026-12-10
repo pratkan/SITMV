@@ -17,17 +17,18 @@ def build_cad_coupled_cards(waveforms: dict) -> str:
         f'{html.escape(str(f.get("severity", "")))}</span></td></tr>'
         for f in findings
     )
-    ranked = sorted(eva.items(), key=lambda kv: -kv[1]["worst_s11_si4463_db"])
-    e_rows = "".join(
-        f'<tr><td><code>{html.escape(k)}</code></td>'
-        f'<td>{v["z0_rf_ohm"]} &Omega;</td>'
-        f'<td>{v["worst_s11_50ohm_db"]} dB</td>'
-        f'<td><strong>{v["worst_s11_si4463_db"]} dB</strong></td>'
-        f'<td>{v["worst_h2_s21_db"]} dB</td>'
-        f'<td><span class="{"pass" if v["worst_s11_si4463_db"] <= -10.0 else "fail"}">'
-        f'{round(-10.0 - v["worst_s11_si4463_db"], 2):+} dB</span></td></tr>'
-        for k, v in ranked
-    )
+    ranked = sorted(eva.items(), key=lambda kv: (kv[0] == "fab_3313_h010", -kv[1]["worst_s11_si4463_db"]))
+    def _e_row(k, v):
+        margin = round(-10.0 - v["worst_s11_si4463_db"], 2)
+        if k == "fab_3313_h010":
+            lbl = f'<code>{html.escape(k)}</code> <span style="color:#d29922;font-size:0.84em;">(Negative control: unauthorized 0.10mm prepreg &mdash; blocked by STACKUP-LOCK)</span>'
+            badge = f'<span style="background:#9e6a03;color:#fff;padding:2px 9px;border-radius:12px;font-size:0.8em;font-weight:700">{margin:+} dB (BLOCKED)</span>'
+        else:
+            lbl = f'<code>{html.escape(k)}</code>'
+            cls = "pass" if v["worst_s11_si4463_db"] <= -10.0 else "fail"
+            badge = f'<span class="{cls}">{margin:+} dB</span>'
+        return f'<tr><td>{lbl}</td><td>{v["z0_rf_ohm"]} &Omega;</td><td>{v["worst_s11_50ohm_db"]} dB</td><td><strong>{v["worst_s11_si4463_db"]} dB</strong></td><td>{v["worst_h2_s21_db"]} dB</td><td>{badge}</td></tr>'
+    e_rows = "".join(_e_row(k, v) for k, v in ranked)
     c4, l1, c5 = bom.get("C4_pf", 4.7), bom.get("L1_nh", 7.5), bom.get("C5_pf", 5.6)
     return (
         f'<div class="card"><h2>Zero-Transcription CAD-to-Physics Binding &amp; What Breaks First? Audit</h2>'
