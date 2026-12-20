@@ -120,20 +120,20 @@ def simulate_pi_mc(c4_pf: float, l1_nh: float, c5_pf: float, z_load: complex, n_
 
 
 def solve_aaf_exact() -> dict:
-    """Exact differential AC transfer function for U2 -> R1/R2(49.9R) -> C2(1nF) -> U1 ADC."""
-    freqs = np.logspace(3, 8, 1000)
+    """Exact differential AC transfer function for U2 -> R1/R2(1k) -> C2(15nF) -> U1 ADC."""
+    freqs = np.logspace(2, 8, 1201)
     w = 2.0 * np.pi * freqs
-    z_c2 = 0.04 + 1j * (w * 0.4e-9 - 1.0 / (w * 1.0e-9))
+    z_c2 = 0.04 + 1j * (w * 0.45e-9 - 1.0 / (w * 15.0e-9))
     y_adc = (1.0 / 10e6) + 1j * w * 4.0e-12
     z_load = 1.0 / (1.0 / z_c2 + y_adc)
-    h = z_load / (99.8 + z_load)
+    h = z_load / (2000.0 + z_load)
     mag_db = 20.0 * np.log10(np.abs(h))
     idx_3db = int(np.argmin(np.abs(mag_db + 3.0)))
     idx_100m = int(np.argmin(np.abs(freqs - 100e6)))
     return {
         "fc_3db_mhz": round(float(freqs[idx_3db] / 1e6), 3),
         "atten_100mhz_db": round(float(mag_db[idx_100m]), 2),
-        "pass": 1.47 <= (freqs[idx_3db] / 1e6) <= 1.71,
+        "pass": 0.0045 <= (freqs[idx_3db] / 1e6) <= 0.0062,
     }
 
 
@@ -226,7 +226,7 @@ if __name__ == '__main__':
     aaf_ref, pdn_ref = solve_aaf_exact(), solve_pdn_transient_exact()
     if wf.get('aaf_filter', {}).get('ngspice'):
         a = wf['aaf_filter']
-        aaf_out = {'fc_3db_mhz': round(float(a['fc_mhz']), 3), 'atten_100mhz_db': round(float(a['atten_100mhz_db']), 2), 'cmrr_1mhz_db': a.get('cmrr_1mhz_db'), 'cmrr_100mhz_db': a.get('cmrr_100mhz_db'), 'cmrr_ideal_100mhz_db': a.get('cmrr_ideal_100mhz_db'), 'fc_cross_solver_err_pct': a.get('fc_cross_solver_err_pct'), 'solver_backend': a.get('solver_backend', 'ngspice'), 'independent_analytic_ref': aaf_ref, 'pass': 1.47 <= float(a['fc_mhz']) <= 1.71 and float(a['atten_100mhz_db']) <= -35.0}
+        aaf_out = {'fc_3db_mhz': round(float(a['fc_mhz']), 3), 'atten_100mhz_db': round(float(a['atten_100mhz_db']), 2), 'cmrr_1mhz_db': a.get('cmrr_1mhz_db'), 'cmrr_100mhz_db': a.get('cmrr_100mhz_db'), 'cmrr_ideal_100mhz_db': a.get('cmrr_ideal_100mhz_db'), 'fc_cross_solver_err_pct': a.get('fc_cross_solver_err_pct'), 'solver_backend': a.get('solver_backend', 'ngspice'), 'independent_analytic_ref': aaf_ref, 'pass': 0.0045 <= float(a['fc_mhz']) <= 0.0062 and float(a['atten_100mhz_db']) <= -35.0}
         ng_aaf = True
     else:
         aaf_out = aaf_ref

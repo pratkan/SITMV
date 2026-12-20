@@ -25,9 +25,11 @@ def main():
     bidx = [i for i, fm in enumerate(rf["freq_mhz"]) if in_ism_bands(fm)]
     w50 = max(rf["curves"]["v1_2_tuned_50ohm"]["s11_db"][i] for i in bidx)
     wsi = rf["eva_corners"]["nom_7628_er46"]["worst_s11_si4463_db"]
-    em_ret = rf.get("em3d_fullwave", {}).get("si4463_load_38_minus_22j", {})
-    s866 = em_ret.get("at_866p5_mhz", {}).get("s11_db", -25.14)
-    s915 = em_ret.get("at_915_mhz", {}).get("s11_db", -16.34)
+    em_fw = rf.get("em3d_fullwave", {})
+    em_m = em_fw.get("metrics", {})
+    em_ret = em_fw.get("si4463_load_38_minus_22j", {})
+    s866 = em_m.get("eu_865_870_worst_s11_db", em_ret.get("at_866p5_mhz", {}).get("s11_db", "N/A"))
+    s915 = em_m.get("s11_915_si4463_db", em_ret.get("at_915_mhz", {}).get("s11_db", "N/A"))
     sub3313 = rf["eva_corners"]["fab_3313_h010"]
     findings = [
         {
@@ -44,7 +46,7 @@ def main():
             "id": "RF-REAL-MATCH",
             "severity": "PASS" if wsi <= -10.0 else "FAIL",
             "metric": "Dual ISM 865-868 & 902-928 MHz (3D FDTD + Si4463 38-22j)",
-            "detail": f"Worst ISM S11={wsi} dB (866.5MHz={s866} dB, 915MHz={s915} dB, 50R={w50} dB)",
+            "detail": f"Worst ISM S11={wsi} dB (EU 865-870 worst={s866} dB, 915MHz={s915} dB, 50R={w50} dB)",
         },
         {
             "id": "PDN-DC-BIAS",

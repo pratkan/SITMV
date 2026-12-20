@@ -3,7 +3,7 @@
 """
 Gate DVPR-06 (SITM-APEX): 3D Full-Wave 2-Port FDTD EM Co-Simulation (OpenEMS / CSXCAD)
 Extracts SUBG_RF / SUBG_MATCH geometry from SITMV.kicad_pcb, runs converged 2-pass 3D FDTD
-(J3.1 -> U4.3 and U4.3 -> J3.1), exports full 2-port em_3d_sparameters.s2p and dvpr_06_em3d.json,
+(J3.1 -> SUBG_MATCH exit [C39.2 or U4] and back), exports full 2-port em_3d_sparameters.s2p and dvpr_06_em3d.json,
 and runs via-stub inductance, In1.Cu return continuity, and phantom near-field SAR/depth audits.
 """
 
@@ -270,7 +270,7 @@ def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> Ex
 
 def _detect_rf_terminals(geom: ExtractedRfGeometry) -> tuple[tuple[float, float], tuple[float, float], dict[str, str]]:
     raw = Path(geom.pcb_path).read_text(encoding="utf-8")
-    pad_owners: dict[tuple[float, float], str] = {}
+    pads: list[tuple[float, float, str, str]] = []
     for fp_blk in _iter_sexpr_blocks(raw, "footprint"):
         rm = re.search(r'\(property\s+"Reference"\s+"([^"]+)"', fp_blk)
         am = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+))?\)", fp_blk)
@@ -283,26 +283,55 @@ def _detect_rf_terminals(geom: ExtractedRfGeometry) -> tuple[tuple[float, float]
         for pb in _iter_sexpr_blocks(fp_blk, "pad"):
             pm = re.search(r'\(pad\s+"([^"]+)"', pb)
             pam = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)", pb)
+            pnm = re.search(r'\(net\s+\d+\s+"([^"]*)"\)', pb)
             if pm and pam:
                 px, py = float(pam.group(1)), float(pam.group(2))
-                gx = round(fx + px * cr - py * sr, 2)
-                gy = round(fy + px * sr + py * cr, 2)
-                pad_owners[(gx, gy)] = f"{ref}.{pm.group(1)}"
+                # KiCad Y-down CCW rotation (matches pcbnew RotatePoint)
+                gx = fx + px * cr + py * sr
+                gy = fy - px * sr + py * cr
+                pads.append((gx, gy, f"{ref}.{pm.group(1)}", pnm.group(1) if pnm else ""))
 
-    ic_pt = None
+    def _nearest_pad(pt: tuple[float, float], net_name: str, tol_mm: float = 0.30) -> tuple[str, str]:
+        best_d = tol_mm
+        best = ("", "")
+        for gx, gy, owner, pnet in pads:
+            if pnet and net_name and pnet.upper() != net_name.upper():
+                continue
+            d = math.hypot(pt[0] - gx, pt[1] - gy)
+            if d <= best_d:
+                best_d = d
+                best = (owner, pnet)
+        return best
+
+    u_pt = None
+    c39_pt = None
     ant_pt = None
     matched: dict[str, str] = {}
+    match_pts: list[tuple[tuple[float, float], str]] = []
     for seg in geom.rf_segments:
         for pt in (seg.start, seg.end):
-            key = (round(pt[0], 2), round(pt[1], 2))
-            owner = pad_owners.get(key, "")
+            owner, pnet = _nearest_pad(pt, seg.net_name)
             if owner:
                 matched[owner] = f"{pt[0]:.2f},{pt[1]:.2f}"
                 if owner.startswith("U"):
-                    ic_pt = pt
+                    u_pt = pt
                 elif owner.startswith(("J", "AE", "ANT", "CON")):
                     ant_pt = pt
-    return ant_pt or geom.rf_segments[-1].end, ic_pt or geom.rf_segments[0].start, matched
+                elif owner == "C39.2":
+                    c39_pt = pt
+                if seg.net_name.upper() == "SUBG_MATCH" or pnet.upper() == "SUBG_MATCH":
+                    match_pts.append((pt, owner))
+
+    ant_final = ant_pt or geom.rf_segments[-1].end
+    if u_pt is not None:
+        ic_final = u_pt
+    elif c39_pt is not None:
+        ic_final = c39_pt
+    elif match_pts:
+        ic_final = max(match_pts, key=lambda x: math.hypot(x[0][0] - ant_final[0], x[0][1] - ant_final[1]))[0]
+    else:
+        ic_final = geom.rf_segments[0].start
+    return ant_final, ic_final, matched
 
 
 def compute_via_stub_and_gnd_audit(geom: ExtractedRfGeometry, freq_hz: float = 915e6) -> dict[str, Any]:
@@ -574,6 +603,8 @@ def run_openems_fdtd(
     phantom_gap_mm: float = 2.0,
     nr_ts: int = 150000,
     fc_hz: float = 600.0e6,
+    z_load_re: float = 38.0,
+    z_load_im: float = -22.0,
 ) -> dict[str, Any]:
     sim_dir = sim_dir.resolve()
     sim_dir.mkdir(parents=True, exist_ok=True)
@@ -619,7 +650,7 @@ def run_openems_fdtd(
     s11_50 = p1_a.uf_ref / p1_a.uf_inc
     s21_50 = p2_a.uf_ref / p1_a.uf_inc
 
-    # Pass 2: Excite Port 2 (U4.3) -> S22, S12
+    # Pass 2: Excite Port 2 (SUBG_MATCH exit / C39.2 or U4) -> S22, S12
     fdtd2, _, p1_b, p2_b, _ = _build_fdtd_scene(
         geom, ant_pt, ic_pt, 2, phantom_er, phantom_sigma_s_m, phantom_gap_mm, nr_ts, fc_hz
     )
@@ -635,7 +666,7 @@ def run_openems_fdtd(
     s12_50 = p1_b.uf_ref / p2_b.uf_inc
 
     s11_si4463 = _normalize_z0_to_load_2port(
-        s11_50, s21_50, s12_50, s22_50, z_load=complex(38.0, -14.0), z0=50.0
+        s11_50, s21_50, s12_50, s22_50, z_load=complex(z_load_re, z_load_im), z0=50.0
     )
 
     s11_db = 20.0 * np.log10(np.maximum(np.abs(s11_si4463), 1e-9))
@@ -684,15 +715,29 @@ def run_openems_fdtd(
             "full_band_worst_s11_50r_db": round(band_worst_s11_50, 2),
             "max_insertion_loss_50r_db": round(max_il_db, 3),
         },
-        "touchstone_s2p": str(s2p_path),
+        "z_load_ohm": f"{z_load_re:+.1f}{z_load_im:+.1f}j",
+        "touchstone_s2p": "verification/results/em_3d_sparameters.s2p",
     }
 
 
+def _extract_bom_pi_values(pcb_path: Path) -> dict[str, str]:
+    raw = pcb_path.read_text(encoding="utf-8")
+    vals: dict[str, str] = {}
+    for fp_blk in _iter_sexpr_blocks(raw, "footprint"):
+        rm = re.search(r'\(property\s+"Reference"\s+"(C4|L1|C5)"', fp_blk)
+        vm = re.search(r'\(property\s+"Value"\s+"([^"]+)"', fp_blk)
+        if rm and vm:
+            vals[rm.group(1)] = vm.group(1).strip()
+    return vals
+
+
 def evaluate_dvpr_06(pcb_path: str = "SITMV.kicad_pcb", export_only: bool = False, **kwargs: Any) -> dict[str, Any]:
+    pcb_p = Path(pcb_path)
     out_json = Path("verification/results/dvpr_06_em3d.json").resolve()
     sim_dir = Path("verification/results/openems_3d").resolve()
-    geom = extract_rf_geometry_from_pcb(Path(pcb_path))
+    geom = extract_rf_geometry_from_pcb(pcb_p)
     result = run_openems_fdtd(geom, sim_dir=sim_dir, export_only=export_only, **kwargs)
+    result["bom_pi_values"] = _extract_bom_pi_values(pcb_p)
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
@@ -707,6 +752,8 @@ def main() -> int:
     parser.add_argument("--phantom-er", type=float, default=55.0)
     parser.add_argument("--phantom-sigma", type=float, default=0.97)
     parser.add_argument("--phantom-gap-mm", type=float, default=2.0)
+    parser.add_argument("--z-load-re", type=float, default=38.0)
+    parser.add_argument("--z-load-im", type=float, default=-22.0)
     args = parser.parse_args()
     report = evaluate_dvpr_06(
         pcb_path=args.pcb,
@@ -716,6 +763,8 @@ def main() -> int:
         phantom_er=args.phantom_er,
         phantom_sigma_s_m=args.phantom_sigma,
         phantom_gap_mm=args.phantom_gap_mm,
+        z_load_re=args.z_load_re,
+        z_load_im=args.z_load_im,
     )
     print(json.dumps(report, indent=2))
     return 0 if report.get("passed", True) else 1

@@ -147,7 +147,7 @@ def simulate_aaf(cad, require_ngspice=False):
     lp, ln_ind = max(0.5, len_p) * 0.32e-9, max(0.5, len_n) * 0.32e-9
     cp_cm, cn_cm = max(0.5, len_p) * 0.07e-12 + 2.0e-12, max(0.5, len_n) * 0.07e-12 + 2.0e-12
     body = [f'Lp midp ainp {lp:.6e}', f'Ln midn ainn {ln_ind:.6e}', f'Cp ainp 0 {cp_cm:.6e}', f'Cn ainn 0 {cn_cm:.6e}', 'Radc ainp ainn 1e6', f'Cadc ainp ainn {cadc:.6e}', f'Rc2 ainp c2a {esr:.4f}', f'Lc2 c2a c2b {esl:.6e}', f'C2 c2b ainn {c2:.6e}']
-    diff_lines = ['* SITMV AAF Differential Bode', 'Vp inp 0 DC 0 AC 0.5', 'Vn inn 0 DC 0 AC -0.5', f'R1 inp midp {r1:.4f}', f'R2 inn midn {r2:.4f}', *body, '.control', 'set wr_singlescale', 'ac dec 40 10k 200meg', 'wrdata aaf_diff.txt vdb(ainp,ainn) vp(ainp,ainn)', '.endc', '.end']
+    diff_lines = ['* SITMV AAF Differential Bode', 'Vp inp 0 DC 0 AC 0.5', 'Vn inn 0 DC 0 AC -0.5', f'R1 inp midp {r1:.4f}', f'R2 inn midn {r2:.4f}', *body, '.control', 'set wr_singlescale', 'ac dec 40 100 200meg', 'wrdata aaf_diff.txt vdb(ainp,ainn) vp(ainp,ainn)', '.endc', '.end']
     ok_diff, raw_diff, backend = _run_ngspice_deck(diff_lines, 'aaf_diff.txt', 'sitmv_aaf_diff_ac.cir')
     freqs, mag, ph = [], [], []
     if ok_diff:
@@ -155,10 +155,10 @@ def simulate_aaf(cad, require_ngspice=False):
             p = ln.split()
             if len(p) >= 3: freqs.append(round(float(p[0]), 1)); mag.append(round(float(p[1]), 2)); ph.append(round(math.degrees(float(p[2])), 2))
         ok_diff = len(freqs) > 50
-    cm_ideal_lines = ['* SITMV AAF Ideal Passive CMRR (Optimistic Bound)', 'Vp inp 0 DC 0 AC 1.0', 'Vn inn 0 DC 0 AC 1.0', f'R1 inp midp {r1 * 1.01:.4f}', f'R2 inn midn {r2 * 0.99:.4f}', *body, '.control', 'set wr_singlescale', 'ac dec 40 10k 200meg', 'wrdata aaf_cm_ideal.txt vdb(ainp,ainn)', '.endc', '.end']
+    cm_ideal_lines = ['* SITMV AAF Ideal Passive CMRR (Optimistic Bound)', 'Vp inp 0 DC 0 AC 1.0', 'Vn inn 0 DC 0 AC 1.0', f'R1 inp midp {r1 * 1.01:.4f}', f'R2 inn midn {r2 * 0.99:.4f}', *body, '.control', 'set wr_singlescale', 'ac dec 40 100 200meg', 'wrdata aaf_cm_ideal.txt vdb(ainp,ainn)', '.endc', '.end']
     ok_cmi, raw_cmi, _ = _run_ngspice_deck(cm_ideal_lines, 'aaf_cm_ideal.txt', 'sitmv_aaf_cmrr_ideal_ac.cir')
     cmrr_ideal = [round(-float(ln.split()[1]), 2) for ln in raw_cmi.splitlines() if len(ln.split()) >= 2] if ok_cmi else []
-    cm_phys_lines = ['* SITMV AAF Physical PCB + Active ADC/VGA Worst-Case CMRR', 'Vcm vcm 0 DC 0 AC 1.0', 'Rvp vcm drv_p 10.0', 'Rvn vcm drv_n 12.0', f'R1 drv_p midp {r1 * 1.01:.4f}', f'R2 drv_n midn {r2 * 0.99:.4f}', f'Lp midp c2p {lp:.6e}', f'Ln midn c2n {ln_ind:.6e}', f'Cp c2p 0 {cp_cm + 0.5e-12:.6e}', f'Cn c2n 0 {cn_cm:.6e}', f'Rc2 c2p c2a {esr:.4f}', 'Lc2 c2a c2b 0.85e-9', f'C2 c2b c2n {c2:.6e}', 'Lstub_p c2p ainp 1.2e-9', 'Lstub_n c2n ainn 1.8e-9', 'Cpin_p ainp 0 2.0e-12', 'Cpin_n ainn 0 2.6e-12', 'Radc ainp ainn 1e6', f'Cadc ainp ainn {cadc:.6e}', 'Ecm1 cm_h 0 ainp 0 0.5', 'Ecm2 cm_buf cm_h ainn 0 0.5', 'Ccm_f cm_buf cm_hp 1.59e-12', 'Rcm_g cm_hp 0 1e3', 'Eadc_cm ainp_eff ainp cm_hp 0 0.006', '.control', 'set wr_singlescale', 'ac dec 40 10k 200meg', 'wrdata aaf_cm_phys.txt vdb(ainp_eff,ainn)', '.endc', '.end']
+    cm_phys_lines = ['* SITMV AAF Physical PCB + Active ADC/VGA Worst-Case CMRR', 'Vcm vcm 0 DC 0 AC 1.0', 'Rvp vcm drv_p 10.0', 'Rvn vcm drv_n 12.0', f'R1 drv_p midp {r1 * 1.01:.4f}', f'R2 drv_n midn {r2 * 0.99:.4f}', f'Lp midp c2p {lp:.6e}', f'Ln midn c2n {ln_ind:.6e}', f'Cp c2p 0 {cp_cm + 0.5e-12:.6e}', f'Cn c2n 0 {cn_cm:.6e}', f'Rc2 c2p c2a {esr:.4f}', 'Lc2 c2a c2b 0.85e-9', f'C2 c2b c2n {c2:.6e}', 'Lstub_p c2p ainp 1.2e-9', 'Lstub_n c2n ainn 1.8e-9', 'Cpin_p ainp 0 2.0e-12', 'Cpin_n ainn 0 2.6e-12', 'Radc ainp ainn 1e6', f'Cadc ainp ainn {cadc:.6e}', 'Ecm1 cm_h 0 ainp 0 0.5', 'Ecm2 cm_buf cm_h ainn 0 0.5', 'Ccm_f cm_buf cm_hp 1.59e-12', 'Rcm_g cm_hp 0 1e3', 'Eadc_cm ainp_eff ainp cm_hp 0 0.006', '.control', 'set wr_singlescale', 'ac dec 40 100 200meg', 'wrdata aaf_cm_phys.txt vdb(ainp_eff,ainn)', '.endc', '.end']
     ok_cmp, raw_cmp, _ = _run_ngspice_deck(cm_phys_lines, 'aaf_cm_phys.txt', 'sitmv_aaf_cmrr_phys_ac.cir')
     cmrr_phys = [round(-float(ln.split()[1]), 2) for ln in raw_cmp.splitlines() if len(ln.split()) >= 2] if ok_cmp else []
     ok_cm = len(cmrr_ideal) == len(freqs) and len(cmrr_phys) == len(freqs) and len(freqs) > 50

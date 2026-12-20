@@ -386,9 +386,64 @@ def run_hardware_dvpr_pipeline(
             )
 
         with tracer.start_as_current_span("dvpr_subg_pi_match") as span:
+            em_m = em3d_data.get("metrics", {})
+            em_c = em3d_data.get("convergence", {})
+            bom_pi = em3d_data.get("bom_pi_values", {})
             retuned_3d = em3d_data.get("retuned_bom_3d_fdtd_si4463", {})
-            if retuned_3d:
+            if em_m and bom_pi:
                 pcb_vals: dict[str, str] = {}
+                for ref in ("C4", "L1", "C5"):
+                    m_val = re.search(
+                        r'\(property\s+"Reference"\s+"' + ref + r'"[\s\S]{0,600}?\(property\s+"Value"\s+"([^"]+)"',
+                        pcb_text,
+                    )
+                    if m_val:
+                        pcb_vals[ref] = m_val.group(1).strip()
+
+                norm = lambda s: s.replace(" ", "").lower()
+                bom_ok = all(
+                    bool(bom_pi.get(r)) and norm(pcb_vals.get(r, "")) == norm(str(bom_pi.get(r, "")))
+                    for r in ("C4", "L1", "C5")
+                )
+                s11_eu = float(em_m.get("eu_865_870_worst_s11_db", 0.0))
+                s11_915 = float(em_m.get("s11_915_si4463_db", 0.0))
+                us_edge_s11 = float(em_m.get("us_902_928_worst_s11_db", 0.0))
+                il_915 = float(em_m.get("il_915_50r_db", 99.0))
+                max_il = float(em_m.get("max_insertion_loss_50r_db", 99.0))
+                recip_db = float(em_c.get("reciprocity_max_err_db", 99.0))
+
+                g_915 = 10.0 ** (s11_915 / 20.0)
+                vswr_915 = (1.0 + g_915) / max(1.0 - g_915, 1e-6)
+                g_eu = 10.0 ** (s11_eu / 20.0)
+                vswr_eu = (1.0 + g_eu) / max(1.0 - g_eu, 1e-6)
+
+                pi_ok = (
+                    bom_ok
+                    and bool(em3d_data.get("passed", False))
+                    and s11_eu <= -14.0
+                    and s11_915 <= -14.0
+                    and us_edge_s11 <= -12.0
+                    and il_915 <= 1.0
+                    and max_il <= 1.0
+                    and recip_db <= 0.10
+                )
+                span.set_attribute("solver", str(em3d_data.get("solver", "OpenEMS_3D_FDTD_2Port")))
+                span.set_attribute("pcb_bom_synced", bom_ok)
+                span.set_attribute("eu_865_870_worst_s11_db", s11_eu)
+                span.set_attribute("s11_915_mhz_db", s11_915)
+                span.set_attribute("us_902_928_worst_s11_db", us_edge_s11)
+                span.set_attribute("il_915_50r_db", il_915)
+                span.set_attribute("max_il_50r_db", max_il)
+                span.set_attribute("reciprocity_max_delta_db", recip_db)
+                span.set_attribute("passed", pi_ok)
+                span.set_attribute(
+                    "summary",
+                    f"3D FDTD SI4463 (C4={bom_pi.get('C4')}, L1={bom_pi.get('L1')}, C5={bom_pi.get('C5')}): "
+                    f"EU worst S11={s11_eu}dB (VSWR {vswr_eu:.2f}), 915MHz S11={s11_915}dB (VSWR {vswr_915:.2f}), "
+                    f"US worst S11={us_edge_s11}dB, IL@915={il_915}dB, recip={recip_db}dB",
+                )
+            elif retuned_3d:
+                pcb_vals = {}
                 for ref in ("C4", "L1", "C5"):
                     m_val = re.search(
                         r'\(property\s+"Reference"\s+"' + ref + r'"[\s\S]{0,600}?\(property\s+"Value"\s+"([^"]+)"',
@@ -433,7 +488,7 @@ def run_hardware_dvpr_pipeline(
                 span.set_attribute("passed", pi_ok)
                 span.set_attribute(
                     "summary",
-                    f"3D FDTD SI4463 (C4=C5=7.5pF, L1=4.7nH): 866.5MHz S11={s11_866}dB (VSWR {vswr_866:.2f}), "
+                    f"3D FDTD SI4463 (legacy): 866.5MHz S11={s11_866}dB (VSWR {vswr_866:.2f}), "
                     f"915MHz S11={s11_915}dB (VSWR {vswr_915:.2f}), H2={h2_gt}dB, recip={recip_db}dB",
                 )
             else:

@@ -47,7 +47,7 @@
     "full_band_worst_s11_50r_db": -12.11,
     "max_insertion_loss_50r_db": 0.441
   },
-  "touchstone_s2p": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\em_3d_sparameters.s2p",
+  "touchstone_s2p": "verification/results/em_3d_sparameters.s2p",
   "bom_pi_values": {
     "C4": "2.7pF",
     "L1": "5.6nH",
