@@ -1,0 +1,44 @@
+{
+  "schema": "SITMV_v2.0.0_KiCad9_Footprint_Map",
+  "locked": {
+    "C1-C13,C15,C21-C25": "Capacitor_SMD:C_0402_1005Metric",
+    "C14,C16-C20": "Capacitor_SMD:C_0805_2012Metric",
+    "R1-R4": "Resistor_SMD:R_0402_1005Metric",
+    "R_VC1_TOP,R_VC2_TOP,R_VC1_BOT,R_VC2_BOT (optional)": "Resistor_SMD:R_0402_1005Metric",
+    "L1": "Inductor_SMD:L_0402_1005Metric",
+    "FID1-FID3": "Fiducial:Fiducial_1mm_Mask3mm",
+    "U3A (SKY13575-639LF)": "RF:Skyworks_SKY13575_639LF",
+    "U4 (SI4463-C2A-GMR)": "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm_ThermalVias",
+    "U5 (ESP32-S3-WROOM-1-N16R8)": "RF_Module:ESP32-S3-WROOM-1",
+    "U7,U8 (LP5907MFX-3.3/NOPB)": "Package_TO_SOT_SMD:SOT-23-5",
+    "U9 (AP2112K-3.3TRG1)": "Package_TO_SOT_SMD:SOT-23-5"
+  },
+  "symbols_verified": {
+    "U3A": "RF_Switch:SKY13575-639LF"
+  },
+  "verify_against_datasheet": {
+    "U1 (if ADS131M02IPWR)": "Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm",
+    "U2 (if TSSOP-24)": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+    "Y1 (if OT2JI-111-8.192M)": "Oscillator:Oscillator_SMD_SeikoEpson_SG8002CE-4Pin_3.2x2.5mm",
+    "Y2 (SX3TA30.000B020J005S)": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm (vs SG8002CE-4Pin)",
+    "J1,J3 (KH-SMA-KE8-G)": "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount (check 1.6mm edge slot)"
+  },
+  "tbd_decisions": [
+    "U6 (+5V_IN source: passive ferrite/LC pi-filter vs >5.5V LDO input)",
+    "U1+Y1 (ADS131M02IPWR 8.192MHz vs 24.576MHz ADC) and U2 (true VGA vs FDA)",
+    "U3B active LNA replacement (BGA2818,115 is EOL \u2014 LTB 2026-06-30)",
+    "J2 mating carrier connector family/row-count/gender/stack height",
+    "J1/J3 populate vs DNP for hand soldering"
+  ],
+  "sky13575_mod_audit": {
+    "exists": true,
+    "path": "C:\\Program Files\\KiCad\\9.0\\share\\kicad\\footprints\\RF.pretty\\Skyworks_SKY13575_639LF.kicad_mod",
+    "unnamed_paste_apertures": 4,
+    "signal_pads_1_to_14_ok": 14,
+    "ep_pad_15_layers": [
+      "F.Cu",
+      "F.Mask"
+    ],
+    "ok": true
+  }
+}

@@ -1,0 +1,21 @@
+(version 1)
+
+# Board-wide baselines (KiCad evaluates rules bottom-up; these run last)
+(rule "Board edge clearance 0.35mm"
+    (constraint edge_clearance (min 0.35mm)))
+
+(rule "Board min hole size 0.30mm"
+    (constraint hole_size (min 0.30mm)))
+
+# Scoped footprint-intrinsic exceptions (higher priority)
+(rule "Allow J1/J3 edge-mount SMA pads at board edge"
+    (condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J3')")
+    (constraint edge_clearance (min -1mm)))
+
+(rule "Allow U4/U5 embedded 0.20mm thermal PTH holes"
+    (condition "A.Type == 'Pad' && (A.memberOfFootprint('U4') || A.memberOfFootprint('U5'))")
+    (constraint hole_size (min 0.20mm)))
+
+(rule "Allow U3 internal 0.1957mm pad-to-pad spacing"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U3') && B.memberOfFootprint('U3')")
+    (constraint clearance (min 0.19mm)))

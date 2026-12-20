@@ -1,0 +1,58 @@
+=== SITMV v2.0.0 PINOUT & FOOTPRINT AUDIT ===
+Footprints scanned : 47
+Placeholder/empty  : 47
+  [PLACEHOLDER] C1 (SITMV_Local:C1_100pF)
+  [PLACEHOLDER] C10 (SITMV_Local:C10_100nF)
+  [PLACEHOLDER] C11 (SITMV_Local:C11_100nF)
+  [PLACEHOLDER] C12 (SITMV_Local:C12_100nF)
+  [PLACEHOLDER] C13 (SITMV_Local:C13_100nF)
+  [PLACEHOLDER] C14 (SITMV_Local:C14_10uF)
+  [PLACEHOLDER] C15 (SITMV_Local:C15_100nF)
+  [PLACEHOLDER] C16 (SITMV_Local:C16_10uF)
+  [PLACEHOLDER] C17 (SITMV_Local:C17_10uF)
+  [PLACEHOLDER] C18 (SITMV_Local:C18_10uF)
+  [PLACEHOLDER] C19 (SITMV_Local:C19_10uF)
+  [PLACEHOLDER] C2 (SITMV_Local:C2_1nF)
+  [PLACEHOLDER] C20 (SITMV_Local:C20_10uF)
+  [PLACEHOLDER] C21 (SITMV_Local:C7_100nF)
+  [PLACEHOLDER] C22 (SITMV_Local:C7_100nF)
+  [PLACEHOLDER] C23 (EMPTY)
+  [PLACEHOLDER] C24 (SITMV_Local:C10_100nF)
+  [PLACEHOLDER] C25 (SITMV_Local:C10_100nF)
+  [PLACEHOLDER] C3 (SITMV_Local:C3_1nF)
+  [PLACEHOLDER] C4 (SITMV_Local:C4_3.3pF)
+  ... and 27 more
+
+CRITICAL pinout faults (23):
+  [CRIT] U4.2 (RXp): invalid net 'GND' (needs differential RX match).
+  [CRIT] U4.3 (RXn): invalid net 'SUBG_MATCH' (needs differential RX match, not TX match).
+  [CRIT] U4.4 (TX): invalid net 'GND' (PA open-drain output must not be GND/NC).
+  [CRIT] U4.5 (NC): should float, found 'GND'.
+  [CRIT] U4.8 (VDD): expected +3V3_RF, found 'GND'.
+  [CRIT] U4.9 (GPIO0): clock routed to GPIO0 ('SUBG_XTAL_IN') instead of pin 17 (XIN).
+  [CRIT] U4.11 (nIRQ): active-LOW interrupt shorted to GND.
+  [CRIT] U4.12 (SCLK): expected SPI clock, found 'SI_IRQ_N'.
+  [CRIT] U4.13 (SDO): expected SPI MISO, found 'SI_CS_N'.
+  [CRIT] U4.14 (SDI): expected SPI MOSI, found 'SI_MISO'.
+  [CRIT] U4.15 (nSEL): expected SPI CS, found 'SI_MOSI'.
+  [CRIT] U4.17 (XIN): expected 25-32 MHz XTAL/TCXO net, found 'unconnected-(U4-Pad17)'.
+  [CRIT] U4.18 (GND): expected GND, found 'SI_SCLK'.
+  [CRIT] U4.19 (GPIO2): driven directly by power rail '+3V3_RF'.
+  [CRIT] U5.2 (3V3): expected +3V3_DIG, found 'unconnected-(U5-Pad2)'.
+  [CRIT] U5.3 (EN): must have RC pull-up (10k + 1uF), found 'unconnected-(U5-Pad3)'.
+  [CRIT] U5.16 (IO46 strapping): tied directly to power rail '+3V3_DIG'.
+  [CRIT] U5.27 (IO0 strapping): SPI signal 'SI_SCLK' conflicts with boot strapping.
+  [CRIT] U5.28 (IO35): reserved for Octal SPI PSRAM on -R8; found 'SI_MOSI'.
+  [CRIT] U5.29 (IO36): reserved for Octal SPI PSRAM on -R8; found 'SI_MISO'.
+  [CRIT] U5.30 (IO37): reserved for Octal SPI PSRAM on -R8; found 'SI_CS_N'.
+  [CRIT] Y2.1 (NC/GND): tied to power rail '+3V3_RF' (must be NC or GND on SX3TA).
+  [CRIT] U6 bridges +5V_IN -> +5V_ANA (zero linear regulator dropout headroom).
+
+Warnings (5):
+  [WARN] U4.1 (SDN): tied to GND (always enabled); MCU net SI_SDN preferred.
+  [WARN] U4.10 (GPIO1): tied to GND.
+  [WARN] U4.20 (GPIO3): tied to GND.
+  [WARN] U5.14 (USB_D+/IO20): tied to GND.
+  [WARN] U5.15 (IO3 strapping): tied to GND.
+
+Draft BOM written: fab_v2.0.0\SITMV_v2.0.0_JLC_BOM_draft.csv (44 total parts)

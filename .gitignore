@@ -38,3 +38,6 @@ verification/results/openems_3d/port2_run/
 verification/results/spice_decks/sitmv_pa_harmonics_*
 verification/results/spice_decks/sitmv_pdn_rogue_*
 verification/results/spice_decks/sitmv_rf_aaf_rect_*
+
+*.lck
+~*.lck
