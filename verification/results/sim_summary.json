@@ -14,17 +14,17 @@
     }
   },
   "rf_pi_tuned_8n2H_into_50ohm": {
-    "in_eu_865_868_s11_p50_db": -24.01,
-    "us_902_928_s11_p50_db": -27.68,
-    "in_eu_yield_pct": 100.0,
-    "us_yield_pct": 100.0,
-    "in_eu_s21_p50_db": -0.24,
-    "us_s21_p50_db": -0.24,
-    "h2_max_s21_p95_db": -1.68,
+    "in_eu_865_868_s11_p50_db": -13.96,
+    "us_902_928_s11_p50_db": -15.19,
+    "in_eu_yield_pct": 47.0,
+    "us_yield_pct": 92.0,
+    "in_eu_s21_p50_db": -0.42,
+    "us_s21_p50_db": -0.4,
+    "h2_max_s21_p95_db": -2.18,
     "bom": {
-      "C4_pf": 2.7,
-      "L1_nh": 5.6,
-      "C5_pf": 1.8
+      "C4_pf": 3.6,
+      "L1_nh": 5.1000000000000005,
+      "C5_pf": 3.6
     }
   },
   "rf_pi_current_12nH_into_si4463_die": {

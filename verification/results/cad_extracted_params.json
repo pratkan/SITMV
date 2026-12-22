@@ -1,7 +1,7 @@
 {
   "schema": "sitmv.cad.extracted.v3",
-  "schematic_sha256": "8f28a50d4875b385e60953e794246401f692cbb3fb1f3679fa85c6380e7f85de",
-  "pcb_sha256": "00c45f862f4253d24e633b2fd496b8ba1806fd0f3d6e9fcbd94ff6b30dc1fe71",
+  "schematic_sha256": "bafea9c648e95be61f8597105d9bee74fed4567c75cf1cba85a553319385a7f7",
+  "pcb_sha256": "e73ee446b47e0e02cf345e183047b086b882b2e14e36394238bc77e7ea80f65c",
   "schematic_files": [
     "SITMV.kicad_sch"
   ],
@@ -46,18 +46,18 @@
     },
     {
       "ref": "C4",
-      "value": "2.7pF",
-      "value_si": 2.7000000000000002e-12,
+      "value": "3.6pF",
+      "value_si": 3.6e-12,
       "footprint": "Capacitor_SMD:C_0402_1005Metric",
-      "mpn": "C76904",
+      "mpn": "GRM1555C1H3R6BA01D",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C5",
-      "value": "1.8pF",
-      "value_si": 1.8e-12,
+      "value": "3.6pF",
+      "value_si": 3.6e-12,
       "footprint": "Capacitor_SMD:C_0402_1005Metric",
-      "mpn": "C76902",
+      "mpn": "GRM1555C1H3R6BA01D",
       "sheet": "SITMV.kicad_sch"
     },
     {
@@ -421,6 +421,14 @@
       "sheet": "SITMV.kicad_sch"
     },
     {
+      "ref": "C51",
+      "value": "6.2pF",
+      "value_si": 6.2e-12,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "GRM1555C1H6R2BA01D",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
       "ref": "FB1",
       "value": "BLM18PG121SN1D",
       "value_si": null,
@@ -478,10 +486,10 @@
     },
     {
       "ref": "L1",
-      "value": "5.6nH",
-      "value_si": 5.6e-09,
-      "footprint": "Inductor_SMD:L_0402_1005Metric",
-      "mpn": "C91626",
+      "value": "5.1nH",
+      "value_si": 5.1e-09,
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "mpn": "LQW18AN5N1C8ZD",
       "sheet": "SITMV.kicad_sch"
     },
     {
@@ -514,6 +522,30 @@
       "value_si": 1.8000000000000002e-08,
       "footprint": "Inductor_SMD:L_0402_1005Metric",
       "mpn": "C5664628",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L6",
+      "value": "1.8nH",
+      "value_si": 1.8000000000000002e-09,
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "mpn": "LQW18AN1N8C8ZD",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L7",
+      "value": "5.6nH",
+      "value_si": 5.6e-09,
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "mpn": "LQW18AN5N6C8ZD",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L8",
+      "value": "6.2nH",
+      "value_si": 6.200000000000001e-09,
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "mpn": "LQW18AN6N2C8ZD",
       "sheet": "SITMV.kicad_sch"
     },
     {
@@ -1381,8 +1413,8 @@
       },
       {
         "ref": "C4",
-        "value": "2.7pF",
-        "value_si": 2.7000000000000002e-12,
+        "value": "3.6pF",
+        "value_si": 3.6e-12,
         "pkg_est": "0402",
         "pad_span_mm": 0.96,
         "nets": [
@@ -1425,13 +1457,24 @@
       },
       {
         "ref": "C5",
-        "value": "1.8pF",
-        "value_si": 1.8e-12,
+        "value": "3.6pF",
+        "value_si": 3.6e-12,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
+        "nets": [
+          "SUBG_T1",
+          "SUBG_TRAP"
+        ]
+      },
+      {
+        "ref": "C51",
+        "value": "6.2pF",
+        "value_si": 6.2e-12,
         "pkg_est": "0402",
         "pad_span_mm": 0.96,
         "nets": [
           "GND",
-          "SUBG_MATCH"
+          "SUBG_T2"
         ]
       },
       {
@@ -1458,13 +1501,13 @@
       },
       {
         "ref": "L1",
-        "value": "5.6nH",
-        "value_si": 5.6e-09,
-        "pkg_est": "0402",
-        "pad_span_mm": 0.97,
+        "value": "5.1nH",
+        "value_si": 5.1e-09,
+        "pkg_est": "0603",
+        "pad_span_mm": 1.575,
         "nets": [
           "SUBG_MATCH",
-          "SUBG_RF"
+          "SUBG_T1"
         ]
       },
       {
@@ -1487,6 +1530,39 @@
         "nets": [
           "SI_RXP",
           "SUBG_MATCH"
+        ]
+      },
+      {
+        "ref": "L6",
+        "value": "1.8nH",
+        "value_si": 1.8000000000000002e-09,
+        "pkg_est": "0603",
+        "pad_span_mm": 1.575,
+        "nets": [
+          "GND",
+          "SUBG_TRAP"
+        ]
+      },
+      {
+        "ref": "L7",
+        "value": "5.6nH",
+        "value_si": 5.6e-09,
+        "pkg_est": "0603",
+        "pad_span_mm": 1.575,
+        "nets": [
+          "SUBG_T1",
+          "SUBG_T2"
+        ]
+      },
+      {
+        "ref": "L8",
+        "value": "6.2nH",
+        "value_si": 6.200000000000001e-09,
+        "pkg_est": "0603",
+        "pad_span_mm": 1.575,
+        "nets": [
+          "SUBG_RF",
+          "SUBG_T2"
         ]
       },
       {
@@ -1908,18 +1984,18 @@
     ],
     "nets": {
       "GND": {
-        "segments": 50,
-        "length_mm": 29.156,
+        "segments": 56,
+        "length_mm": 35.556,
         "widths_mm": [
           0.15,
           0.2,
           0.25
         ],
-        "w_eff_mm": 0.2003,
+        "w_eff_mm": 0.2077,
         "layers": [
           "F.Cu"
         ],
-        "vias": 56,
+        "vias": 55,
         "via_drills_mm": [
           0.3
         ]
@@ -2255,8 +2331,8 @@
         ]
       },
       "SUBG_RF": {
-        "segments": 5,
-        "length_mm": 14.252,
+        "segments": 4,
+        "length_mm": 8.165,
         "widths_mm": [
           0.2
         ],
@@ -2347,8 +2423,8 @@
         "via_drills_mm": []
       },
       "SUBG_MATCH": {
-        "segments": 12,
-        "length_mm": 20.404,
+        "segments": 11,
+        "length_mm": 13.925,
         "widths_mm": [
           0.2
         ],
@@ -3371,6 +3447,45 @@
         ],
         "vias": 0,
         "via_drills_mm": []
+      },
+      "SUBG_T1": {
+        "segments": 3,
+        "length_mm": 4.375,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
+        "vias": 0,
+        "via_drills_mm": []
+      },
+      "SUBG_T2": {
+        "segments": 4,
+        "length_mm": 4.628,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
+        "vias": 0,
+        "via_drills_mm": []
+      },
+      "SUBG_TRAP": {
+        "segments": 1,
+        "length_mm": 1.233,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
+        "vias": 0,
+        "via_drills_mm": []
       }
     },
     "footprints": [
@@ -3628,58 +3743,6 @@
           ]
         },
         "gnd_via_dist_mm": 0.7
-      },
-      {
-        "ref": "L1",
-        "value": "5.6nH",
-        "footprint": "Inductor_SMD:L_0402_1005Metric",
-        "layer": "F.Cu",
-        "x_mm": 74.85,
-        "y_mm": 95.378,
-        "pad_count": 2,
-        "pad_span_mm": 0.97,
-        "pkg_est": "0402",
-        "nets": [
-          "SUBG_MATCH",
-          "SUBG_RF"
-        ],
-        "pin_xy": {
-          "SUBG_RF": [
-            74.365,
-            95.378
-          ],
-          "SUBG_MATCH": [
-            75.335,
-            95.378
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C4",
-        "value": "2.7pF",
-        "footprint": "Capacitor_SMD:C_0402_1005Metric",
-        "layer": "F.Cu",
-        "x_mm": 73.05,
-        "y_mm": 97.378,
-        "pad_count": 2,
-        "pad_span_mm": 0.96,
-        "pkg_est": "0402",
-        "nets": [
-          "GND",
-          "SUBG_RF"
-        ],
-        "pin_xy": {
-          "SUBG_RF": [
-            73.05,
-            97.858
-          ],
-          "GND": [
-            73.05,
-            96.898
-          ]
-        },
-        "gnd_via_dist_mm": 1.18
       },
       {
         "ref": "L5",
@@ -5051,6 +5114,32 @@
         "gnd_via_dist_mm": 3.7
       },
       {
+        "ref": "C4",
+        "value": "3.6pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 67.6,
+        "y_mm": 96.55,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "SUBG_RF"
+        ],
+        "pin_xy": {
+          "SUBG_RF": [
+            67.6,
+            96.07
+          ],
+          "GND": [
+            67.6,
+            97.03
+          ]
+        },
+        "gnd_via_dist_mm": 1.0
+      },
+      {
         "ref": "FID3",
         "value": "FIDUCIAL_1MM",
         "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
@@ -5062,6 +5151,32 @@
         "pkg_est": "multi",
         "nets": [],
         "pin_xy": {},
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "L1",
+        "value": "5.1nH",
+        "footprint": "Inductor_SMD:L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 79.6,
+        "y_mm": 95.38,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "SUBG_MATCH",
+          "SUBG_T1"
+        ],
+        "pin_xy": {
+          "SUBG_T1": [
+            78.812,
+            95.38
+          ],
+          "SUBG_MATCH": [
+            80.387,
+            95.38
+          ]
+        },
         "gnd_via_dist_mm": null
       },
       {
@@ -5255,6 +5370,32 @@
           ]
         },
         "gnd_via_dist_mm": 9.12
+      },
+      {
+        "ref": "C5",
+        "value": "3.6pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 77.2,
+        "y_mm": 94.15,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "SUBG_T1",
+          "SUBG_TRAP"
+        ],
+        "pin_xy": {
+          "SUBG_T1": [
+            77.2,
+            94.63
+          ],
+          "SUBG_TRAP": [
+            77.2,
+            93.67
+          ]
+        },
+        "gnd_via_dist_mm": null
       },
       {
         "ref": "C3",
@@ -5997,30 +6138,56 @@
         "gnd_via_dist_mm": 4.97
       },
       {
-        "ref": "C5",
-        "value": "1.8pF",
+        "ref": "L8",
+        "value": "6.2nH",
+        "footprint": "Inductor_SMD:L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 70.0,
+        "y_mm": 95.38,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "SUBG_RF",
+          "SUBG_T2"
+        ],
+        "pin_xy": {
+          "SUBG_T2": [
+            70.0,
+            94.593
+          ],
+          "SUBG_RF": [
+            70.0,
+            96.167
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C51",
+        "value": "6.2pF",
         "footprint": "Capacitor_SMD:C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 76.65,
-        "y_mm": 97.378,
+        "x_mm": 72.0,
+        "y_mm": 96.55,
         "pad_count": 2,
         "pad_span_mm": 0.96,
         "pkg_est": "0402",
         "nets": [
           "GND",
-          "SUBG_MATCH"
+          "SUBG_T2"
         ],
         "pin_xy": {
-          "SUBG_MATCH": [
-            76.17,
-            97.378
+          "SUBG_T2": [
+            72.0,
+            96.07
           ],
           "GND": [
-            77.13,
-            97.378
+            72.0,
+            97.03
           ]
         },
-        "gnd_via_dist_mm": 2.1
+        "gnd_via_dist_mm": 1.0
       },
       {
         "ref": "C40",
@@ -6319,6 +6486,32 @@
         "gnd_via_dist_mm": null
       },
       {
+        "ref": "L7",
+        "value": "5.6nH",
+        "footprint": "Inductor_SMD:L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.4,
+        "y_mm": 95.38,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "SUBG_T1",
+          "SUBG_T2"
+        ],
+        "pin_xy": {
+          "SUBG_T2": [
+            73.613,
+            95.38
+          ],
+          "SUBG_T1": [
+            75.188,
+            95.38
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
         "ref": "R16",
         "value": "10k",
         "footprint": "Resistor_SMD:R_0402_1005Metric",
@@ -6449,6 +6642,32 @@
         "gnd_via_dist_mm": null
       },
       {
+        "ref": "L6",
+        "value": "1.8nH",
+        "footprint": "Inductor_SMD:L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 77.2,
+        "y_mm": 91.65,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "GND",
+          "SUBG_TRAP"
+        ],
+        "pin_xy": {
+          "SUBG_TRAP": [
+            77.2,
+            92.438
+          ],
+          "GND": [
+            77.2,
+            90.863
+          ]
+        },
+        "gnd_via_dist_mm": 1.2
+      },
+      {
         "ref": "C20",
         "value": "22uF",
         "footprint": "Capacitor_SMD:C_0805_2012Metric",
@@ -6553,6 +6772,6 @@
         "gnd_via_dist_mm": 1.22
       }
     ],
-    "gnd_via_count": 56
+    "gnd_via_count": 55
   }
 }

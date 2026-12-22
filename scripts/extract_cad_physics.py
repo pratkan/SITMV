@@ -216,7 +216,7 @@ def build_subsystems(comps, pcb_data):
                 val_si = sc.get('value_si') if sc.get('value_si') is not None else parse_si(f['value'])
                 caps.append({'ref': f['ref'], 'value': val_s, 'value_si': val_si, 'in_schematic': f['ref'] in sch_map, 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'dist_to_' + anchor + '_mm': dist(f['ref'], anchor, rail), 'gnd_via_dist_mm': f.get('gnd_via_dist_mm'), 'nets': f['nets']})
         rails[rail] = {'anchor': anchor, 'net_geom': pcb_data['nets'].get(rail, {}), 'capacitors': sorted(caps, key=lambda x: x['ref'])}
-    rf_refs = [f for f in pcb_data['footprints'] if any(n in ('SUBG_RF', 'SUBG_MATCH', 'RF_IN', 'RF_SW_OUT', 'RF_VGA_IN', 'AD8302_INPA', 'AD8302_INPB') for n in f['nets'])]
+    rf_refs = [f for f in pcb_data['footprints'] if any(n in ('SUBG_RF', 'SUBG_T1', 'SUBG_T2', 'SUBG_TRAP', 'SUBG_MATCH', 'RF_IN', 'RF_SW_OUT', 'RF_VGA_IN', 'AD8302_INPA', 'AD8302_INPB') for n in f['nets'])]
     rf_chain = [{'ref': f['ref'], 'value': sch_map.get(f['ref'], {}).get('value', f['value']), 'value_si': sch_map.get(f['ref'], {}).get('value_si') or parse_si(f['value']), 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'nets': f['nets']} for f in sorted(rf_refs, key=lambda x: x['ref'])]
     aaf_refs = [f for f in pcb_data['footprints'] if any(n.startswith(('VGA_OUT', 'ADC_AIN')) for n in f['nets'])]
     aaf_chain = [{'ref': f['ref'], 'value': sch_map.get(f['ref'], {}).get('value', f['value']), 'value_si': sch_map.get(f['ref'], {}).get('value_si') or parse_si(f['value']), 'pkg_est': f['pkg_est'], 'pad_span_mm': f['pad_span_mm'], 'nets': f['nets']} for f in sorted(aaf_refs, key=lambda x: x['ref'])]

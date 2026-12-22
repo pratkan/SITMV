@@ -18,7 +18,7 @@ DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
 POWER_TOKENS = ("+5V", "+3V3", "VDD", "VCC", "AVDD", "DVDD")
 GND_NETS = {"GND", "AGND", "DGND"}
-RF_NETS = {"RF_IN", "RF_SW_OUT", "RF_VGA_IN", "SUBG_RF", "SUBG_MATCH", "AD8302_INPA", "AD8302_INPB"}
+RF_NETS = {"RF_IN", "RF_SW_OUT", "RF_VGA_IN", "SUBG_RF", "SUBG_T1", "SUBG_T2", "SUBG_TRAP", "SUBG_MATCH", "AD8302_INPA", "AD8302_INPB"}
 
 
 def parse_pcb(pcb_text: str):
