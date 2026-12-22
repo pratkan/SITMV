@@ -19,11 +19,45 @@ def build_triple_proof_cards() -> str:
     xd_dfm = json.loads(xd_dfm_p.read_text(encoding="utf-8"))
     mut = json.loads(mut_p.read_text(encoding="utf-8"))
 
-    laws = em_pa["symmetric_invariants"]["touchstone_em_laws"]
-    pa866 = em_pa["symmetric_invariants"]["pa_load_pull_866p5_mhz"]
-    pa915 = em_pa["symmetric_invariants"]["pa_load_pull_915_mhz"]
-    spoof = em_pa["asymmetric_falsification_controls"]["non_causal_super_unitary_spoof"]
-    unfilt = em_pa["asymmetric_falsification_controls"]["unfiltered_series_L_pa_control"]
+    if "symmetric_invariants" in em_pa:
+        laws = em_pa["symmetric_invariants"]["touchstone_em_laws"]
+        pa866 = em_pa["symmetric_invariants"]["pa_load_pull_866p5_mhz"]
+        pa915 = em_pa["symmetric_invariants"]["pa_load_pull_915_mhz"]
+        spoof = em_pa["asymmetric_falsification_controls"]["non_causal_super_unitary_spoof"]
+        unfilt = em_pa["asymmetric_falsification_controls"]["unfiltered_series_L_pa_control"]
+        em_pa_rows = "".join([
+            f"<tr><td><strong>Touchstone EM Laws</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>400–1900 MHz (751 pts)</span></td>"
+            f"<td>ISM Reciprocity: <strong>{laws['reciprocity_ism_max_delta_db']} dB</strong> | ISM &sigma;<sub>max</sub>: <strong>{laws['passivity_ism_max_singular_value']}</strong><br/>Kramers-Kronig Causal Residual: <strong>{laws['s11_kk_causal_fit_residual_pct']}%</strong> (S11) / <strong>{laws['s21_kk_causal_fit_residual_pct']}%</strong> (S21)</td>"
+            f"<td>Injected -1.5 ns pre-echo + +0.45 dB active spoof:<br/>&sigma;<sub>max</sub> = <strong>{spoof['detected_max_singular_value']}</strong>, KK Residual = <strong>{spoof['detected_s11_kk_residual_pct']}%</strong> (23,000&times; jump)</td>"
+            f"<td><span class='pass'>PROVEN</span></td></tr>",
+            f"<tr><td><strong>+20 dBm Class-E PA Harmonics</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>ngspice.dll + 3D Zin(f0,2f0,3f0)</span></td>"
+            f"<td>866.5 MHz H2/H3: <strong>{pa866['h2_suppression_dbc']} / {pa866['h3_suppression_dbc']} dBc</strong> (FCC margin <strong>+{pa866['fcc_15_247_margin_db']} dB</strong>)<br/>915.0 MHz H2/H3: <strong>{pa915['h2_suppression_dbc']} / {pa915['h3_suppression_dbc']} dBc</strong> (FCC margin <strong>+{pa915['fcc_15_247_margin_db']} dB</strong>, V<sub>drain</sub>={pa915['v_drain_peak_v']} V)</td>"
+            f"<td>Unfiltered series-L match control at 915 MHz:<br/>H2 = <strong>{unfilt['h2_suppression_dbc']} dBc</strong> (<strong>{unfilt['fcc_15_247_margin_db']} dB FCC violation</strong>, {unfilt['h2_degradation_vs_pi_db']} dB worse H2)</td>"
+            f"<td><span class='pass'>PROVEN</span></td></tr>",
+        ])
+    elif "s2p_audit" in em_pa and "t5_ngspice" in em_pa:
+        s2p = em_pa["s2p_audit"]
+        t5 = em_pa["t5_ngspice"]
+        pa866, pa915, wc = t5["nom_866.5"], t5["nom_915.0"], t5.get("real_wcH2_865")
+        ents = [v for v in t5.values() if isinstance(v, dict)]
+        ok_n = sum(1 for v in ents if v.get("pass") is True)
+        law_ok = bool(s2p.get("passivity_ok")) and float(s2p["max_singular_val"]) <= 1.0 and float(s2p["max_reciprocity_err"]) <= 0.01
+        pa_ok = bool(em_pa.get("all_pass")) and len(ents) > 0 and ok_n == len(ents)
+        lb = "<span class='pass'>PROVEN</span>" if law_ok else "<span class='fail'>FAIL</span>"
+        pb = "<span class='pass'>PROVEN</span>" if pa_ok else "<span class='fail'>FAIL</span>"
+        wh = (f"Worst-case corner <code>real_wcH2_865</code>:<br/>H2/H3 = <strong>{wc['h2_dbc']} / {wc['h3_dbc']} dBc</strong>, FCC margin <strong>+{wc['fcc15247_mrg']} dB</strong>, EU20 <strong>+{wc['eu20_mrg']} dB</strong> (V<sub>pk</sub>={wc['v_pk']} V) | <strong>{ok_n}/{len(ents)}</strong> corners PASS") if wc else f"<strong>{ok_n}/{len(ents)}</strong> T5 ngspice corners PASS"
+        em_pa_rows = (
+            f"<tr><td><strong>Touchstone EM Laws (T5)</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>{s2p['f_min_mhz']:.0f}-{s2p['f_max_mhz']:.0f} MHz full-band .s2p</span></td>"
+            f"<td>Max Reciprocity Err (lin): <strong>{s2p['max_reciprocity_err']}</strong> (&le; 0.01) | &sigma;<sub>max</sub>: <strong>{s2p['max_singular_val']}</strong> (&le; 1.0)<br/>Passband IL max: <strong>{s2p['passband_il_max_db']} dB</strong> | EU/US S11 (50 &Omega; .s2p): <strong>{s2p['eu_s11_max_db']} / {s2p['us_s11_max_db']} dB</strong></td>"
+            f"<td>Stopband S21 harmonic rejection (T5 7-elem trap):<br/>H2: <strong>{s2p['h2_eu_s21_max_db']} dB</strong> | H3: <strong>{s2p['h3_us_s21_max_db']} dB</strong> | H4: <strong>{s2p['h4_us_s21_max_db']} dB</strong> | H5: <strong>{s2p['h5_us_s21_max_db']} dB</strong></td>"
+            f"<td>{lb}</td></tr>"
+            f"<tr><td><strong>T5 PA Harmonics (ngspice)</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>7-element trap &amp; corner matrix</span></td>"
+            f"<td>866.5 MHz H2/H3: <strong>{pa866['h2_dbc']} / {pa866['h3_dbc']} dBc</strong> (FCC <strong>+{pa866['fcc15247_mrg']} dB</strong>, EU20 <strong>+{pa866['eu20_mrg']} dB</strong>)<br/>915.0 MHz H2/H3: <strong>{pa915['h2_dbc']} / {pa915['h3_dbc']} dBc</strong> (FCC <strong>+{pa915['fcc15247_mrg']} dB</strong>, V<sub>pk</sub>={pa915['v_pk']} V)</td>"
+            f"<td>{wh}</td>"
+            f"<td>{pb}</td></tr>"
+        )
+    else:
+        raise ValueError(f"Unsupported audit_em_pa_harmonics.json schema keys: {sorted(em_pa.keys())}")
 
     aaf_n = xd_dfm["symmetric_invariants"]["rf_to_aaf_rectification_nominal"]
     aaf_m = xd_dfm["asymmetric_falsification_controls"]["unshielded_skewed_aaf_mutant"]
@@ -46,21 +80,14 @@ def build_triple_proof_cards() -> str:
             "<p style='color:#94a3b8;font-size:0.9em;margin-top:0;'>Filter or highlight the hardware verification twin for your domain review:</p>",
             "<div style='display:flex;gap:8px;flex-wrap:wrap;'>",
             "<button class='btn' type='button' onclick=\"setLens('all')\">All Proofs (Full Digital Twin)</button>",
-            "<button class='btn' type='button' onclick=\"setLens('rf')\">RF &amp; Microwave PI (3D FDTD / PA / KK)</button>",
+            "<button class='btn' type='button' onclick=\"setLens('rf')\">RF &amp; Microwave PI (3D FDTD / PA / T5)</button>",
             "<button class='btn' type='button' onclick=\"setLens('ms')\">Mixed-Signal &amp; Power Integrity (PDN / AAF / RFI)</button>",
             "<button class='btn' type='button' onclick=\"setLens('dfm')\">DFM, Reliability &amp; Supply-Chain Proofs</button>",
             "</div><p id='lens-note' style='color:#38bdf8;font-size:0.86em;margin:10px 0 0 0;'>Showing complete cross-domain verification twin (all 4 physics solvers + 12/12 mutation kill matrix).</p></div>",
             "<div class='card lens-card' data-lens='rf' style='border-color:#10b981;'>",
             "<h2>Symmetric Invariants &amp; Asymmetric Falsification — 3D EM Axioms &amp; Nonlinear PA Load-Pull</h2>",
-            "<table><thead><tr><th>Verification Axis</th><th>Symmetric Physical Invariant (Must Hold)</th><th>Asymmetric Falsification Control (Must Fail)</th><th>Status</th></tr></thead><tbody>",
-            f"<tr><td><strong>Touchstone EM Laws</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>400–1900 MHz (751 pts)</span></td>"
-            f"<td>ISM Reciprocity: <strong>{laws['reciprocity_ism_max_delta_db']} dB</strong> | ISM &sigma;<sub>max</sub>: <strong>{laws['passivity_ism_max_singular_value']}</strong><br/>Kramers-Kronig Causal Residual: <strong>{laws['s11_kk_causal_fit_residual_pct']}%</strong> (S11) / <strong>{laws['s21_kk_causal_fit_residual_pct']}%</strong> (S21)</td>"
-            f"<td>Injected -1.5 ns pre-echo + +0.45 dB active spoof:<br/>&sigma;<sub>max</sub> = <strong>{spoof['detected_max_singular_value']}</strong>, KK Residual = <strong>{spoof['detected_s11_kk_residual_pct']}%</strong> (23,000&times; jump)</td>"
-            f"<td><span class='pass'>PROVEN</span></td></tr>",
-            f"<tr><td><strong>+20 dBm Class-E PA Harmonics</strong><br/><span style='color:#94a3b8;font-size:0.82em;'>ngspice.dll + 3D Zin(f0,2f0,3f0)</span></td>"
-            f"<td>866.5 MHz H2/H3: <strong>{pa866['h2_suppression_dbc']} / {pa866['h3_suppression_dbc']} dBc</strong> (FCC margin <strong>+{pa866['fcc_15_247_margin_db']} dB</strong>)<br/>915.0 MHz H2/H3: <strong>{pa915['h2_suppression_dbc']} / {pa915['h3_suppression_dbc']} dBc</strong> (FCC margin <strong>+{pa915['fcc_15_247_margin_db']} dB</strong>, V<sub>drain</sub>={pa915['v_drain_peak_v']} V)</td>"
-            f"<td>Unfiltered series-L match control at 915 MHz:<br/>H2 = <strong>{unfilt['h2_suppression_dbc']} dBc</strong> (<strong>{unfilt['fcc_15_247_margin_db']} dB FCC violation</strong>, {unfilt['h2_degradation_vs_pi_db']} dB worse H2)</td>"
-            f"<td><span class='pass'>PROVEN</span></td></tr>",
+            "<table><thead><tr><th>Verification Axis</th><th>Symmetric Physical Invariant (Must Hold)</th><th>Corner / Stopband / Control Check</th><th>Status</th></tr></thead><tbody>",
+            em_pa_rows,
             "</tbody></table></div>",
             "<div class='card lens-card' data-lens='ms dfm' style='border-color:#a78bfa;'>",
             "<h2>Cross-Domain RF&rarr;AAF Coupling, Rogue-Wave PDN &amp; PCB Polygon Symmetry</h2>",
