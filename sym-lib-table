@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "Auto")(type "KiCad")(uri "${KIPRJMOD}/Auto.kicad_sym")(options "")(descr "Auto-generated symbols"))
   (lib (name "SITMV_Local")(type "KiCad")(uri "${KIPRJMOD}/SITMV_Local.kicad_sym")(options "")(descr "Verified v2.0.0 local symbols"))
+  (lib (name "Custom")(type "KiCad")(uri "${KIPRJMOD}/SITMV_Custom.kicad_sym")(options "")(descr "SITMV v2.1 custom symbols"))
 )

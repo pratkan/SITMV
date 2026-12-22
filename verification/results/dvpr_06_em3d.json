@@ -3,26 +3,36 @@
   "passed": true,
   "solver": "OpenEMS_3D_FDTD_2Port",
   "convergence": {
-    "nr_ts": 150000,
-    "fc_mhz": 600.0,
-    "end_criteria": 1e-05,
-    "max_res_mm": 0.8,
-    "reciprocity_max_err_db": 0.0303
+    "nr_ts": 250000,
+    "fc_mhz": 2400.0,
+    "end_criteria": 1e-06,
+    "max_res_mm": 0.75,
+    "reciprocity_max_err_db": 0.0094,
+    "reciprocity_full_band_max_lin": 0.003589
   },
   "terminals": {
-    "J3.1": "50.73,61.29",
-    "L1.1": "62.03,61.29",
-    "C4.1": "60.73,62.79",
-    "L1.2": "63.03,61.29",
-    "C5.1": "64.33,62.79",
-    "U4.3": "74.08,61.29"
+    "J3.1": "62.85,95.38",
+    "C4.1": "67.60,96.07",
+    "L8.2": "70.00,96.17",
+    "L1.2": "80.39,95.38",
+    "C40.1": "84.50,97.28",
+    "C39.2": "82.50,97.77",
+    "L4.1": "83.83,92.84",
+    "L7.2": "75.19,95.38",
+    "C5.1": "77.20,94.63",
+    "L1.1": "78.81,95.38",
+    "L7.1": "73.61,95.38",
+    "C51.1": "72.00,96.07",
+    "L8.1": "70.00,94.59",
+    "C5.2": "77.20,93.67",
+    "L6.1": "77.20,92.44"
   },
   "via_and_gnd_audit": {
-    "via_count": 39,
+    "via_count": 13,
     "stub_inductance_nh_median": 0.0562,
     "stub_inductance_nh_max": 0.0562,
-    "nearest_neighbor_pitch_mm_max": 3.65,
-    "max_x_fence_gap_mm": 2.9,
+    "nearest_neighbor_pitch_mm_max": 3.315,
+    "max_x_fence_gap_mm": 2.815,
     "lambda_over_10_limit_mm": 15.276,
     "in1_cutout_mm": null,
     "cutout_overlaps_rf_trace": false,
@@ -39,18 +49,23 @@
     "point_sar_proxy_w_kg": 69.2873
   },
   "metrics": {
-    "s11_915_si4463_db": -24.56,
-    "il_915_50r_db": 0.426,
-    "eu_865_870_worst_s11_db": -19.54,
-    "us_902_928_worst_s11_db": -22.94,
-    "full_band_worst_s11_si4463_db": -19.54,
-    "full_band_worst_s11_50r_db": -12.11,
-    "max_insertion_loss_50r_db": 0.441
+    "s11_915_si4463_db": -17.95,
+    "il_915_50r_db": 0.627,
+    "eu_865_870_worst_s11_db": -15.45,
+    "us_902_928_worst_s11_db": -17.46,
+    "full_band_worst_s11_si4463_db": -15.45,
+    "full_band_worst_s11_50r_db": -13.52,
+    "max_insertion_loss_50r_db": 0.65
   },
+  "z_load_ohm": "+38.0-22.0j",
   "touchstone_s2p": "verification/results/em_3d_sparameters.s2p",
   "bom_pi_values": {
-    "C4": "2.7pF",
-    "L1": "5.6nH",
-    "C5": "1.8pF"
+    "C4": "3.6pF",
+    "L1": "5.1nH",
+    "C5": "3.6pF",
+    "L8": "6.2nH",
+    "C51": "6.2pF",
+    "L7": "5.6nH",
+    "L6": "1.8nH"
   }
 }

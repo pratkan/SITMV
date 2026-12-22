@@ -82,6 +82,7 @@ class PiComponent:
     pad1_xy: tuple[float, float]
     pad2_xy: tuple[float, float]
     rf_pad_xy: tuple[float, float]
+    pad_size_xy: tuple[float, float] = (0.875, 0.950)
 
 
 @dataclass
@@ -128,7 +129,7 @@ def _parse_value_si(val_str: str) -> float:
     return float(s)
 
 
-def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> ExtractedRfGeometry:
+def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.5) -> ExtractedRfGeometry:
     pcb_path = pcb_path.resolve()
     raw = pcb_path.read_text(encoding="utf-8")
     header = raw[: raw.find("(footprint")]
@@ -138,7 +139,7 @@ def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> Ex
         net_map[int(m.group(1))] = m.group(2)
 
     gnd_net_ids = {nid for nid, name in net_map.items() if name.upper() == "GND"}
-    rf_nets = {nid: name for nid, name in net_map.items() if name.upper() in {"SUBG_RF", "SUBG_MATCH"}}
+    rf_nets = {nid: name for nid, name in net_map.items() if name.upper() in {"SUBG_RF", "SUBG_MATCH", "SUBG_T1", "SUBG_T2", "SUBG_TRAP"}}
     if not rf_nets:
         rf_nets = {
             nid: name
@@ -182,7 +183,7 @@ def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> Ex
         if not (ref_m and val_m and at_m):
             continue
         ref = ref_m.group(1)
-        if not re.match(r"^[LC]\d+$", ref):
+        if ref not in {"C4", "C5", "C51", "L1", "L6", "L7", "L8"}:
             continue
         fx, fy = float(at_m.group(1)), float(at_m.group(2))
         rot = float(at_m.group(3)) if at_m.group(3) else 0.0
@@ -191,31 +192,34 @@ def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> Ex
 
         pad_coords: dict[str, tuple[float, float]] = {}
         pad_nets: dict[str, int] = {}
+        pad_sizes: dict[str, tuple[float, float]] = {}
         for pad_blk in _iter_sexpr_blocks(fp_blk, "pad"):
             pm = re.search(r'\(pad\s+"([^"]+)"', pad_blk)
             pam = re.search(r"\(at\s+([-\d.]+)\s+([-\d.]+)", pad_blk)
+            psm = re.search(r"\(size\s+([-\d.]+)\s+([-\d.]+)", pad_blk)
             pnm = re.search(r"\(net\s+(\d+)\s+", pad_blk)
             if pm and pam:
                 px, py = float(pam.group(1)), float(pam.group(2))
-                gx = fx + px * cos_r - py * sin_r
-                gy = fy + px * sin_r + py * cos_r
+                gx = fx + px * cos_r + py * sin_r
+                gy = fy - px * sin_r + py * cos_r
                 pad_coords[pm.group(1)] = (round(gx, 4), round(gy, 4))
+            if pm and psm:
+                sx, sy = float(psm.group(1)), float(psm.group(2))
+                gsx = abs(sx * cos_r) + abs(sy * sin_r)
+                gsy = abs(sx * sin_r) + abs(sy * cos_r)
+                pad_sizes[pm.group(1)] = (round(gsx, 4), round(gsy, 4))
             if pm and pnm:
                 pad_nets[pm.group(1)] = int(pnm.group(1))
 
         if "1" in pad_coords and "2" in pad_coords:
             n1, n2 = pad_nets.get("1", 0), pad_nets.get("2", 0)
             if n1 in rf_net_ids or n2 in rf_net_ids:
-                is_shunt = (n1 in gnd_net_ids) or (n2 in gnd_net_ids)
-                if is_shunt:
-                    topology, axis = "shunt", "z"
-                    rf_pad = pad_coords["1"] if n1 in rf_net_ids else pad_coords["2"]
-                else:
-                    topology = "series"
-                    dx = abs(pad_coords["2"][0] - pad_coords["1"][0])
-                    dy = abs(pad_coords["2"][1] - pad_coords["1"][1])
-                    axis = "x" if dx >= dy else "y"
-                    rf_pad = pad_coords["1"]
+                is_gnd_leg = (n1 in gnd_net_ids) or (n2 in gnd_net_ids)
+                topology = "shunt_inplane" if is_gnd_leg else "series"
+                dx = abs(pad_coords["2"][0] - pad_coords["1"][0])
+                dy = abs(pad_coords["2"][1] - pad_coords["1"][1])
+                axis = "x" if dx >= dy else "y"
+                rf_pad = pad_coords["1"] if n1 in rf_net_ids else pad_coords["2"]
                 pi_components.append(
                     PiComponent(
                         ref=ref,
@@ -228,8 +232,34 @@ def extract_rf_geometry_from_pcb(pcb_path: Path, corridor_mm: float = 3.0) -> Ex
                         pad1_xy=pad_coords["1"],
                         pad2_xy=pad_coords["2"],
                         rf_pad_xy=rf_pad,
+                        pad_size_xy=pad_sizes.get("1", (0.875, 0.950)),
                     )
                 )
+
+    # Append F.Cu GND fanout traces directly attached to T5 shunt GND pads (L6.2, C51.2, C4.2)
+    gnd_pad_pts = [
+        (comp.pad2_xy if comp.rf_pad_xy == comp.pad1_xy else comp.pad1_xy)
+        for comp in pi_components
+        if comp.topology == "shunt_inplane"
+    ]
+    if gnd_pad_pts:
+        for seg_blk in _iter_sexpr_blocks(raw, "segment"):
+            nm = re.search(r"\(net\s+(\d+)\)", seg_blk)
+            lm = re.search(r'\(layer\s+"([^"]+)"\)', seg_blk)
+            if not nm or not lm or int(nm.group(1)) not in gnd_net_ids or lm.group(1) != "F.Cu":
+                continue
+            sm = re.search(r"\(start\s+([-\d.]+)\s+([-\d.]+)\)", seg_blk)
+            em = re.search(r"\(end\s+([-\d.]+)\s+([-\d.]+)\)", seg_blk)
+            wm = re.search(r"\(width\s+([-\d.]+)\)", seg_blk)
+            if not (sm and em and wm):
+                continue
+            p_a = (float(sm.group(1)), float(sm.group(2)))
+            p_b = (float(em.group(1)), float(em.group(2)))
+            if any(math.hypot(pt[0] - gp[0], pt[1] - gp[1]) <= 0.08 for pt in (p_a, p_b) for gp in gnd_pad_pts):
+                rf_segments.append(RfSegment(start=p_a, end=p_b, width_mm=float(wm.group(1)), layer="F.Cu", net_name="GND"))
+        xs = [p[0] for seg in rf_segments for p in (seg.start, seg.end)]
+        ys = [p[1] for seg in rf_segments for p in (seg.start, seg.end)]
+        bbox = (min(xs) - corridor_mm, min(ys) - corridor_mm, max(xs) + corridor_mm, max(ys) + corridor_mm)
 
     gnd_vias: list[GndVia] = []
     for via_blk in _iter_sexpr_blocks(raw, "via"):
@@ -309,6 +339,8 @@ def _detect_rf_terminals(geom: ExtractedRfGeometry) -> tuple[tuple[float, float]
     matched: dict[str, str] = {}
     match_pts: list[tuple[tuple[float, float], str]] = []
     for seg in geom.rf_segments:
+        if seg.net_name.upper() == "GND":
+            continue
         for pt in (seg.start, seg.end):
             owner, pnet = _nearest_pad(pt, seg.net_name)
             if owner:
@@ -446,12 +478,18 @@ def _write_touchstone_s2p(
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _snap(vals: list[float], gap: float = 0.14) -> list[float]:
+def _snap(vals: list[float], gap: float = 0.14, priority: list[float] | None = None, tier2: list[float] | None = None) -> list[float]:
     out: list[float] = []
-    for v in sorted(vals):
-        if not out or (v - out[-1]) >= gap:
+    for v in sorted(priority or []):
+        if not out or (v - out[-1]) >= 1e-4:
             out.append(v)
-    return out
+    for v in sorted(tier2 or []):
+        if not out or all(abs(v - p) >= 0.12 for p in out):
+            out.append(v)
+    for v in sorted(vals):
+        if not out or all(abs(v - p) >= gap for p in out):
+            out.append(v)
+    return sorted(out)
 
 
 def _build_fdtd_scene(
@@ -469,10 +507,11 @@ def _build_fdtd_scene(
     from openEMS import openEMS
     from openEMS.physical_constants import EPS0
 
-    f0 = 896.5e6
+    f0_loss = 896.5e6
+    f0 = 2800.0e6  # Broadband 400-5200 MHz center (H2-H5)
     f_stop = f0 + fc_hz
 
-    fdtd = openEMS(NrTS=nr_ts, EndCriteria=1e-5)
+    fdtd = openEMS(NrTS=nr_ts, EndCriteria=1e-6)
     fdtd.SetGaussExcite(f0, fc_hz)
     fdtd.SetBoundaryCond(["PML_8", "PML_8", "PML_8", "PML_8", "PML_8", "PML_8"])
 
@@ -482,12 +521,12 @@ def _build_fdtd_scene(
     mesh.SetDeltaUnit(1e-3)
 
     xmin, ymin, xmax, ymax = geom.bbox_mm
-    air_pad = 3.0
+    air_pad = 6.5
     z_gnd = 0.0
     z_top_cu = geom.substrate_h_mm
 
     sub = csx.AddMaterial("JLC7628_PREPREG")
-    kappa = 2.0 * math.pi * f0 * EPS0 * geom.er * geom.tan_delta
+    kappa = 2.0 * math.pi * f0_loss * EPS0 * geom.er * geom.tan_delta
     sub.SetMaterialProperty(epsilon=geom.er, kappa=kappa)
     sub.AddBox(priority=1, start=[xmin, ymin, z_gnd], stop=[xmax, ymax, z_top_cu])
 
@@ -509,7 +548,20 @@ def _build_fdtd_scene(
         hw = 0.5 * seg.width_mm
         x0, x1 = sorted((seg.start[0], seg.end[0]))
         y0, y1 = sorted((seg.start[1], seg.end[1]))
-        rf_metal.AddBox(priority=20, start=[x0 - hw, y0 - hw, z_top_cu], stop=[x1 + hw, y1 + hw, z_top_cu])
+        dx_s, dy_s = seg.end[0] - seg.start[0], seg.end[1] - seg.start[1]
+        seg_len = math.hypot(dx_s, dy_s)
+        if abs(dx_s) > 0.015 and abs(dy_s) > 0.015 and seg_len > 1e-6:
+            ux, uy = dx_s / seg_len, dy_s / seg_len
+            nx, ny = -uy * hw, ux * hw
+            sx0, sy0 = seg.start[0] - ux * hw, seg.start[1] - uy * hw
+            sx1, sy1 = seg.end[0] + ux * hw, seg.end[1] + uy * hw
+            pts = [
+                [sx0 + nx, sx1 + nx, sx1 - nx, sx0 - nx],
+                [sy0 + ny, sy1 + ny, sy1 - ny, sy0 - ny],
+            ]
+            rf_metal.AddPolygon(points=pts, norm_dir="z", elevation=z_top_cu, priority=20)
+        else:
+            rf_metal.AddBox(priority=20, start=[x0 - hw, y0 - hw, z_top_cu], stop=[x1 + hw, y1 + hw, z_top_cu])
 
     via_metal = csx.AddMetal("GND_FENCE_VIAS")
     for via in geom.gnd_vias:
@@ -521,28 +573,41 @@ def _build_fdtd_scene(
         )
 
     # CSXCAD LumpedElement is a PARALLEL RLC model: convert series ESR / Q to equivalent parallel R_p
-    omega0 = 2.0 * math.pi * f0
+    omega0 = 2.0 * math.pi * f0_loss  # Anchor Q_L=65 and ESR_C=0.08 Ohm at 896.5 MHz
     for comp in geom.pi_components:
         val = _parse_value_si(comp.value)
+        psx, psy = comp.pad_size_xy
+        for pxy in (comp.pad1_xy, comp.pad2_xy):
+            rf_metal.AddBox(
+                priority=20,
+                start=[pxy[0] - 0.5 * psx, pxy[1] - 0.5 * psy, z_top_cu],
+                stop=[pxy[0] + 0.5 * psx, pxy[1] + 0.5 * psy, z_top_cu],
+            )
+        lx0, lx1 = sorted((comp.pad1_xy[0], comp.pad2_xy[0]))
+        ly0, ly1 = sorted((comp.pad1_xy[1], comp.pad2_xy[1]))
+        if comp.axis == "x":
+            gx0, gx1 = lx0 + 0.5 * psx, lx1 - 0.5 * psx
+            if gx1 <= gx0 + 0.05:
+                gx0, gx1 = lx0, lx1
+            b_start = [gx0, ly0 - 0.5 * psy, z_top_cu]
+            b_stop = [gx1, ly1 + 0.5 * psy, z_top_cu]
+        else:
+            gy0, gy1 = ly0 + 0.5 * psy, ly1 - 0.5 * psy
+            if gy1 <= gy0 + 0.05:
+                gy0, gy1 = ly0, ly1
+            b_start = [lx0 - 0.5 * psx, gy0, z_top_cu]
+            b_stop = [lx1 + 0.5 * psx, gy1, z_top_cu]
         if comp.ref.startswith("L"):
             xl = omega0 * val
-            rp_l = 45.0 * xl  # Q = 45 at f0 -> R_p = Q * X_L (~1.90 kOhm)
+            rp_l = 65.0 * xl  # 0603 LQW18AN Q = 65 at 896.5 MHz
             le = csx.AddLumpedElement(f"PI_{comp.ref}", ny=comp.axis, caps=True, R=rp_l, L=val)
-            lx0, lx1 = sorted((comp.pad1_xy[0], comp.pad2_xy[0]))
-            ly0, ly1 = sorted((comp.pad1_xy[1], comp.pad2_xy[1]))
-            le.AddBox(
-                priority=25,
-                start=[lx0 - 0.15, ly0 - 0.25, z_top_cu],
-                stop=[lx1 + 0.15, ly1 + 0.25, z_top_cu + z_top_cu / 3.0],
-            )
         else:
             xc = 1.0 / (omega0 * val)
-            rp_c = (xc * xc) / 0.08  # ESR = 0.08 Ohm -> R_p = X_C^2 / ESR (~12-18 kOhm)
+            rp_c = (xc * xc) / 0.08  # C0G ESR = 0.08 Ohm at f0_loss (896.5 MHz)
             le = csx.AddLumpedElement(f"PI_{comp.ref}", ny=comp.axis, caps=True, R=rp_c, C=val)
-            px, py = comp.rf_pad_xy
-            le.AddBox(priority=25, start=[px - 0.25, py - 0.25, z_gnd], stop=[px + 0.25, py + 0.25, z_top_cu])
+        le.AddBox(priority=25, start=b_start, stop=b_stop)
 
-    w_port = geom.rf_segments[0].width_mm
+    w_port = next(sg.width_mm for sg in geom.rf_segments if sg.net_name.upper() != "GND")
     port1 = fdtd.AddLumpedPort(
         1,
         50.0,
@@ -562,31 +627,80 @@ def _build_fdtd_scene(
         priority=30,
     )
 
-    max_res_mm = min(0.8, 300000.0 / (f_stop / 1e6 * math.sqrt(phantom_er)) / 20.0)
-    xlines = [
+    max_res_mm = min(0.75, 300000.0 / (f_stop / 1e6 * math.sqrt(geom.er)) / 20.0)
+    px_lines = [
         xmin - air_pad, xmin, xmax, xmax + air_pad,
         ant_pt[0] - 0.5 * w_port, ant_pt[0] + 0.5 * w_port,
         ic_pt[0] - 0.5 * w_port, ic_pt[0] + 0.5 * w_port,
     ]
-    ylines = [
+    py_lines = [
         ymin - air_pad, ymin, ymax, ymax + air_pad,
         ant_pt[1] - 0.5 * w_port, ant_pt[1] + 0.5 * w_port,
         ic_pt[1] - 0.5 * w_port, ic_pt[1] + 0.5 * w_port,
     ]
-    for seg in geom.rf_segments:
-        xlines += [seg.start[0] - 0.5 * seg.width_mm, seg.end[0] + 0.5 * seg.width_mm]
-        ylines += [seg.start[1] - 0.5 * seg.width_mm, seg.end[1] + 0.5 * seg.width_mm]
+    t2x, t2y = [], []
+    xlines, ylines = [], []
     for comp in geom.pi_components:
-        xlines += [comp.pad1_xy[0], comp.pad2_xy[0]]
-        ylines += [comp.pad1_xy[1], comp.pad2_xy[1]]
+        psx, psy = comp.pad_size_xy
+        lx0, lx1 = sorted((comp.pad1_xy[0], comp.pad2_xy[0]))
+        ly0, ly1 = sorted((comp.pad1_xy[1], comp.pad2_xy[1]))
+        if comp.axis == "x":
+            t2x += [lx0 + 0.5 * psx, lx1 - 0.5 * psx]
+            t2y += [ly0 - 0.5 * psy, ly1 + 0.5 * psy]
+            xlines += [lx0 - 0.5 * psx, lx1 + 0.5 * psx]
+        else:
+            t2x += [lx0 - 0.5 * psx, lx1 + 0.5 * psx]
+            t2y += [ly0 + 0.5 * psy, ly1 - 0.5 * psy]
+            ylines += [ly0 - 0.5 * psy, ly1 + 0.5 * psy]
+    for seg in geom.rf_segments:
+        sx0, sx1 = sorted((seg.start[0], seg.end[0]))
+        sy0, sy1 = sorted((seg.start[1], seg.end[1]))
+        hw = 0.5 * seg.width_mm
+        if (sx1 - sx0) <= 0.015 and (sy1 - sy0) > 0.015:
+            t2x += [sx0 - hw, sx1 + hw]
+            ylines += [sy0 - hw, 0.5 * (sy0 + sy1), sy1 + hw]
+        elif (sy1 - sy0) <= 0.015 and (sx1 - sx0) > 0.015:
+            t2y += [sy0 - hw, sy1 + hw]
+            if seg.width_mm >= 0.24:
+                t2y.append(0.5 * (sy0 + sy1))
+            xlines += [sx0 - hw, 0.5 * (sx0 + sx1), sx1 + hw]
+        else:
+            xlines += [sx0 - hw, 0.5 * (sx0 + sx1), sx1 + hw]
+            ylines += [sy0 - hw, 0.5 * (sy0 + sy1), sy1 + hw]
     for via in geom.gnd_vias:
         xlines.append(via.x_mm)
         ylines.append(via.y_mm)
 
-    mesh.AddLine("x", _snap(xlines, 0.14))
-    mesh.AddLine("y", _snap(ylines, 0.14))
+    def _refine_diag_band(lines: list[float], d0: float, d1: float, max_step: float = 0.16) -> list[float]:
+        s = sorted(lines)
+        out: list[float] = []
+        for i in range(len(s)):
+            out.append(s[i])
+            if i + 1 < len(s):
+                a, b = s[i], s[i + 1]
+                if max(a, d0) < min(b, d1) and (b - a) > max_step:
+                    n = int(math.ceil((b - a) / max_step))
+                    for k in range(1, n):
+                        out.append(a + (b - a) * (k / n))
+        return sorted(out)
+
+    phantom_step = min(0.50, 300000.0 / (f_stop / 1e6 * math.sqrt(phantom_er)) / 15.0)
+    diag_segs = [
+        sg for sg in geom.rf_segments
+        if abs(sg.end[0] - sg.start[0]) > 0.02 and abs(sg.end[1] - sg.start[1]) > 0.02
+    ]
+    x_raw = _snap(xlines, 0.14, priority=px_lines, tier2=t2x)
+    y_raw = _snap(ylines, 0.14, priority=py_lines, tier2=t2y)
+    for sg in diag_segs:
+        x_raw = _refine_diag_band(x_raw, min(sg.start[0], sg.end[0]) - 0.25, max(sg.start[0], sg.end[0]) + 0.25, max_step=0.16)
+        y_raw = _refine_diag_band(y_raw, min(sg.start[1], sg.end[1]) - 0.25, max(sg.start[1], sg.end[1]) + 0.25, max_step=0.16)
+    x_raw = _refine_diag_band(x_raw, xmin, ant_pt[0] + 4.0, max_step=phantom_step)
+    y_raw = _refine_diag_band(y_raw, ymin, ymax, max_step=phantom_step)
+    mesh.AddLine("x", x_raw)
+    mesh.AddLine("y", y_raw)
     z_sub = [z_gnd, z_top_cu / 3.0, 2.0 * z_top_cu / 3.0, z_top_cu, z_top_cu + z_top_cu / 3.0]
-    mesh.AddLine("z", [-air_pad] + z_sub + [p_z0, p_z1, p_z1 + air_pad])
+    z_raw = _refine_diag_band([-air_pad] + z_sub + [p_z0, p_z1, p_z1 + air_pad], p_z0, p_z1, max_step=phantom_step)
+    mesh.AddLine("z", z_raw)
     mesh.SmoothMeshLines("x", max_res_mm, ratio=1.4)
     mesh.SmoothMeshLines("y", max_res_mm, ratio=1.4)
     mesh.SmoothMeshLines("z", max_res_mm, ratio=1.4)
@@ -601,8 +715,8 @@ def run_openems_fdtd(
     phantom_er: float = 55.0,
     phantom_sigma_s_m: float = 0.97,
     phantom_gap_mm: float = 2.0,
-    nr_ts: int = 150000,
-    fc_hz: float = 600.0e6,
+    nr_ts: int = 250000,
+    fc_hz: float = 2400.0e6,
     z_load_re: float = 38.0,
     z_load_im: float = -22.0,
 ) -> dict[str, Any]:
@@ -635,7 +749,7 @@ def run_openems_fdtd(
             "phantom_nearfield": phantom,
         }
 
-    freqs = np.linspace(800e6, 1000e6, 401)
+    freqs = np.linspace(400e6, 5200e6, 961)  # 5 MHz step across 400-5200 MHz
     orig_cwd = os.getcwd()
 
     # Pass 1: Excite Port 1 (J3.1) -> S11, S21
@@ -672,10 +786,6 @@ def run_openems_fdtd(
     s11_db = 20.0 * np.log10(np.maximum(np.abs(s11_si4463), 1e-9))
     s11_50_db = 20.0 * np.log10(np.maximum(np.abs(s11_50), 1e-9))
     il_db = -20.0 * np.log10(np.maximum(np.abs(s21_50), 1e-9))
-    recip_err_db = float(
-        np.max(np.abs(20.0 * np.log10(np.maximum(np.abs(s21_50), 1e-9)) - 20.0 * np.log10(np.maximum(np.abs(s12_50), 1e-9))))
-    )
-
     idx_915 = int(np.argmin(np.abs(freqs - 915e6)))
     eu_worst_s11 = float(np.max(s11_db[(freqs >= 865e6) & (freqs <= 870e6)]))
     us_worst_s11 = float(np.max(s11_db[(freqs >= 902e6) & (freqs <= 928e6)]))
@@ -683,6 +793,18 @@ def run_openems_fdtd(
     band_worst_s11 = float(np.max(s11_db[band_mask]))
     band_worst_s11_50 = float(np.max(s11_50_db[band_mask]))
     max_il_db = float(np.max(il_db[band_mask]))
+    recip_err_db = float(
+        np.max(
+            np.abs(
+                20.0 * np.log10(np.maximum(np.abs(s21_50[band_mask]), 1e-9))
+                - 20.0 * np.log10(np.maximum(np.abs(s12_50[band_mask]), 1e-9))
+            )
+        )
+    )
+    recip_full_lin = float(np.max(np.abs(s21_50 - s12_50)))
+
+    if not all(np.all(np.isfinite(a)) for a in (s11_50, s21_50, s12_50, s22_50)):
+        raise RuntimeError("FAIL-CLOSED: non-finite S-parameters from OpenEMS FDTD; outputs not overwritten")
 
     _write_touchstone_s2p(s2p_path, freqs, s11_50, s21_50, s12_50, s22_50)
 
@@ -691,6 +813,8 @@ def run_openems_fdtd(
         and (us_worst_s11 <= -14.0)
         and (max_il_db <= 0.85)
         and audit["return_continuity_passed"]
+        and (recip_err_db <= 0.10)
+        and (recip_full_lin <= 0.01)
     )
     return {
         "gate": "dvpr_06_em3d",
@@ -699,9 +823,10 @@ def run_openems_fdtd(
         "convergence": {
             "nr_ts": nr_ts,
             "fc_mhz": round(fc_hz / 1e6, 1),
-            "end_criteria": 1e-5,
+            "end_criteria": 1e-6,
             "max_res_mm": round(max_res_mm, 3),
             "reciprocity_max_err_db": round(recip_err_db, 4),
+            "reciprocity_full_band_max_lin": round(recip_full_lin, 6),
         },
         "terminals": terminals,
         "via_and_gnd_audit": audit,
@@ -724,7 +849,7 @@ def _extract_bom_pi_values(pcb_path: Path) -> dict[str, str]:
     raw = pcb_path.read_text(encoding="utf-8")
     vals: dict[str, str] = {}
     for fp_blk in _iter_sexpr_blocks(raw, "footprint"):
-        rm = re.search(r'\(property\s+"Reference"\s+"(C4|L1|C5)"', fp_blk)
+        rm = re.search(r'\(property\s+"Reference"\s+"(C4|C5|C51|L1|L6|L7|L8)"', fp_blk)
         vm = re.search(r'\(property\s+"Value"\s+"([^"]+)"', fp_blk)
         if rm and vm:
             vals[rm.group(1)] = vm.group(1).strip()
@@ -747,8 +872,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Gate DVPR-06: Converged 2-Port OpenEMS 3D FDTD + Metrology")
     parser.add_argument("--pcb", default="SITMV.kicad_pcb")
     parser.add_argument("--export-only", action="store_true")
-    parser.add_argument("--nr-ts", type=int, default=150000)
-    parser.add_argument("--fc-mhz", type=float, default=600.0)
+    parser.add_argument("--nr-ts", type=int, default=250000)
+    parser.add_argument("--fc-mhz", type=float, default=2400.0)
     parser.add_argument("--phantom-er", type=float, default=55.0)
     parser.add_argument("--phantom-sigma", type=float, default=0.97)
     parser.add_argument("--phantom-gap-mm", type=float, default=2.0)

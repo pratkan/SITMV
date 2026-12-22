@@ -411,6 +411,7 @@ def run_hardware_dvpr_pipeline(
                 il_915 = float(em_m.get("il_915_50r_db", 99.0))
                 max_il = float(em_m.get("max_insertion_loss_50r_db", 99.0))
                 recip_db = float(em_c.get("reciprocity_max_err_db", 99.0))
+                recip_lin = float(em_c.get("reciprocity_full_band_max_lin", 0.0))
 
                 g_915 = 10.0 ** (s11_915 / 20.0)
                 vswr_915 = (1.0 + g_915) / max(1.0 - g_915, 1e-6)
@@ -426,6 +427,7 @@ def run_hardware_dvpr_pipeline(
                     and il_915 <= 1.0
                     and max_il <= 1.0
                     and recip_db <= 0.10
+                    and recip_lin <= 0.01
                 )
                 span.set_attribute("solver", str(em3d_data.get("solver", "OpenEMS_3D_FDTD_2Port")))
                 span.set_attribute("pcb_bom_synced", bom_ok)
@@ -435,6 +437,7 @@ def run_hardware_dvpr_pipeline(
                 span.set_attribute("il_915_50r_db", il_915)
                 span.set_attribute("max_il_50r_db", max_il)
                 span.set_attribute("reciprocity_max_delta_db", recip_db)
+                span.set_attribute("reciprocity_full_band_max_lin", recip_lin)
                 span.set_attribute("passed", pi_ok)
                 span.set_attribute(
                     "summary",

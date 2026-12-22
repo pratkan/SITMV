@@ -1,12 +1,12 @@
 {
   "rf_pi_current_12nH_into_50ohm": {
-    "in_eu_865_868_s11_p50_db": -12.35,
-    "us_902_928_s11_p50_db": -10.79,
-    "in_eu_yield_pct": 4.0,
+    "in_eu_865_868_s11_p50_db": -12.83,
+    "us_902_928_s11_p50_db": -11.14,
+    "in_eu_yield_pct": 16.0,
     "us_yield_pct": 0.0,
     "in_eu_s21_p50_db": -0.59,
-    "us_s21_p50_db": -0.86,
-    "h2_max_s21_p95_db": -13.33,
+    "us_s21_p50_db": -0.85,
+    "h2_max_s21_p95_db": -13.61,
     "bom": {
       "C4_pf": 3.3,
       "L1_nh": 12.0,
@@ -14,27 +14,27 @@
     }
   },
   "rf_pi_tuned_8n2H_into_50ohm": {
-    "in_eu_865_868_s11_p50_db": -8.05,
-    "us_902_928_s11_p50_db": -11.22,
-    "in_eu_yield_pct": 0.0,
-    "us_yield_pct": 2.0,
-    "in_eu_s21_p50_db": -1.17,
-    "us_s21_p50_db": -0.96,
-    "h2_max_s21_p95_db": -19.04,
+    "in_eu_865_868_s11_p50_db": -24.01,
+    "us_902_928_s11_p50_db": -27.68,
+    "in_eu_yield_pct": 100.0,
+    "us_yield_pct": 100.0,
+    "in_eu_s21_p50_db": -0.24,
+    "us_s21_p50_db": -0.24,
+    "h2_max_s21_p95_db": -1.68,
     "bom": {
-      "C4_pf": 7.5,
-      "L1_nh": 4.700000000000001,
-      "C5_pf": 7.5
+      "C4_pf": 2.7,
+      "L1_nh": 5.6,
+      "C5_pf": 1.8
     }
   },
   "rf_pi_current_12nH_into_si4463_die": {
-    "in_eu_865_868_s11_p50_db": -6.73,
-    "us_902_928_s11_p50_db": -5.98,
+    "in_eu_865_868_s11_p50_db": -6.85,
+    "us_902_928_s11_p50_db": -6.21,
     "in_eu_yield_pct": 0.0,
     "us_yield_pct": 0.0,
-    "in_eu_s21_p50_db": -1.5,
-    "us_s21_p50_db": -1.95,
-    "h2_max_s21_p95_db": -11.94,
+    "in_eu_s21_p50_db": -1.43,
+    "us_s21_p50_db": -1.78,
+    "h2_max_s21_p95_db": -11.64,
     "bom": {
       "C4_pf": 3.3,
       "L1_nh": 12.0,
@@ -42,30 +42,30 @@
     }
   },
   "aaf_filter": {
-    "fc_3db_mhz": 1.587,
-    "atten_100mhz_db": -37.72,
-    "cmrr_1mhz_db": 78.92,
-    "cmrr_100mhz_db": 48.73,
-    "cmrr_ideal_100mhz_db": 93.64,
+    "fc_3db_mhz": 0.005,
+    "atten_100mhz_db": -80.23,
+    "cmrr_1mhz_db": 84.39,
+    "cmrr_100mhz_db": 61.32,
+    "cmrr_ideal_100mhz_db": 113.17,
     "fc_cross_solver_err_pct": 0.0,
     "solver_backend": "ngspice.dll",
     "independent_analytic_ref": {
-      "fc_3db_mhz": 1.578,
-      "atten_100mhz_db": -37.47,
+      "fc_3db_mhz": 0.005,
+      "atten_100mhz_db": -80.86,
       "pass": true
     },
     "pass": true
   },
   "pdn_esp32_burst": {
-    "v_nom_v": 3.2975,
-    "v_min_v": 3.2682,
-    "max_droop_mv": 29.29,
-    "max_z_pdn_mohm": 83.55,
-    "z_100mhz_mohm": 83.55,
+    "v_nom_v": 3.2963,
+    "v_min_v": 3.2609,
+    "max_droop_mv": 35.37,
+    "max_z_pdn_mohm": 99.94,
+    "z_100mhz_mohm": 99.94,
     "anti_res_mhz": 100.0,
-    "nominal_cap_uf": 69.6,
-    "derated_cap_uf": 36.15,
-    "cross_solver_max_err_pct": 0.049,
+    "nominal_cap_uf": 70.7,
+    "derated_cap_uf": 36.63,
+    "cross_solver_max_err_pct": 0.048,
     "solver_backend": "ngspice.dll",
     "independent_cn_ref": {
       "v_nom_v": 3.2964,

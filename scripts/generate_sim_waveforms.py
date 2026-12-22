@@ -64,7 +64,7 @@ def main():
         },
         {
             "id": "AAF-PASSIVE-DIFF",
-            "severity": "PASS" if aaf["atten_100mhz_db"] <= -35.0 else "WARN",
+            "severity": "PASS" if (0.0045 <= aaf["fc_mhz"] <= 0.0062 and aaf["atten_100mhz_db"] <= -35.0) else "FAIL",
             "metric": "Diff RC AAF (" + str(aaf["cad_parts"]["R1_ohm"] + aaf["cad_parts"]["R2_ohm"]) + "R, " + str(aaf["cad_parts"]["C2_nf"]) + "nF)",
             "detail": "fc="
             + str(aaf["fc_mhz"])

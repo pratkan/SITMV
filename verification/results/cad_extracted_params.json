@@ -1,7 +1,7 @@
 {
   "schema": "sitmv.cad.extracted.v3",
-  "schematic_sha256": "c762676412ce15289f429bf35b2b9f7d79c3be9a9071a27f85b283ff1f5e528b",
-  "pcb_sha256": "351ea47f3740ec466736131da641819af168f3fb41065d6a4671906b1a873b9c",
+  "schematic_sha256": "8f28a50d4875b385e60953e794246401f692cbb3fb1f3679fa85c6380e7f85de",
+  "pcb_sha256": "00c45f862f4253d24e633b2fd496b8ba1806fd0f3d6e9fcbd94ff6b30dc1fe71",
   "schematic_files": [
     "SITMV.kicad_sch"
   ],
@@ -22,209 +22,417 @@
   "components": [
     {
       "ref": "C1",
-      "value": "100pF",
-      "value_si": 1e-10,
-      "footprint": "SITMV_Local:C1_100pF",
-      "mpn": "",
+      "value": "0R",
+      "value_si": 0.0,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C17168",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C2",
-      "value": "1nF",
-      "value_si": 1e-09,
-      "footprint": "SITMV_Local:C2_1nF",
-      "mpn": "",
+      "value": "15nF",
+      "value_si": 1.5000000000000002e-08,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1523",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C3",
       "value": "1nF",
       "value_si": 1e-09,
-      "footprint": "SITMV_Local:C3_1nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1523",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C4",
-      "value": "4.7pF",
-      "value_si": 4.7e-12,
-      "footprint": "SITMV_Local:C4_3.3pF",
-      "mpn": "",
+      "value": "2.7pF",
+      "value_si": 2.7000000000000002e-12,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C76904",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C5",
-      "value": "5.6pF",
-      "value_si": 5.5999999999999996e-12,
-      "footprint": "SITMV_Local:C5_3.3pF",
-      "mpn": "",
+      "value": "1.8pF",
+      "value_si": 1.8e-12,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C76902",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C6",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C6_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C7",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C7_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C8",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C8_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C9",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C9_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C10",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C10_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C11",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C11_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C12",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C12_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C13",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C13_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C14",
       "value": "47uF",
       "value_si": 4.7e-05,
-      "footprint": "SITMV_Local:C14_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C16780",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C15",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C15_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C16",
       "value": "10uF",
       "value_si": 9.999999999999999e-06,
-      "footprint": "SITMV_Local:C16_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C440198",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C17",
       "value": "10uF",
       "value_si": 9.999999999999999e-06,
-      "footprint": "SITMV_Local:C17_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C440198",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C18",
       "value": "10uF",
       "value_si": 9.999999999999999e-06,
-      "footprint": "SITMV_Local:C18_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C440198",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C19",
       "value": "10uF",
       "value_si": 9.999999999999999e-06,
-      "footprint": "SITMV_Local:C19_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C440198",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C20",
       "value": "22uF",
       "value_si": 2.2e-05,
-      "footprint": "SITMV_Local:C20_10uF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "C45783",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C21",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C7_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C22",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C7_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C23",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C24",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C10_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "C25",
       "value": "100nF",
       "value_si": 1.0000000000000001e-07,
-      "footprint": "SITMV_Local:C10_100nF",
-      "mpn": "",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C26",
+      "value": "1uF",
+      "value_si": 1e-06,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C52923",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C27",
+      "value": "1uF",
+      "value_si": 1e-06,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C52923",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C28",
+      "value": "220nF",
+      "value_si": 2.2e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C16772",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C29",
+      "value": "1uF",
+      "value_si": 1e-06,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C52923",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C30",
+      "value": "100pF",
+      "value_si": 1e-10,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1546",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C31",
+      "value": "100pF",
+      "value_si": 1e-10,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1546",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C32",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C33",
+      "value": "100pF",
+      "value_si": 1e-10,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1546",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C34",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C35",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C36",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C37",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C38",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C39",
+      "value": "100pF",
+      "value_si": 1e-10,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1546",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C40",
+      "value": "3.3pF",
+      "value_si": 3.2999999999999997e-12,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1565",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C41",
+      "value": "3.3pF",
+      "value_si": 3.2999999999999997e-12,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1565",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C42",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C43",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C44",
+      "value": "100nF",
+      "value_si": 1.0000000000000001e-07,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1525",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C45",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C46",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C47",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C48",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C49",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "C50",
+      "value": "1nF",
+      "value_si": 1e-09,
+      "footprint": "C_0402_1005Metric",
+      "mpn": "C1523",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "FB1",
+      "value": "BLM18PG121SN1D",
+      "value_si": null,
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "mpn": "C14709",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "FID1",
       "value": "FIDUCIAL_1MM",
       "value_si": null,
-      "footprint": "SITMV_Local:FID1_FIDUCIAL_1MM",
+      "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
     },
@@ -232,7 +440,7 @@
       "ref": "FID2",
       "value": "FIDUCIAL_1MM",
       "value_si": null,
-      "footprint": "SITMV_Local:FID2_FIDUCIAL_1MM",
+      "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
     },
@@ -240,160 +448,368 @@
       "ref": "FID3",
       "value": "FIDUCIAL_1MM",
       "value_si": null,
-      "footprint": "SITMV_Local:FID3_FIDUCIAL_1MM",
+      "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "J1",
-      "value": "SMA_EDGE_50R",
+      "value": "KH-SMA-KE8-G",
       "value_si": null,
-      "footprint": "SITMV_Local:J1_SMA_EDGE_50R",
-      "mpn": "",
+      "footprint": "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount",
+      "mpn": "C530661",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "J2",
-      "value": "MEZZ_40P_050",
+      "value": "DF12NC(3.0)-40DS-0.5V(51)",
       "value_si": null,
-      "footprint": "SITMV_Local:J2_MEZZ_40P_050",
-      "mpn": "",
+      "footprint": "Connector_Hirose:Hirose_DF12_DF12C3.0-40DS-0.5V_2x20_P0.50mm_Vertical",
+      "mpn": "CONSIGN_DK",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "J3",
-      "value": "SMA_EDGE_50R",
+      "value": "KH-SMA-KE8-G",
       "value_si": null,
-      "footprint": "SITMV_Local:J3_SMA_EDGE_50R",
-      "mpn": "",
+      "footprint": "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount",
+      "mpn": "C530661",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "L1",
-      "value": "7.5nH",
-      "value_si": 7.500000000000001e-09,
-      "footprint": "SITMV_Local:L1_12nH",
-      "mpn": "",
+      "value": "5.6nH",
+      "value_si": 5.6e-09,
+      "footprint": "Inductor_SMD:L_0402_1005Metric",
+      "mpn": "C91626",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L2",
+      "value": "82nH",
+      "value_si": 8.2e-08,
+      "footprint": "L_0603_1608Metric",
+      "mpn": "C98085",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L3",
+      "value": "82nH",
+      "value_si": 8.2e-08,
+      "footprint": "L_0603_1608Metric",
+      "mpn": "C98085",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L4",
+      "value": "18nH",
+      "value_si": 1.8000000000000002e-08,
+      "footprint": "Inductor_SMD:L_0402_1005Metric",
+      "mpn": "C5664628",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "L5",
+      "value": "18nH",
+      "value_si": 1.8000000000000002e-08,
+      "footprint": "Inductor_SMD:L_0402_1005Metric",
+      "mpn": "C5664628",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "R1",
-      "value": "49.9R",
-      "value_si": 49.9,
-      "footprint": "SITMV_Local:R1_49.9R",
-      "mpn": "",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "R2",
-      "value": "49.9R",
-      "value_si": 49.9,
-      "footprint": "SITMV_Local:R2_49.9R",
-      "mpn": "",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "R3",
       "value": "49.9R",
       "value_si": 49.9,
-      "footprint": "SITMV_Local:R3_49.9R",
-      "mpn": "",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25120",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "R4",
       "value": "49.9R",
       "value_si": 49.9,
-      "footprint": "SITMV_Local:R4_49.9R",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25120",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R5",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R6",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R7",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R8",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R9",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R10",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R11",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R12",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R13",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R14",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R15",
+      "value": "1k",
+      "value_si": 1000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C11702",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R16",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R17",
+      "value": "3.3k",
+      "value_si": 3300.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25890",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R18",
+      "value": "100k",
+      "value_si": 100000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25741",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R19",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R20",
+      "value": "52.3",
+      "value_si": 52.3,
+      "footprint": "R_0402_1005Metric",
+      "mpn": "C25794",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R21",
+      "value": "52.3",
+      "value_si": 52.3,
+      "footprint": "R_0402_1005Metric",
+      "mpn": "C25794",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R22",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "R23",
+      "value": "10k",
+      "value_si": 10000.0,
+      "footprint": "R_0402_1005Metric",
+      "mpn": "C25744",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "TP1",
+      "value": "AD8302_REF_IN",
+      "value_si": null,
+      "footprint": "TestPoint_Pad_D1.0mm",
+      "mpn": "",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "TP2",
+      "value": "AD8302_VMAG",
+      "value_si": null,
+      "footprint": "TestPoint_Pad_D1.0mm",
       "mpn": "",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U1",
-      "value": "ADC_24B_TSSOP20",
+      "value": "ADS131M02IPWR",
       "value_si": null,
-      "footprint": "SITMV_Local:U1_ADC_24B_TSSOP20",
-      "mpn": "",
+      "footprint": "Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm",
+      "mpn": "C2922448",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U2",
-      "value": "VGA_DIFF_TSSOP24",
+      "value": "THS4521ID",
       "value_si": null,
-      "footprint": "SITMV_Local:U2_VGA_DIFF_TSSOP24",
-      "mpn": "",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "mpn": "C1346303",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U3",
-      "value": "RF_SW_LNA_QFN20",
+      "value": "SKY13575-639LF",
       "value_si": null,
-      "footprint": "SITMV_Local:U3_RF_SW_LNA_QFN20",
-      "mpn": "",
+      "footprint": "RF:Skyworks_SKY13575_639LF",
+      "mpn": "C2654730",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U4",
-      "value": "SI4463_QFN20",
+      "value": "SI4463-C2A-GMR",
       "value_si": null,
-      "footprint": "SITMV_Local:U4_SI4463_QFN20",
-      "mpn": "",
+      "footprint": "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm_ThermalVias",
+      "mpn": "C476202",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U5",
-      "value": "ESP32-S3-WROOM-1",
+      "value": "ESP32-S3-WROOM-1-N16R8",
       "value_si": null,
-      "footprint": "SITMV_Local:U5_ESP32-S3-WROOM-1",
-      "mpn": "",
-      "sheet": "SITMV.kicad_sch"
-    },
-    {
-      "ref": "U6",
-      "value": "LDO_5V_ANA",
-      "value_si": null,
-      "footprint": "SITMV_Local:U6_LDO_5V_ANA",
-      "mpn": "",
+      "footprint": "RF_Module:ESP32-S3-WROOM-1",
+      "mpn": "C2913202",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U7",
-      "value": "LDO_3V3_ANA",
+      "value": "LP5907MFX-3.3/NOPB",
       "value_si": null,
-      "footprint": "SITMV_Local:U7_LDO_3V3_ANA",
-      "mpn": "",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "C80670",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U8",
-      "value": "LDO_3V3_RF",
+      "value": "LP5907MFX-3.3/NOPB",
       "value_si": null,
-      "footprint": "SITMV_Local:U8_LDO_3V3_RF",
-      "mpn": "",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "C80670",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "U9",
-      "value": "LDO_3V3_DIG",
+      "value": "AP2112K-3.3TRG1",
       "value_si": null,
-      "footprint": "SITMV_Local:U9_LDO_3V3_DIG",
-      "mpn": "",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "C51118",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "U10",
+      "value": "QPL9547TR7",
+      "value_si": null,
+      "footprint": "Package_DFN_QFN:DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm",
+      "mpn": "C5367093",
+      "sheet": "SITMV.kicad_sch"
+    },
+    {
+      "ref": "U11",
+      "value": "AD8302ARUZ",
+      "value_si": null,
+      "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+      "mpn": "C50493",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "Y1",
-      "value": "OSC_24.576M",
+      "value": "OT2JI-111-8.192M",
       "value_si": null,
-      "footprint": "SITMV_Local:Y1_OSC_24.576M",
-      "mpn": "",
+      "footprint": "Oscillator:Oscillator_SMD_SeikoEpson_SG8002CE-4Pin_3.2x2.5mm",
+      "mpn": "C7425393",
       "sheet": "SITMV.kicad_sch"
     },
     {
       "ref": "Y2",
-      "value": "TCXO_30M",
+      "value": "SX3TA30.000B020J005S",
       "value_si": null,
-      "footprint": "SITMV_Local:Y2_TCXO_30M",
-      "mpn": "",
+      "footprint": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+      "mpn": "C55041865",
       "sheet": "SITMV.kicad_sch"
     }
   ],
@@ -402,18 +818,29 @@
       "+3V3_DIG": {
         "anchor": "U5",
         "net_geom": {
-          "segments": 22,
-          "length_mm": 37.291,
+          "segments": 77,
+          "length_mm": 93.948,
           "widths_mm": [
-            0.22,
-            0.3,
+            0.15,
+            0.2,
+            0.32,
+            0.38,
             0.45,
-            0.6
+            0.5,
+            0.55,
+            0.6,
+            0.7,
+            0.8,
+            0.9
           ],
+          "w_eff_mm": 0.5154,
           "layers": [
-            "F.Cu"
+            "B.Cu",
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu"
           ],
-          "vias": 9,
+          "vias": 11,
           "via_drills_mm": [
             0.3
           ]
@@ -425,9 +852,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 0.83,
-            "gnd_via_dist_mm": 1.19,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 2.54,
+            "gnd_via_dist_mm": 1.93,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -439,9 +866,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 1.54,
-            "gnd_via_dist_mm": 0.57,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 4.79,
+            "gnd_via_dist_mm": 0.64,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -454,7 +881,7 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U5_mm": 5.62,
+            "dist_to_U5_mm": 21.07,
             "gnd_via_dist_mm": 0.88,
             "nets": [
               "+3V3_DIG",
@@ -467,9 +894,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 3.19,
-            "gnd_via_dist_mm": 0.94,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 5.7,
+            "gnd_via_dist_mm": 0.64,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -482,8 +909,8 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U5_mm": 28.16,
-            "gnd_via_dist_mm": 1.3,
+            "dist_to_U5_mm": 42.13,
+            "gnd_via_dist_mm": 0.88,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -495,9 +922,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 18.32,
-            "gnd_via_dist_mm": 1.05,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 34.78,
+            "gnd_via_dist_mm": 0.68,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -509,9 +936,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 5.2,
-            "gnd_via_dist_mm": 0.8,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 18.54,
+            "gnd_via_dist_mm": 0.68,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -523,9 +950,37 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U5_mm": 6.58,
-            "gnd_via_dist_mm": 0.7,
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 18.74,
+            "gnd_via_dist_mm": 0.64,
+            "nets": [
+              "+3V3_DIG",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C27",
+            "value": "1uF",
+            "value_si": 1e-06,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 2.54,
+            "gnd_via_dist_mm": 0.83,
+            "nets": [
+              "+3V3_DIG",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C43",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U5_mm": 41.41,
+            "gnd_via_dist_mm": 0.64,
             "nets": [
               "+3V3_DIG",
               "GND"
@@ -536,16 +991,18 @@
       "+3V3_RF": {
         "anchor": "U4",
         "net_geom": {
-          "segments": 12,
-          "length_mm": 18.1,
+          "segments": 30,
+          "length_mm": 70.923,
           "widths_mm": [
-            0.22,
-            0.45
+            0.2
           ],
+          "w_eff_mm": 0.2,
           "layers": [
-            "F.Cu"
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu"
           ],
-          "vias": 5,
+          "vias": 7,
           "via_drills_mm": [
             0.3
           ]
@@ -557,9 +1014,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U4_mm": 3.0,
-            "gnd_via_dist_mm": 0.87,
+            "pad_span_mm": 0.96,
+            "dist_to_U4_mm": 6.55,
+            "gnd_via_dist_mm": 5.55,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -571,9 +1028,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U4_mm": 6.47,
-            "gnd_via_dist_mm": 1.4,
+            "pad_span_mm": 0.96,
+            "dist_to_U4_mm": 3.38,
+            "gnd_via_dist_mm": 5.27,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -586,8 +1043,22 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U4_mm": 38.81,
-            "gnd_via_dist_mm": 1.3,
+            "dist_to_U4_mm": 41.89,
+            "gnd_via_dist_mm": 4.91,
+            "nets": [
+              "+3V3_RF",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C42",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U4_mm": 2.0,
+            "gnd_via_dist_mm": 5.5,
             "nets": [
               "+3V3_RF",
               "GND"
@@ -598,18 +1069,19 @@
       "+3V3_ANA": {
         "anchor": "U1",
         "net_geom": {
-          "segments": 14,
-          "length_mm": 40.027,
+          "segments": 54,
+          "length_mm": 85.212,
           "widths_mm": [
-            0.22,
-            0.35,
-            0.45
+            0.15,
+            0.2
           ],
+          "w_eff_mm": 0.1996,
           "layers": [
-            "B.Cu",
-            "F.Cu"
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu"
           ],
-          "vias": 5,
+          "vias": 12,
           "via_drills_mm": [
             0.3
           ]
@@ -622,8 +1094,64 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U1_mm": 34.39,
-            "gnd_via_dist_mm": 1.05,
+            "dist_to_U1_mm": 31.41,
+            "gnd_via_dist_mm": 2.6,
+            "nets": [
+              "+3V3_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C26",
+            "value": "1uF",
+            "value_si": 1e-06,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 1.18,
+            "gnd_via_dist_mm": 9.12,
+            "nets": [
+              "+3V3_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C32",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 21.44,
+            "gnd_via_dist_mm": 1.74,
+            "nets": [
+              "+3V3_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C35",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 32.54,
+            "gnd_via_dist_mm": 1.08,
+            "nets": [
+              "+3V3_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C44",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 35.44,
+            "gnd_via_dist_mm": 0.7,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -635,9 +1163,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U1_mm": 29.94,
-            "gnd_via_dist_mm": 1.3,
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 30.14,
+            "gnd_via_dist_mm": 3.7,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -649,9 +1177,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U1_mm": 2.82,
-            "gnd_via_dist_mm": 1.4,
+            "pad_span_mm": 0.96,
+            "dist_to_U1_mm": 2.97,
+            "gnd_via_dist_mm": 11.08,
             "nets": [
               "+3V3_ANA",
               "GND"
@@ -660,19 +1188,20 @@
         ]
       },
       "+5V_ANA": {
-        "anchor": "U2",
+        "anchor": "U10",
         "net_geom": {
-          "segments": 12,
-          "length_mm": 14.745,
+          "segments": 39,
+          "length_mm": 50.209,
           "widths_mm": [
-            0.2,
-            0.22,
-            0.45
+            0.2
           ],
+          "w_eff_mm": 0.2,
           "layers": [
-            "F.Cu"
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu"
           ],
-          "vias": 4,
+          "vias": 9,
           "via_drills_mm": [
             0.3
           ]
@@ -685,8 +1214,36 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U2_mm": 19.99,
-            "gnd_via_dist_mm": 1.49,
+            "dist_to_U10_mm": 21.85,
+            "gnd_via_dist_mm": 1.75,
+            "nets": [
+              "+5V_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C33",
+            "value": "100pF",
+            "value_si": 1e-10,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U10_mm": 19.97,
+            "gnd_via_dist_mm": 1.77,
+            "nets": [
+              "+5V_ANA",
+              "GND"
+            ]
+          },
+          {
+            "ref": "C34",
+            "value": "100nF",
+            "value_si": 1.0000000000000001e-07,
+            "in_schematic": true,
+            "pkg_est": "0402",
+            "pad_span_mm": 0.96,
+            "dist_to_U10_mm": 20.26,
+            "gnd_via_dist_mm": 4.97,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -698,9 +1255,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U2_mm": 9.68,
-            "gnd_via_dist_mm": 4.98,
+            "pad_span_mm": 0.96,
+            "dist_to_U10_mm": 4.28,
+            "gnd_via_dist_mm": 4.65,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -712,9 +1269,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U2_mm": 2.67,
-            "gnd_via_dist_mm": 1.4,
+            "pad_span_mm": 0.96,
+            "dist_to_U10_mm": 15.27,
+            "gnd_via_dist_mm": 6.07,
             "nets": [
               "+5V_ANA",
               "GND"
@@ -723,20 +1280,21 @@
         ]
       },
       "+5V_IN": {
-        "anchor": "U6",
+        "anchor": "U9",
         "net_geom": {
-          "segments": 15,
-          "length_mm": 39.093,
+          "segments": 54,
+          "length_mm": 119.01,
           "widths_mm": [
-            0.2,
-            0.22,
-            0.45
+            0.2
           ],
+          "w_eff_mm": 0.2,
           "layers": [
             "B.Cu",
-            "F.Cu"
+            "F.Cu",
+            "In1.Cu",
+            "In2.Cu"
           ],
-          "vias": 5,
+          "vias": 14,
           "via_drills_mm": [
             0.3
           ]
@@ -749,8 +1307,8 @@
             "in_schematic": true,
             "pkg_est": "0805",
             "pad_span_mm": 1.9,
-            "dist_to_U6_mm": 3.16,
-            "gnd_via_dist_mm": 1.3,
+            "dist_to_U9_mm": 13.97,
+            "gnd_via_dist_mm": 3.68,
             "nets": [
               "+5V_IN",
               "GND"
@@ -762,9 +1320,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U6_mm": 10.39,
-            "gnd_via_dist_mm": 1.08,
+            "pad_span_mm": 0.96,
+            "dist_to_U9_mm": 10.65,
+            "gnd_via_dist_mm": 1.22,
             "nets": [
               "+5V_IN",
               "GND"
@@ -776,9 +1334,9 @@
             "value_si": 1.0000000000000001e-07,
             "in_schematic": true,
             "pkg_est": "0402",
-            "pad_span_mm": 1.0,
-            "dist_to_U6_mm": 18.61,
-            "gnd_via_dist_mm": 2.24,
+            "pad_span_mm": 0.96,
+            "dist_to_U9_mm": 2.04,
+            "gnd_via_dist_mm": 0.71,
             "nets": [
               "+5V_IN",
               "GND"
@@ -790,32 +1348,87 @@
     "rf_chain": [
       {
         "ref": "C1",
-        "value": "100pF",
-        "value_si": 1e-10,
+        "value": "0R",
+        "value_si": 0.0,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "nets": [
-          "RF_SW_OUT",
+          "AD8302_VPHS",
           "RF_VGA_IN"
         ]
       },
       {
-        "ref": "C4",
-        "value": "7.5pF",
-        "value_si": 7.5e-12,
+        "ref": "C30",
+        "value": "100pF",
+        "value_si": 1e-10,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
+        "nets": [
+          "RF_IN",
+          "SW_RFC_AC"
+        ]
+      },
+      {
+        "ref": "C39",
+        "value": "100pF",
+        "value_si": 1e-10,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
+        "nets": [
+          "SI_TX_PA",
+          "SUBG_MATCH"
+        ]
+      },
+      {
+        "ref": "C4",
+        "value": "2.7pF",
+        "value_si": 2.7000000000000002e-12,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
         "nets": [
           "GND",
           "SUBG_RF"
         ]
       },
       {
-        "ref": "C5",
-        "value": "7.5pF",
-        "value_si": 7.5e-12,
+        "ref": "C40",
+        "value": "3.3pF",
+        "value_si": 3.2999999999999997e-12,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
+        "nets": [
+          "SI_RXN",
+          "SUBG_MATCH"
+        ]
+      },
+      {
+        "ref": "C45",
+        "value": "1nF",
+        "value_si": 1e-09,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
+        "nets": [
+          "AD8302_INPA",
+          "RF_SW_OUT"
+        ]
+      },
+      {
+        "ref": "C46",
+        "value": "1nF",
+        "value_si": 1e-09,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
+        "nets": [
+          "AD8302_INPB",
+          "AD8302_REF_IN"
+        ]
+      },
+      {
+        "ref": "C5",
+        "value": "1.8pF",
+        "value_si": 1.8e-12,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.96,
         "nets": [
           "GND",
           "SUBG_MATCH"
@@ -823,7 +1436,7 @@
       },
       {
         "ref": "J1",
-        "value": "SMA_EDGE_50R",
+        "value": "KH-SMA-KE8-G",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
@@ -834,7 +1447,7 @@
       },
       {
         "ref": "J3",
-        "value": "SMA_EDGE_50R",
+        "value": "KH-SMA-KE8-G",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
@@ -845,92 +1458,112 @@
       },
       {
         "ref": "L1",
-        "value": "4.7nH",
-        "value_si": 4.7e-09,
+        "value": "5.6nH",
+        "value_si": 5.6e-09,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.97,
         "nets": [
           "SUBG_MATCH",
           "SUBG_RF"
         ]
       },
       {
-        "ref": "U2",
-        "value": "VGA_DIFF_TSSOP24",
+        "ref": "L2",
+        "value": "82nH",
+        "value_si": 8.2e-08,
+        "pkg_est": "0603",
+        "pad_span_mm": 1.575,
+        "nets": [
+          "+5V_ANA",
+          "RF_SW_OUT"
+        ]
+      },
+      {
+        "ref": "L4",
+        "value": "18nH",
+        "value_si": 1.8000000000000002e-08,
+        "pkg_est": "0402",
+        "pad_span_mm": 0.97,
+        "nets": [
+          "SI_RXP",
+          "SUBG_MATCH"
+        ]
+      },
+      {
+        "ref": "R20",
+        "value": "52.3",
+        "value_si": 52.3,
+        "pkg_est": "0402",
+        "pad_span_mm": 1.02,
+        "nets": [
+          "AD8302_INPA",
+          "GND"
+        ]
+      },
+      {
+        "ref": "R21",
+        "value": "52.3",
+        "value_si": 52.3,
+        "pkg_est": "0402",
+        "pad_span_mm": 1.02,
+        "nets": [
+          "AD8302_INPB",
+          "GND"
+        ]
+      },
+      {
+        "ref": "R9",
+        "value": "1k",
+        "value_si": 1000.0,
+        "pkg_est": "0402",
+        "pad_span_mm": 1.02,
+        "nets": [
+          "FDA_INP",
+          "RF_VGA_IN"
+        ]
+      },
+      {
+        "ref": "U10",
+        "value": "QPL9547TR7",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
         "nets": [
-          "+5V_ANA",
           "GND",
-          "RF_VGA_IN",
-          "VGA_GAIN_DAC",
-          "VGA_OUT0N",
-          "VGA_OUT0P",
-          "VGA_OUT1N",
-          "VGA_OUT1P",
-          "unconnected-(U2-Pad1)",
-          "unconnected-(U2-Pad10)",
-          "unconnected-(U2-Pad14)",
-          "unconnected-(U2-Pad15)",
-          "unconnected-(U2-Pad18)",
-          "unconnected-(U2-Pad19)",
-          "unconnected-(U2-Pad2)",
-          "unconnected-(U2-Pad22)",
-          "unconnected-(U2-Pad6)",
-          "unconnected-(U2-Pad9)"
+          "LNA_RFIN",
+          "LNA_SD",
+          "LNA_VB",
+          "RF_SW_OUT"
         ]
       },
       {
-        "ref": "U3",
-        "value": "RF_SW_LNA_QFN20",
+        "ref": "U11",
+        "value": "AD8302ARUZ",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
         "nets": [
           "+3V3_ANA",
-          "GND",
-          "RF_IN",
-          "RF_SW_CTRL1",
-          "RF_SW_CTRL2",
-          "RF_SW_OUT",
-          "unconnected-(U3-Pad11)",
-          "unconnected-(U3-Pad12)",
-          "unconnected-(U3-Pad15)",
-          "unconnected-(U3-Pad16)",
-          "unconnected-(U3-Pad17)",
-          "unconnected-(U3-Pad19)"
-        ]
-      },
-      {
-        "ref": "U4",
-        "value": "SI4463_QFN20",
-        "value_si": null,
-        "pkg_est": "multi",
-        "pad_span_mm": null,
-        "nets": [
-          "+3V3_RF",
-          "GND",
-          "SI_CS_N",
-          "SI_IRQ_N",
-          "SI_MISO",
-          "SI_MOSI",
-          "SI_SCLK",
-          "SUBG_MATCH",
-          "SUBG_XTAL_IN",
-          "unconnected-(U4-Pad16)",
-          "unconnected-(U4-Pad17)",
-          "unconnected-(U4-Pad7)"
+          "AD8302_INPA",
+          "AD8302_INPB",
+          "AD8302_MFLT",
+          "AD8302_OFSA",
+          "AD8302_OFSB",
+          "AD8302_PFLT",
+          "AD8302_VMAG",
+          "AD8302_VPHS",
+          "AD8302_VREF",
+          "GND"
         ]
       }
     ],
     "aaf_chain": [
       {
         "ref": "C2",
-        "value": "1nF",
-        "value_si": 1e-09,
+        "value": "15nF",
+        "value_si": 1.5000000000000002e-08,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "nets": [
           "ADC_AIN0N",
           "ADC_AIN0P"
@@ -941,7 +1574,7 @@
         "value": "1nF",
         "value_si": 1e-09,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "nets": [
           "ADC_AIN1N",
           "ADC_AIN1P"
@@ -949,21 +1582,43 @@
       },
       {
         "ref": "R1",
-        "value": "49.9R",
-        "value_si": 49.9,
+        "value": "1k",
+        "value_si": 1000.0,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
         "nets": [
           "ADC_AIN0P",
           "VGA_OUT0P"
         ]
       },
       {
-        "ref": "R2",
-        "value": "49.9R",
-        "value_si": 49.9,
+        "ref": "R11",
+        "value": "1k",
+        "value_si": 1000.0,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
+        "nets": [
+          "FDA_INN",
+          "VGA_OUT0P"
+        ]
+      },
+      {
+        "ref": "R12",
+        "value": "1k",
+        "value_si": 1000.0,
+        "pkg_est": "0402",
+        "pad_span_mm": 1.02,
+        "nets": [
+          "FDA_INP",
+          "VGA_OUT0N"
+        ]
+      },
+      {
+        "ref": "R2",
+        "value": "1k",
+        "value_si": 1000.0,
+        "pkg_est": "0402",
+        "pad_span_mm": 1.02,
         "nets": [
           "ADC_AIN0N",
           "VGA_OUT0N"
@@ -974,10 +1629,10 @@
         "value": "49.9R",
         "value_si": 49.9,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
         "nets": [
           "ADC_AIN1P",
-          "VGA_OUT1P"
+          "GND"
         ]
       },
       {
@@ -985,15 +1640,15 @@
         "value": "49.9R",
         "value_si": 49.9,
         "pkg_est": "0402",
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
         "nets": [
           "ADC_AIN1N",
-          "VGA_OUT1N"
+          "GND"
         ]
       },
       {
         "ref": "U1",
-        "value": "ADC_24B_TSSOP20",
+        "value": "ADS131M02IPWR",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
@@ -1004,43 +1659,36 @@
           "ADC_AIN0P",
           "ADC_AIN1N",
           "ADC_AIN1P",
+          "ADC_CAP",
           "ADC_CLK",
           "ADC_CS_N",
           "ADC_DRDY_N",
           "ADC_MISO",
           "ADC_MOSI",
           "ADC_SCLK",
+          "ADC_SYNC_N",
           "GND",
-          "unconnected-(U1-Pad13)",
-          "unconnected-(U1-Pad3)",
-          "unconnected-(U1-Pad6)"
+          "unconnected-(U1-NC-Pad10)",
+          "unconnected-(U1-NC-Pad7)",
+          "unconnected-(U1-NC-Pad8)",
+          "unconnected-(U1-NC-Pad9)"
         ]
       },
       {
         "ref": "U2",
-        "value": "VGA_DIFF_TSSOP24",
+        "value": "THS4521ID",
         "value_si": null,
         "pkg_est": "multi",
         "pad_span_mm": null,
         "nets": [
-          "+5V_ANA",
+          "+3V3_ANA",
+          "FDA_INN",
+          "FDA_INP",
+          "FDA_PD_N",
+          "FDA_VOCM",
           "GND",
-          "RF_VGA_IN",
-          "VGA_GAIN_DAC",
           "VGA_OUT0N",
-          "VGA_OUT0P",
-          "VGA_OUT1N",
-          "VGA_OUT1P",
-          "unconnected-(U2-Pad1)",
-          "unconnected-(U2-Pad10)",
-          "unconnected-(U2-Pad14)",
-          "unconnected-(U2-Pad15)",
-          "unconnected-(U2-Pad18)",
-          "unconnected-(U2-Pad19)",
-          "unconnected-(U2-Pad2)",
-          "unconnected-(U2-Pad22)",
-          "unconnected-(U2-Pad6)",
-          "unconnected-(U2-Pad9)"
+          "VGA_OUT0P"
         ]
       }
     ]
@@ -1260,111 +1908,127 @@
     ],
     "nets": {
       "GND": {
-        "segments": 92,
-        "length_mm": 188.097,
+        "segments": 50,
+        "length_mm": 29.156,
         "widths_mm": [
+          0.15,
           0.2,
-          0.22,
-          0.3,
-          0.45
+          0.25
         ],
+        "w_eff_mm": 0.2003,
         "layers": [
           "F.Cu"
         ],
-        "vias": 241,
+        "vias": 56,
         "via_drills_mm": [
           0.3
         ]
       },
       "+5V_IN": {
-        "segments": 15,
-        "length_mm": 39.093,
+        "segments": 54,
+        "length_mm": 119.01,
         "widths_mm": [
-          0.2,
-          0.22,
-          0.45
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
         ],
-        "vias": 5,
+        "vias": 14,
         "via_drills_mm": [
           0.3
         ]
       },
       "+5V_ANA": {
-        "segments": 12,
-        "length_mm": 14.745,
+        "segments": 39,
+        "length_mm": 50.209,
         "widths_mm": [
-          0.2,
-          0.22,
-          0.45
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
-        ],
-        "vias": 4,
-        "via_drills_mm": [
-          0.3
-        ]
-      },
-      "+3V3_ANA": {
-        "segments": 14,
-        "length_mm": 40.027,
-        "widths_mm": [
-          0.22,
-          0.35,
-          0.45
-        ],
-        "layers": [
-          "B.Cu",
-          "F.Cu"
-        ],
-        "vias": 5,
-        "via_drills_mm": [
-          0.3
-        ]
-      },
-      "+3V3_RF": {
-        "segments": 12,
-        "length_mm": 18.1,
-        "widths_mm": [
-          0.22,
-          0.45
-        ],
-        "layers": [
-          "F.Cu"
-        ],
-        "vias": 5,
-        "via_drills_mm": [
-          0.3
-        ]
-      },
-      "+3V3_DIG": {
-        "segments": 22,
-        "length_mm": 37.291,
-        "widths_mm": [
-          0.22,
-          0.3,
-          0.45,
-          0.6
-        ],
-        "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
         ],
         "vias": 9,
         "via_drills_mm": [
           0.3
         ]
       },
-      "RF_IN": {
-        "segments": 2,
-        "length_mm": 4.85,
+      "+3V3_ANA": {
+        "segments": 54,
+        "length_mm": 85.212,
         "widths_mm": [
-          0.26,
-          0.32
+          0.15,
+          0.2
         ],
+        "w_eff_mm": 0.1996,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "vias": 12,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "+3V3_RF": {
+        "segments": 30,
+        "length_mm": 70.923,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "vias": 7,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "+3V3_DIG": {
+        "segments": 77,
+        "length_mm": 93.948,
+        "widths_mm": [
+          0.15,
+          0.2,
+          0.32,
+          0.38,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "w_eff_mm": 0.5154,
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "vias": 11,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "RF_IN": {
+        "segments": 4,
+        "length_mm": 5.089,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1372,12 +2036,12 @@
         "via_drills_mm": []
       },
       "RF_SW_OUT": {
-        "segments": 2,
-        "length_mm": 3.55,
+        "segments": 7,
+        "length_mm": 26.402,
         "widths_mm": [
-          0.26,
-          0.32
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1385,11 +2049,12 @@
         "via_drills_mm": []
       },
       "RF_VGA_IN": {
-        "segments": 3,
-        "length_mm": 6.175,
+        "segments": 4,
+        "length_mm": 28.176,
         "widths_mm": [
-          0.32
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1397,14 +2062,15 @@
         "via_drills_mm": []
       },
       "RF_SW_CTRL1": {
-        "segments": 6,
-        "length_mm": 71.692,
+        "segments": 12,
+        "length_mm": 59.47,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
         "vias": 2,
         "via_drills_mm": [
@@ -1412,77 +2078,89 @@
         ]
       },
       "RF_SW_CTRL2": {
-        "segments": 6,
-        "length_mm": 66.482,
+        "segments": 13,
+        "length_mm": 64.386,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
         "vias": 2,
         "via_drills_mm": [
           0.3
         ]
       },
-      "VGA_GAIN_DAC": {
-        "segments": 5,
-        "length_mm": 58.75,
+      "ADC_CAP": {
+        "segments": 3,
+        "length_mm": 2.901,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
           "F.Cu"
         ],
-        "vias": 2,
-        "via_drills_mm": [
-          0.3
-        ]
+        "vias": 0,
+        "via_drills_mm": []
       },
       "VGA_OUT0P": {
-        "segments": 1,
-        "length_mm": 4.4,
+        "segments": 9,
+        "length_mm": 17.745,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 3,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "VGA_OUT0N": {
-        "segments": 3,
-        "length_mm": 4.669,
+        "segments": 15,
+        "length_mm": 20.67,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "VGA_OUT1P": {
-        "segments": 1,
-        "length_mm": 4.4,
+      "ESP_EN": {
+        "segments": 17,
+        "length_mm": 54.184,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 3,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "VGA_OUT1N": {
+      "SW_RFC_AC": {
         "segments": 3,
-        "length_mm": 4.669,
+        "length_mm": 1.959,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1491,10 +2169,11 @@
       },
       "ADC_AIN0P": {
         "segments": 6,
-        "length_mm": 8.157,
+        "length_mm": 8.792,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1502,11 +2181,12 @@
         "via_drills_mm": []
       },
       "ADC_AIN0N": {
-        "segments": 6,
-        "length_mm": 7.985,
+        "segments": 3,
+        "length_mm": 8.359,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1514,11 +2194,12 @@
         "via_drills_mm": []
       },
       "ADC_AIN1P": {
-        "segments": 6,
-        "length_mm": 8.0,
+        "segments": 8,
+        "length_mm": 9.412,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1526,47 +2207,60 @@
         "via_drills_mm": []
       },
       "ADC_AIN1N": {
-        "segments": 6,
-        "length_mm": 8.157,
+        "segments": 8,
+        "length_mm": 13.687,
         "widths_mm": [
           0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "ADC_CS_N": {
-        "segments": 3,
-        "length_mm": 22.91,
+        "segments": 9,
+        "length_mm": 29.194,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "ADC_DRDY_N": {
-        "segments": 3,
-        "length_mm": 22.29,
+        "segments": 6,
+        "length_mm": 26.281,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "SUBG_RF": {
-        "segments": 2,
-        "length_mm": 12.8,
+        "segments": 5,
+        "length_mm": 14.252,
         "widths_mm": [
-          0.32
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1574,44 +2268,49 @@
         "via_drills_mm": []
       },
       "SI_SCLK": {
-        "segments": 5,
-        "length_mm": 48.59,
+        "segments": 23,
+        "length_mm": 70.225,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
         ],
-        "vias": 2,
+        "vias": 3,
         "via_drills_mm": [
           0.3
         ]
       },
       "SI_MOSI": {
-        "segments": 6,
-        "length_mm": 48.341,
+        "segments": 15,
+        "length_mm": 67.339,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
         ],
-        "vias": 2,
+        "vias": 3,
         "via_drills_mm": [
           0.3
         ]
       },
       "SI_MISO": {
-        "segments": 6,
-        "length_mm": 50.286,
+        "segments": 17,
+        "length_mm": 62.054,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
         "vias": 2,
         "via_drills_mm": [
@@ -1619,42 +2318,41 @@
         ]
       },
       "SI_CS_N": {
-        "segments": 5,
-        "length_mm": 52.4,
+        "segments": 6,
+        "length_mm": 65.325,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
         "vias": 2,
         "via_drills_mm": [
           0.3
         ]
       },
-      "SI_IRQ_N": {
-        "segments": 6,
-        "length_mm": 54.597,
+      "LNA_RFIN": {
+        "segments": 8,
+        "length_mm": 5.385,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "B.Cu",
           "F.Cu"
         ],
-        "vias": 2,
-        "via_drills_mm": [
-          0.3
-        ]
+        "vias": 0,
+        "via_drills_mm": []
       },
       "SUBG_MATCH": {
-        "segments": 3,
-        "length_mm": 12.55,
+        "segments": 12,
+        "length_mm": 20.404,
         "widths_mm": [
-          0.26,
-          0.32
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1662,59 +2360,77 @@
         "via_drills_mm": []
       },
       "ADC_CLK": {
-        "segments": 2,
-        "length_mm": 5.675,
+        "segments": 9,
+        "length_mm": 13.309,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 3,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "ADC_SCLK": {
-        "segments": 3,
-        "length_mm": 24.77,
+        "segments": 8,
+        "length_mm": 23.219,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "ADC_MOSI": {
-        "segments": 3,
-        "length_mm": 24.15,
+        "segments": 8,
+        "length_mm": 34.087,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "ADC_MISO": {
-        "segments": 3,
-        "length_mm": 23.53,
+        "segments": 6,
+        "length_mm": 26.888,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "SUBG_XTAL_IN": {
-        "segments": 3,
-        "length_mm": 5.9,
+      "SW_RF1_AC": {
+        "segments": 10,
+        "length_mm": 6.706,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
@@ -1722,721 +2438,1114 @@
         "via_drills_mm": []
       },
       "EXP_I2C_SDA": {
-        "segments": 3,
-        "length_mm": 28.81,
+        "segments": 10,
+        "length_mm": 20.222,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_I2C_SCL": {
-        "segments": 3,
-        "length_mm": 29.58,
+        "segments": 10,
+        "length_mm": 24.453,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_UART_TX": {
-        "segments": 3,
-        "length_mm": 30.35,
+        "segments": 7,
+        "length_mm": 24.985,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_UART_RX": {
-        "segments": 3,
-        "length_mm": 31.12,
+        "segments": 6,
+        "length_mm": 23.251,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In2.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_GPIO0": {
-        "segments": 3,
-        "length_mm": 31.89,
+        "segments": 8,
+        "length_mm": 23.157,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
+          "B.Cu",
           "F.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_GPIO1": {
-        "segments": 3,
-        "length_mm": 32.66,
+        "segments": 9,
+        "length_mm": 47.816,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
         "layers": [
-          "F.Cu"
+          "F.Cu",
+          "In1.Cu"
         ],
-        "vias": 0,
-        "via_drills_mm": []
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
       "EXP_GPIO2": {
-        "segments": 3,
-        "length_mm": 33.43,
+        "segments": 9,
+        "length_mm": 35.026,
         "widths_mm": [
-          0.18
+          0.2
         ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "FDA_VOCM": {
+        "segments": 6,
+        "length_mm": 12.68,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "TCXO_30M_AC": {
+        "segments": 2,
+        "length_mm": 1.593,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
         "layers": [
           "F.Cu"
         ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad25)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
-        "vias": 0,
-        "via_drills_mm": []
+      "TCXO_30M_OUT": {
+        "segments": 7,
+        "length_mm": 13.315,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "unconnected-(FID1-Pad1)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "SI_TX_PA": {
+        "segments": 4,
+        "length_mm": 5.437,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(FID2-Pad1)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "SI_RXN": {
+        "segments": 3,
+        "length_mm": 3.523,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(FID3-Pad1)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "SI_RXP": {
+        "segments": 2,
+        "length_mm": 4.749,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad35)": {
+      "unconnected-(J2-Pin_33-Pad33)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad12)": {
+      "unconnected-(J2-Pin_38-Pad38)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad16)": {
+      "unconnected-(J2-Pin_35-Pad35)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad18)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
-        "vias": 0,
-        "via_drills_mm": []
+      "BOOT_BTN": {
+        "segments": 11,
+        "length_mm": 30.899,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "unconnected-(J2-Pad14)": {
+      "unconnected-(J2-Pin_18-Pad18)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad10)": {
+      "unconnected-(J2-Pin_12-Pad12)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad20)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
-        "vias": 0,
-        "via_drills_mm": []
+      "USB_DN": {
+        "segments": 13,
+        "length_mm": 47.068,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "unconnected-(J2-Pad37)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
-        "vias": 0,
-        "via_drills_mm": []
+      "USB_DP": {
+        "segments": 12,
+        "length_mm": 43.338,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "B.Cu",
+          "F.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "unconnected-(J2-Pad31)": {
+      "unconnected-(J2-Pin_37-Pad37)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad26)": {
+      "unconnected-(J2-Pin_34-Pad34)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad24)": {
+      "unconnected-(J2-Pin_36-Pad36)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad36)": {
+      "unconnected-(J2-Pin_20-Pad20)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad32)": {
+      "unconnected-(J2-Pin_14-Pad14)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad30)": {
+      "unconnected-(J2-Pin_24-Pad24)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad22)": {
+      "unconnected-(J2-Pin_22-Pad22)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad29)": {
+      "unconnected-(J2-Pin_16-Pad16)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad34)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "ADC_SYNC_N": {
+        "segments": 2,
+        "length_mm": 1.459,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad33)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "FDA_PD_N": {
+        "segments": 4,
+        "length_mm": 5.717,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad9)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "FDA_INP": {
+        "segments": 9,
+        "length_mm": 12.742,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "FDA_INN": {
+        "segments": 3,
+        "length_mm": 3.099,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(J2-Pad38)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "RF_SW_VC1_3V0": {
+        "segments": 6,
+        "length_mm": 3.312,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U1-Pad13)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "RF_SW_VC2_3V0": {
+        "segments": 12,
+        "length_mm": 22.188,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 3,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "LNA_VB": {
+        "segments": 3,
+        "length_mm": 2.952,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "LNA_SD": {
+        "segments": 6,
+        "length_mm": 4.194,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U1-Pad6)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "IO45_STRAP": {
+        "segments": 3,
+        "length_mm": 2.957,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U1-Pad3)": {
+      "unconnected-(U1-NC-Pad10)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad2)": {
+      "unconnected-(U1-NC-Pad9)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad6)": {
+      "unconnected-(U1-NC-Pad7)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad10)": {
+      "unconnected-(U1-NC-Pad8)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad14)": {
+      "unconnected-(U3-RF4-Pad5)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad9)": {
+      "unconnected-(U3-RF3-Pad7)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad19)": {
+      "unconnected-(U3-RF2-Pad12)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad15)": {
+      "unconnected-(U4-GPIO2-Pad19)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad18)": {
+      "unconnected-(U4-NC-Pad5)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
+      },
+      "SI_SDN": {
+        "segments": 14,
+        "length_mm": 64.528,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
       },
-      "unconnected-(U2-Pad22)": {
+      "unconnected-(U4-XOUT-Pad16)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U2-Pad1)": {
+      "unconnected-(U4-GPIO3-Pad20)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad16)": {
+      "unconnected-(U4-TXRAMP-Pad7)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad15)": {
+      "unconnected-(U4-GPIO0-Pad9)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad11)": {
+      "unconnected-(U4-GPIO1-Pad10)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad19)": {
+      "SI_NIRQ": {
+        "segments": 11,
+        "length_mm": 59.134,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu",
+          "In1.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "unconnected-(U5-IO18-Pad11)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad12)": {
+      "unconnected-(U5-IO21-Pad23)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U3-Pad17)": {
+      "unconnected-(U5-IO38-Pad31)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U4-Pad16)": {
+      "unconnected-(U5-IO46-Pad16)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U4-Pad17)": {
+      "unconnected-(U5-IO8-Pad12)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U4-Pad7)": {
+      "unconnected-(U5-IO39-Pad32)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad11)": {
+      "unconnected-(U5-IO3-Pad15)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad7)": {
+      "unconnected-(U5-IO35-Pad28)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad3)": {
+      "unconnected-(U5-IO17-Pad10)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad2)": {
+      "unconnected-(U5-IO37-Pad30)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad5)": {
+      "unconnected-(U5-IO36-Pad29)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad6)": {
+      "unconnected-(U5-IO14-Pad22)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad13)": {
+      "unconnected-(U7-NC-Pad4)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad4)": {
+      "unconnected-(U8-NC-Pad4)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad12)": {
+      "unconnected-(U9-NC-Pad4)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad8)": {
+      "unconnected-(Y2-EN-Pad1)": {
         "segments": 0,
         "length_mm": 0.0,
         "widths_mm": [],
+        "w_eff_mm": null,
         "layers": [],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad9)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_INPA": {
+        "segments": 7,
+        "length_mm": 6.58,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U5-Pad10)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_INPB": {
+        "segments": 7,
+        "length_mm": 6.024,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U6-Pad7)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_MFLT": {
+        "segments": 1,
+        "length_mm": 2.832,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U6-Pad6)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_OFSA": {
+        "segments": 8,
+        "length_mm": 10.422,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U7-Pad7)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_OFSB": {
+        "segments": 3,
+        "length_mm": 6.757,
+        "widths_mm": [
+          0.15
+        ],
+        "w_eff_mm": 0.15,
+        "layers": [
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "vias": 2,
+        "via_drills_mm": [
+          0.3
+        ]
+      },
+      "AD8302_PFLT": {
+        "segments": 1,
+        "length_mm": 2.452,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U7-Pad6)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_REF_IN": {
+        "segments": 1,
+        "length_mm": 3.16,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U8-Pad6)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_VMAG": {
+        "segments": 7,
+        "length_mm": 9.23,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U8-Pad7)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_VPHS": {
+        "segments": 6,
+        "length_mm": 6.39,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U9-Pad6)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "AD8302_VREF": {
+        "segments": 4,
+        "length_mm": 4.867,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       },
-      "unconnected-(U9-Pad7)": {
-        "segments": 0,
-        "length_mm": 0.0,
-        "widths_mm": [],
-        "layers": [],
+      "FDA_REF_0V9": {
+        "segments": 8,
+        "length_mm": 44.705,
+        "widths_mm": [
+          0.2
+        ],
+        "w_eff_mm": 0.2,
+        "layers": [
+          "F.Cu"
+        ],
         "vias": 0,
         "via_drills_mm": []
       }
     },
     "footprints": [
       {
-        "ref": "C14",
-        "value": "47uF",
-        "footprint": "SITMV_Local:C14_10uF",
+        "ref": "R15",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 108.7,
-        "y_mm": 31.79,
+        "x_mm": 68.07,
+        "y_mm": 74.088,
         "pad_count": 2,
-        "pad_span_mm": 1.9,
-        "pkg_est": "0805",
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "RF_SW_CTRL2",
+          "RF_SW_VC2_3V0"
+        ],
+        "pin_xy": {
+          "RF_SW_CTRL2": [
+            67.56,
+            74.088
+          ],
+          "RF_SW_VC2_3V0": [
+            68.58,
+            74.088
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C43",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 101.57,
+        "y_mm": 57.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
         "nets": [
           "+3V3_DIG",
           "GND"
         ],
         "pin_xy": {
-          "GND": [
-            108.7,
-            30.84
-          ],
           "+3V3_DIG": [
-            108.7,
-            32.74
+            101.09,
+            57.088
+          ],
+          "GND": [
+            102.05,
+            57.088
           ]
         },
-        "gnd_via_dist_mm": 0.88
+        "gnd_via_dist_mm": 0.64
       },
       {
-        "ref": "U9",
-        "value": "LDO_3V3_DIG",
-        "footprint": "SITMV_Local:U9_LDO_3V3_DIG",
+        "ref": "U4",
+        "value": "SI4463-C2A-GMR",
+        "footprint": "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm_ThermalVias",
         "layer": "F.Cu",
-        "x_mm": 89.03,
-        "y_mm": 25.29,
-        "pad_count": 9,
+        "x_mm": 88.35,
+        "y_mm": 95.378,
+        "pad_count": 30,
         "pad_span_mm": null,
         "pkg_est": "multi",
         "nets": [
-          "+3V3_DIG",
-          "+5V_IN",
-          "GND",
-          "unconnected-(U9-Pad6)",
-          "unconnected-(U9-Pad7)"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            86.33,
-            23.385
-          ],
-          "GND": [
-            89.03,
-            25.29
-          ],
-          "unconnected-(U9-Pad6)": [
-            91.73,
-            25.925
-          ],
-          "unconnected-(U9-Pad7)": [
-            91.73,
-            24.655
-          ],
-          "+5V_IN": [
-            91.73,
-            23.385
-          ]
-        },
-        "gnd_via_dist_mm": 0.75
-      },
-      {
-        "ref": "C19",
-        "value": "10uF",
-        "footprint": "SITMV_Local:C19_10uF",
-        "layer": "F.Cu",
-        "x_mm": 80.03,
-        "y_mm": 20.79,
-        "pad_count": 2,
-        "pad_span_mm": 1.9,
-        "pkg_est": "0805",
-        "nets": [
           "+3V3_RF",
-          "GND"
+          "GND",
+          "SI_CS_N",
+          "SI_MISO",
+          "SI_MOSI",
+          "SI_NIRQ",
+          "SI_RXN",
+          "SI_RXP",
+          "SI_SCLK",
+          "SI_SDN",
+          "SI_TX_PA",
+          "TCXO_30M_AC",
+          "unconnected-(U4-GPIO0-Pad9)",
+          "unconnected-(U4-GPIO1-Pad10)",
+          "unconnected-(U4-GPIO2-Pad19)",
+          "unconnected-(U4-GPIO3-Pad20)",
+          "unconnected-(U4-NC-Pad5)",
+          "unconnected-(U4-TXRAMP-Pad7)",
+          "unconnected-(U4-XOUT-Pad16)"
         ],
         "pin_xy": {
+          "SI_SDN": [
+            86.425,
+            94.378
+          ],
+          "SI_RXP": [
+            86.425,
+            94.878
+          ],
+          "SI_RXN": [
+            86.425,
+            95.378
+          ],
+          "SI_TX_PA": [
+            86.425,
+            95.878
+          ],
+          "unconnected-(U4-NC-Pad5)": [
+            86.425,
+            96.378
+          ],
           "+3V3_RF": [
-            79.08,
-            20.79
+            88.35,
+            97.303
+          ],
+          "unconnected-(U4-TXRAMP-Pad7)": [
+            87.85,
+            97.303
+          ],
+          "unconnected-(U4-GPIO0-Pad9)": [
+            88.85,
+            97.303
+          ],
+          "unconnected-(U4-GPIO1-Pad10)": [
+            89.35,
+            97.303
+          ],
+          "SI_NIRQ": [
+            90.275,
+            96.378
+          ],
+          "SI_SCLK": [
+            90.275,
+            95.878
+          ],
+          "SI_MISO": [
+            90.275,
+            95.378
+          ],
+          "SI_MOSI": [
+            90.275,
+            94.878
+          ],
+          "SI_CS_N": [
+            90.275,
+            94.378
+          ],
+          "unconnected-(U4-XOUT-Pad16)": [
+            89.35,
+            93.453
+          ],
+          "TCXO_30M_AC": [
+            88.85,
+            93.453
           ],
           "GND": [
-            80.98,
-            20.79
+            89.4,
+            96.428
+          ],
+          "unconnected-(U4-GPIO2-Pad19)": [
+            87.85,
+            93.453
+          ],
+          "unconnected-(U4-GPIO3-Pad20)": [
+            87.35,
+            93.453
           ]
         },
-        "gnd_via_dist_mm": 1.3
+        "gnd_via_dist_mm": 4.9
       },
       {
-        "ref": "C9",
+        "ref": "C44",
         "value": "100nF",
-        "footprint": "SITMV_Local:C9_100nF",
+        "footprint": "C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 85.33,
-        "y_mm": 37.49,
+        "x_mm": 70.0,
+        "y_mm": 54.5,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "pkg_est": "0402",
         "nets": [
           "+3V3_ANA",
@@ -2444,25 +3553,91 @@
         ],
         "pin_xy": {
           "+3V3_ANA": [
-            84.83,
-            37.49
+            69.52,
+            54.5
           ],
           "GND": [
-            85.83,
-            37.49
+            70.48,
+            54.5
           ]
         },
-        "gnd_via_dist_mm": 1.4
+        "gnd_via_dist_mm": 0.7
+      },
+      {
+        "ref": "FID2",
+        "value": "FIDUCIAL_1MM",
+        "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
+        "layer": "F.Cu",
+        "x_mm": 109.35,
+        "y_mm": 56.378,
+        "pad_count": 1,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [],
+        "pin_xy": {},
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R1",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 91.35,
+        "y_mm": 74.753,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_AIN0P",
+          "VGA_OUT0P"
+        ],
+        "pin_xy": {
+          "VGA_OUT0P": [
+            90.84,
+            74.753
+          ],
+          "ADC_AIN0P": [
+            91.86,
+            74.753
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C48",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 70.75,
+        "y_mm": 56.1,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_OFSB",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_OFSB": [
+            70.27,
+            56.1
+          ],
+          "GND": [
+            71.23,
+            56.1
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
       },
       {
         "ref": "L1",
-        "value": "7.5nH",
-        "footprint": "SITMV_Local:L1_12nH",
+        "value": "5.6nH",
+        "footprint": "Inductor_SMD:L_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 62.53,
-        "y_mm": 61.29,
+        "x_mm": 74.85,
+        "y_mm": 95.378,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.97,
         "pkg_est": "0402",
         "nets": [
           "SUBG_MATCH",
@@ -2470,116 +3645,815 @@
         ],
         "pin_xy": {
           "SUBG_RF": [
-            62.03,
-            61.29
+            74.365,
+            95.378
           ],
           "SUBG_MATCH": [
-            63.03,
-            61.29
+            75.335,
+            95.378
           ]
         },
         "gnd_via_dist_mm": null
       },
       {
-        "ref": "C17",
-        "value": "10uF",
-        "footprint": "SITMV_Local:C17_10uF",
+        "ref": "C4",
+        "value": "2.7pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 66.309,
-        "y_mm": 20.965,
+        "x_mm": 73.05,
+        "y_mm": 97.378,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "SUBG_RF"
+        ],
+        "pin_xy": {
+          "SUBG_RF": [
+            73.05,
+            97.858
+          ],
+          "GND": [
+            73.05,
+            96.898
+          ]
+        },
+        "gnd_via_dist_mm": 1.18
+      },
+      {
+        "ref": "L5",
+        "value": "18nH",
+        "footprint": "Inductor_SMD:L_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 82.8,
+        "y_mm": 96.75,
+        "pad_count": 2,
+        "pad_span_mm": 0.97,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "SI_RXN"
+        ],
+        "pin_xy": {
+          "SI_RXN": [
+            83.285,
+            96.75
+          ],
+          "GND": [
+            82.315,
+            96.75
+          ]
+        },
+        "gnd_via_dist_mm": 0.71
+      },
+      {
+        "ref": "J1",
+        "value": "KH-SMA-KE8-G",
+        "footprint": "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount",
+        "layer": "F.Cu",
+        "x_mm": 62.85,
+        "y_mm": 76.378,
+        "pad_count": 5,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "GND",
+          "RF_IN"
+        ],
+        "pin_xy": {
+          "RF_IN": [
+            62.85,
+            76.378
+          ],
+          "GND": [
+            62.85,
+            72.128
+          ]
+        },
+        "gnd_via_dist_mm": 3.79
+      },
+      {
+        "ref": "R17",
+        "value": "3.3k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 71.07,
+        "y_mm": 73.838,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_ANA",
+          "LNA_VB"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            70.56,
+            73.838
+          ],
+          "LNA_VB": [
+            71.58,
+            73.838
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R23",
+        "value": "10k",
+        "footprint": "R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.25,
+        "y_mm": 48.2,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_REF_0V9",
+          "GND"
+        ],
+        "pin_xy": {
+          "FDA_REF_0V9": [
+            73.74,
+            48.2
+          ],
+          "GND": [
+            74.76,
+            48.2
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
+      },
+      {
+        "ref": "TP2",
+        "value": "AD8302_VMAG",
+        "footprint": "TestPoint_Pad_D1.0mm",
+        "layer": "F.Cu",
+        "x_mm": 62.7,
+        "y_mm": 47.9,
+        "pad_count": 1,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "AD8302_VMAG"
+        ],
+        "pin_xy": {
+          "AD8302_VMAG": [
+            62.7,
+            47.9
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "U2",
+        "value": "THS4521ID",
+        "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+        "layer": "F.Cu",
+        "x_mm": 83.35,
+        "y_mm": 76.378,
+        "pad_count": 8,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_ANA",
+          "FDA_INN",
+          "FDA_INP",
+          "FDA_PD_N",
+          "FDA_VOCM",
+          "GND",
+          "VGA_OUT0N",
+          "VGA_OUT0P"
+        ],
+        "pin_xy": {
+          "FDA_INN": [
+            80.875,
+            74.473
+          ],
+          "FDA_VOCM": [
+            80.875,
+            75.743
+          ],
+          "+3V3_ANA": [
+            80.875,
+            77.013
+          ],
+          "VGA_OUT0P": [
+            80.875,
+            78.283
+          ],
+          "VGA_OUT0N": [
+            85.825,
+            78.283
+          ],
+          "GND": [
+            85.825,
+            77.013
+          ],
+          "FDA_PD_N": [
+            85.825,
+            75.743
+          ],
+          "FDA_INP": [
+            85.825,
+            74.473
+          ]
+        },
+        "gnd_via_dist_mm": 1.33
+      },
+      {
+        "ref": "J2",
+        "value": "DF12NC(3.0)-40DS-0.5V(51)",
+        "footprint": "Connector_Hirose:Hirose_DF12_DF12C3.0-40DS-0.5V_2x20_P0.50mm_Vertical",
+        "layer": "F.Cu",
+        "x_mm": 120.6,
+        "y_mm": 97.878,
+        "pad_count": 80,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_DIG",
+          "+5V_IN",
+          "BOOT_BTN",
+          "ESP_EN",
+          "EXP_GPIO0",
+          "EXP_GPIO1",
+          "EXP_GPIO2",
+          "EXP_I2C_SCL",
+          "EXP_I2C_SDA",
+          "EXP_UART_RX",
+          "EXP_UART_TX",
+          "GND",
+          "USB_DN",
+          "USB_DP",
+          "unconnected-(J2-Pin_12-Pad12)",
+          "unconnected-(J2-Pin_14-Pad14)",
+          "unconnected-(J2-Pin_16-Pad16)",
+          "unconnected-(J2-Pin_18-Pad18)",
+          "unconnected-(J2-Pin_20-Pad20)",
+          "unconnected-(J2-Pin_22-Pad22)",
+          "unconnected-(J2-Pin_24-Pad24)",
+          "unconnected-(J2-Pin_33-Pad33)",
+          "unconnected-(J2-Pin_34-Pad34)",
+          "unconnected-(J2-Pin_35-Pad35)",
+          "unconnected-(J2-Pin_36-Pad36)",
+          "unconnected-(J2-Pin_37-Pad37)",
+          "unconnected-(J2-Pin_38-Pad38)"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            120.35,
+            96.078
+          ],
+          "GND": [
+            125.35,
+            99.678
+          ],
+          "+3V3_DIG": [
+            118.35,
+            96.078
+          ],
+          "EXP_I2C_SDA": [
+            120.85,
+            96.078
+          ],
+          "unconnected-(J2-Pin_12-Pad12)": [
+            121.35,
+            96.078
+          ],
+          "EXP_I2C_SCL": [
+            121.85,
+            96.078
+          ],
+          "unconnected-(J2-Pin_14-Pad14)": [
+            122.35,
+            96.078
+          ],
+          "EXP_UART_TX": [
+            122.85,
+            96.078
+          ],
+          "unconnected-(J2-Pin_16-Pad16)": [
+            123.35,
+            96.078
+          ],
+          "EXP_UART_RX": [
+            123.85,
+            96.078
+          ],
+          "unconnected-(J2-Pin_18-Pad18)": [
+            124.35,
+            96.078
+          ],
+          "EXP_GPIO0": [
+            124.85,
+            96.078
+          ],
+          "unconnected-(J2-Pin_20-Pad20)": [
+            125.35,
+            96.078
+          ],
+          "EXP_GPIO1": [
+            115.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_22-Pad22)": [
+            116.35,
+            99.678
+          ],
+          "EXP_GPIO2": [
+            116.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_24-Pad24)": [
+            117.35,
+            99.678
+          ],
+          "ESP_EN": [
+            117.85,
+            99.678
+          ],
+          "BOOT_BTN": [
+            118.35,
+            99.678
+          ],
+          "USB_DN": [
+            119.85,
+            99.678
+          ],
+          "USB_DP": [
+            120.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_33-Pad33)": [
+            121.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_34-Pad34)": [
+            122.35,
+            99.678
+          ],
+          "unconnected-(J2-Pin_35-Pad35)": [
+            122.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_36-Pad36)": [
+            123.35,
+            99.678
+          ],
+          "unconnected-(J2-Pin_37-Pad37)": [
+            123.85,
+            99.678
+          ],
+          "unconnected-(J2-Pin_38-Pad38)": [
+            124.35,
+            99.678
+          ]
+        },
+        "gnd_via_dist_mm": 0.92
+      },
+      {
+        "ref": "TP1",
+        "value": "AD8302_REF_IN",
+        "footprint": "TestPoint_Pad_D1.0mm",
+        "layer": "F.Cu",
+        "x_mm": 78.1,
+        "y_mm": 52.55,
+        "pad_count": 1,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "AD8302_REF_IN"
+        ],
+        "pin_xy": {
+          "AD8302_REF_IN": [
+            78.1,
+            52.55
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "U10",
+        "value": "QPL9547TR7",
+        "footprint": "Package_DFN_QFN:DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm",
+        "layer": "F.Cu",
+        "x_mm": 73.85,
+        "y_mm": 76.378,
+        "pad_count": 10,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "GND",
+          "LNA_RFIN",
+          "LNA_SD",
+          "LNA_VB",
+          "RF_SW_OUT"
+        ],
+        "pin_xy": {
+          "LNA_VB": [
+            72.85,
+            75.628
+          ],
+          "LNA_RFIN": [
+            72.85,
+            76.128
+          ],
+          "GND": [
+            73.85,
+            76.378
+          ],
+          "LNA_SD": [
+            74.85,
+            76.628
+          ],
+          "RF_SW_OUT": [
+            74.85,
+            76.128
+          ]
+        },
+        "gnd_via_dist_mm": 1.34
+      },
+      {
+        "ref": "C2",
+        "value": "15nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 95.35,
+        "y_mm": 75.403,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_AIN0N",
+          "ADC_AIN0P"
+        ],
+        "pin_xy": {
+          "ADC_AIN0P": [
+            94.87,
+            75.403
+          ],
+          "ADC_AIN0N": [
+            95.83,
+            75.403
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C46",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.5,
+        "y_mm": 52.05,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_INPB",
+          "AD8302_REF_IN"
+        ],
+        "pin_xy": {
+          "AD8302_REF_IN": [
+            74.98,
+            52.05
+          ],
+          "AD8302_INPB": [
+            74.02,
+            52.05
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "Y1",
+        "value": "OT2JI-111-8.192M",
+        "footprint": "Oscillator:Oscillator_SMD_SeikoEpson_SG8002CE-4Pin_3.2x2.5mm",
+        "layer": "F.Cu",
+        "x_mm": 109.05,
+        "y_mm": 80.978,
+        "pad_count": 4,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_DIG",
+          "ADC_CLK",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            107.85,
+            80.028
+          ],
+          "GND": [
+            110.25,
+            81.928
+          ],
+          "ADC_CLK": [
+            110.25,
+            80.028
+          ]
+        },
+        "gnd_via_dist_mm": 9.45
+      },
+      {
+        "ref": "C36",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 78.57,
+        "y_mm": 73.838,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_VOCM",
+          "GND"
+        ],
+        "pin_xy": {
+          "FDA_VOCM": [
+            78.09,
+            73.838
+          ],
+          "GND": [
+            79.05,
+            73.838
+          ]
+        },
+        "gnd_via_dist_mm": 0.94
+      },
+      {
+        "ref": "U5",
+        "value": "ESP32-S3-WROOM-1-N16R8",
+        "footprint": "RF_Module:ESP32-S3-WROOM-1",
+        "layer": "F.Cu",
+        "x_mm": 138.1,
+        "y_mm": 74.378,
+        "pad_count": 62,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_DIG",
+          "ADC_CS_N",
+          "ADC_DRDY_N",
+          "ADC_MISO",
+          "ADC_MOSI",
+          "ADC_SCLK",
+          "BOOT_BTN",
+          "ESP_EN",
+          "EXP_GPIO0",
+          "EXP_GPIO1",
+          "EXP_GPIO2",
+          "EXP_I2C_SCL",
+          "EXP_I2C_SDA",
+          "EXP_UART_RX",
+          "EXP_UART_TX",
+          "GND",
+          "IO45_STRAP",
+          "RF_SW_CTRL1",
+          "RF_SW_CTRL2",
+          "SI_CS_N",
+          "SI_MISO",
+          "SI_MOSI",
+          "SI_NIRQ",
+          "SI_SCLK",
+          "SI_SDN",
+          "USB_DN",
+          "USB_DP",
+          "unconnected-(U5-IO14-Pad22)",
+          "unconnected-(U5-IO17-Pad10)",
+          "unconnected-(U5-IO18-Pad11)",
+          "unconnected-(U5-IO21-Pad23)",
+          "unconnected-(U5-IO3-Pad15)",
+          "unconnected-(U5-IO35-Pad28)",
+          "unconnected-(U5-IO36-Pad29)",
+          "unconnected-(U5-IO37-Pad30)",
+          "unconnected-(U5-IO38-Pad31)",
+          "unconnected-(U5-IO39-Pad32)",
+          "unconnected-(U5-IO46-Pad16)",
+          "unconnected-(U5-IO8-Pad12)"
+        ],
+        "pin_xy": {
+          "GND": [
+            134.94,
+            74.278
+          ],
+          "+3V3_DIG": [
+            142.09,
+            65.628
+          ],
+          "ESP_EN": [
+            140.82,
+            65.628
+          ],
+          "SI_CS_N": [
+            139.55,
+            65.628
+          ],
+          "SI_SCLK": [
+            138.28,
+            65.628
+          ],
+          "SI_MOSI": [
+            137.01,
+            65.628
+          ],
+          "SI_MISO": [
+            135.74,
+            65.628
+          ],
+          "SI_NIRQ": [
+            134.47,
+            65.628
+          ],
+          "SI_SDN": [
+            133.2,
+            65.628
+          ],
+          "unconnected-(U5-IO17-Pad10)": [
+            131.93,
+            65.628
+          ],
+          "unconnected-(U5-IO18-Pad11)": [
+            130.66,
+            65.628
+          ],
+          "unconnected-(U5-IO8-Pad12)": [
+            129.39,
+            65.628
+          ],
+          "USB_DN": [
+            128.12,
+            65.628
+          ],
+          "USB_DP": [
+            126.85,
+            65.628
+          ],
+          "unconnected-(U5-IO3-Pad15)": [
+            125.6,
+            67.393
+          ],
+          "unconnected-(U5-IO46-Pad16)": [
+            125.6,
+            68.663
+          ],
+          "ADC_SCLK": [
+            125.6,
+            69.933
+          ],
+          "ADC_MOSI": [
+            125.6,
+            71.203
+          ],
+          "ADC_MISO": [
+            125.6,
+            72.473
+          ],
+          "ADC_CS_N": [
+            125.6,
+            73.743
+          ],
+          "ADC_DRDY_N": [
+            125.6,
+            75.013
+          ],
+          "unconnected-(U5-IO14-Pad22)": [
+            125.6,
+            76.283
+          ],
+          "unconnected-(U5-IO21-Pad23)": [
+            125.6,
+            77.553
+          ],
+          "RF_SW_CTRL1": [
+            125.6,
+            78.823
+          ],
+          "RF_SW_CTRL2": [
+            125.6,
+            80.093
+          ],
+          "IO45_STRAP": [
+            125.6,
+            81.363
+          ],
+          "BOOT_BTN": [
+            126.85,
+            83.128
+          ],
+          "unconnected-(U5-IO35-Pad28)": [
+            128.12,
+            83.128
+          ],
+          "unconnected-(U5-IO36-Pad29)": [
+            129.39,
+            83.128
+          ],
+          "unconnected-(U5-IO37-Pad30)": [
+            130.66,
+            83.128
+          ],
+          "unconnected-(U5-IO38-Pad31)": [
+            131.93,
+            83.128
+          ],
+          "unconnected-(U5-IO39-Pad32)": [
+            133.2,
+            83.128
+          ],
+          "EXP_I2C_SDA": [
+            134.47,
+            83.128
+          ],
+          "EXP_I2C_SCL": [
+            135.74,
+            83.128
+          ],
+          "EXP_GPIO0": [
+            137.01,
+            83.128
+          ],
+          "EXP_UART_RX": [
+            138.28,
+            83.128
+          ],
+          "EXP_UART_TX": [
+            139.55,
+            83.128
+          ],
+          "EXP_GPIO1": [
+            140.82,
+            83.128
+          ],
+          "EXP_GPIO2": [
+            142.09,
+            83.128
+          ]
+        },
+        "gnd_via_dist_mm": 3.5
+      },
+      {
+        "ref": "C14",
+        "value": "47uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 121.02,
+        "y_mm": 65.878,
         "pad_count": 2,
         "pad_span_mm": 1.9,
         "pkg_est": "0805",
         "nets": [
-          "+5V_ANA",
+          "+3V3_DIG",
           "GND"
         ],
         "pin_xy": {
-          "+5V_ANA": [
-            65.359,
-            20.965
-          ],
           "GND": [
-            67.259,
-            20.965
+            121.02,
+            66.828
+          ],
+          "+3V3_DIG": [
+            121.02,
+            64.928
           ]
         },
-        "gnd_via_dist_mm": 1.49
+        "gnd_via_dist_mm": 0.88
       },
       {
-        "ref": "U8",
-        "value": "LDO_3V3_RF",
-        "footprint": "SITMV_Local:U8_LDO_3V3_RF",
+        "ref": "C29",
+        "value": "1uF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 80.53,
-        "y_mm": 25.29,
-        "pad_count": 9,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_RF",
-          "+5V_IN",
-          "GND",
-          "unconnected-(U8-Pad6)",
-          "unconnected-(U8-Pad7)"
-        ],
-        "pin_xy": {
-          "+3V3_RF": [
-            77.83,
-            23.385
-          ],
-          "GND": [
-            80.53,
-            25.29
-          ],
-          "unconnected-(U8-Pad6)": [
-            83.23,
-            25.925
-          ],
-          "unconnected-(U8-Pad7)": [
-            83.23,
-            24.655
-          ],
-          "+5V_IN": [
-            83.23,
-            23.385
-          ]
-        },
-        "gnd_via_dist_mm": 0.75
-      },
-      {
-        "ref": "R2",
-        "value": "49.9R",
-        "footprint": "SITMV_Local:R2_49.9R",
-        "layer": "F.Cu",
-        "x_mm": 79.03,
-        "y_mm": 41.965,
+        "x_mm": 140.82,
+        "y_mm": 62.088,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "pkg_est": "0402",
         "nets": [
-          "ADC_AIN0N",
-          "VGA_OUT0N"
+          "ESP_EN",
+          "GND"
         ],
         "pin_xy": {
-          "VGA_OUT0N": [
-            78.53,
-            41.965
+          "ESP_EN": [
+            140.34,
+            62.088
           ],
-          "ADC_AIN0N": [
-            79.53,
-            41.965
+          "GND": [
+            141.3,
+            62.088
           ]
         },
-        "gnd_via_dist_mm": null
+        "gnd_via_dist_mm": 1.04
       },
       {
         "ref": "U1",
-        "value": "ADC_24B_TSSOP20",
-        "footprint": "SITMV_Local:U1_ADC_24B_TSSOP20",
+        "value": "ADS131M02IPWR",
+        "footprint": "Package_SO:Texas_PW0020A_TSSOP-20_4.4x6.5mm_P0.65mm",
         "layer": "F.Cu",
-        "x_mm": 90.53,
-        "y_mm": 42.29,
+        "x_mm": 102.85,
+        "y_mm": 76.378,
         "pad_count": 20,
         "pad_span_mm": null,
         "pkg_est": "multi",
@@ -2590,642 +4464,187 @@
           "ADC_AIN0P",
           "ADC_AIN1N",
           "ADC_AIN1P",
+          "ADC_CAP",
           "ADC_CLK",
           "ADC_CS_N",
           "ADC_DRDY_N",
           "ADC_MISO",
           "ADC_MOSI",
           "ADC_SCLK",
+          "ADC_SYNC_N",
           "GND",
-          "unconnected-(U1-Pad13)",
-          "unconnected-(U1-Pad3)",
-          "unconnected-(U1-Pad6)"
+          "unconnected-(U1-NC-Pad10)",
+          "unconnected-(U1-NC-Pad7)",
+          "unconnected-(U1-NC-Pad8)",
+          "unconnected-(U1-NC-Pad9)"
         ],
         "pin_xy": {
           "+3V3_ANA": [
-            87.43,
-            39.365
+            99.95,
+            73.453
           ],
           "GND": [
-            93.63,
-            40.015
-          ],
-          "unconnected-(U1-Pad3)": [
-            87.43,
-            40.665
+            105.75,
+            74.103
           ],
           "ADC_AIN0P": [
-            87.43,
-            41.315
+            99.95,
+            74.753
           ],
           "ADC_AIN0N": [
-            87.43,
-            41.965
-          ],
-          "unconnected-(U1-Pad6)": [
-            87.43,
-            42.615
-          ],
-          "ADC_AIN1P": [
-            87.43,
-            43.265
+            99.95,
+            75.403
           ],
           "ADC_AIN1N": [
-            87.43,
-            43.915
+            99.95,
+            76.053
           ],
-          "ADC_CLK": [
-            93.63,
-            44.565
+          "ADC_AIN1P": [
+            99.95,
+            76.703
           ],
-          "unconnected-(U1-Pad13)": [
-            93.63,
-            43.915
+          "unconnected-(U1-NC-Pad7)": [
+            99.95,
+            77.353
           ],
-          "ADC_DRDY_N": [
-            93.63,
-            43.265
+          "unconnected-(U1-NC-Pad8)": [
+            99.95,
+            78.003
+          ],
+          "unconnected-(U1-NC-Pad9)": [
+            99.95,
+            78.653
+          ],
+          "unconnected-(U1-NC-Pad10)": [
+            99.95,
+            79.303
+          ],
+          "ADC_SYNC_N": [
+            105.75,
+            79.303
           ],
           "ADC_CS_N": [
-            93.63,
-            42.615
+            105.75,
+            78.653
           ],
-          "ADC_MISO": [
-            93.63,
-            41.965
-          ],
-          "ADC_MOSI": [
-            93.63,
-            41.315
+          "ADC_DRDY_N": [
+            105.75,
+            78.003
           ],
           "ADC_SCLK": [
-            93.63,
-            40.665
+            105.75,
+            77.353
+          ],
+          "ADC_MISO": [
+            105.75,
+            76.703
+          ],
+          "ADC_MOSI": [
+            105.75,
+            76.053
+          ],
+          "ADC_CLK": [
+            105.75,
+            75.403
+          ],
+          "ADC_CAP": [
+            105.75,
+            74.753
           ],
           "+3V3_DIG": [
-            93.63,
-            39.365
+            105.75,
+            73.453
           ]
         },
-        "gnd_via_dist_mm": 3.01
+        "gnd_via_dist_mm": 3.76
+      },
+      {
+        "ref": "C39",
+        "value": "100pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 82.5,
+        "y_mm": 98.25,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "SI_TX_PA",
+          "SUBG_MATCH"
+        ],
+        "pin_xy": {
+          "SI_TX_PA": [
+            82.5,
+            98.73
+          ],
+          "SUBG_MATCH": [
+            82.5,
+            97.77
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C17",
+        "value": "10uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 78.629,
+        "y_mm": 55.053,
+        "pad_count": 2,
+        "pad_span_mm": 1.9,
+        "pkg_est": "0805",
+        "nets": [
+          "+5V_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            77.679,
+            55.053
+          ],
+          "GND": [
+            79.579,
+            55.053
+          ]
+        },
+        "gnd_via_dist_mm": 1.75
       },
       {
         "ref": "R3",
         "value": "49.9R",
-        "footprint": "SITMV_Local:R3_49.9R",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 79.03,
-        "y_mm": 43.265,
+        "x_mm": 91.35,
+        "y_mm": 77.353,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
         "pkg_est": "0402",
         "nets": [
           "ADC_AIN1P",
-          "VGA_OUT1P"
+          "GND"
         ],
         "pin_xy": {
-          "VGA_OUT1P": [
-            78.53,
-            43.265
+          "GND": [
+            90.84,
+            77.353
           ],
           "ADC_AIN1P": [
-            79.53,
-            43.265
+            91.86,
+            77.353
           ]
         },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C11",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C11_100nF",
-        "layer": "F.Cu",
-        "x_mm": 112.12,
-        "y_mm": 34.075,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            112.12,
-            34.575
-          ],
-          "GND": [
-            112.12,
-            33.575
-          ]
-        },
-        "gnd_via_dist_mm": 0.57
-      },
-      {
-        "ref": "C3",
-        "value": "1nF",
-        "footprint": "SITMV_Local:C3_1nF",
-        "layer": "F.Cu",
-        "x_mm": 83.03,
-        "y_mm": 43.915,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "ADC_AIN1N",
-          "ADC_AIN1P"
-        ],
-        "pin_xy": {
-          "ADC_AIN1P": [
-            83.03,
-            43.415
-          ],
-          "ADC_AIN1N": [
-            83.03,
-            44.415
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C2",
-        "value": "1nF",
-        "footprint": "SITMV_Local:C2_1nF",
-        "layer": "F.Cu",
-        "x_mm": 83.03,
-        "y_mm": 41.315,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "ADC_AIN0N",
-          "ADC_AIN0P"
-        ],
-        "pin_xy": {
-          "ADC_AIN0P": [
-            83.03,
-            40.815
-          ],
-          "ADC_AIN0N": [
-            83.03,
-            41.815
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "R4",
-        "value": "49.9R",
-        "footprint": "SITMV_Local:R4_49.9R",
-        "layer": "F.Cu",
-        "x_mm": 79.03,
-        "y_mm": 44.565,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "ADC_AIN1N",
-          "VGA_OUT1N"
-        ],
-        "pin_xy": {
-          "VGA_OUT1N": [
-            78.53,
-            44.565
-          ],
-          "ADC_AIN1N": [
-            79.53,
-            44.565
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C7",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C7_100nF",
-        "layer": "F.Cu",
-        "x_mm": 65.53,
-        "y_mm": 43.815,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+5V_ANA",
-          "GND"
-        ],
-        "pin_xy": {
-          "+5V_ANA": [
-            65.53,
-            43.315
-          ],
-          "GND": [
-            65.53,
-            44.315
-          ]
-        },
-        "gnd_via_dist_mm": 4.98
-      },
-      {
-        "ref": "C10",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C10_100nF",
-        "layer": "F.Cu",
-        "x_mm": 112.92,
-        "y_mm": 34.075,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            112.92,
-            34.575
-          ],
-          "GND": [
-            112.92,
-            33.575
-          ]
-        },
-        "gnd_via_dist_mm": 1.19
-      },
-      {
-        "ref": "C20",
-        "value": "22uF",
-        "footprint": "SITMV_Local:C20_10uF",
-        "layer": "F.Cu",
-        "x_mm": 89.03,
-        "y_mm": 20.79,
-        "pad_count": 2,
-        "pad_span_mm": 1.9,
-        "pkg_est": "0805",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            88.08,
-            20.79
-          ],
-          "GND": [
-            89.98,
-            20.79
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "Y2",
-        "value": "TCXO_30M",
-        "footprint": "SITMV_Local:Y2_TCXO_30M",
-        "layer": "F.Cu",
-        "x_mm": 78.73,
-        "y_mm": 66.69,
-        "pad_count": 4,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_RF",
-          "GND",
-          "SUBG_XTAL_IN"
-        ],
-        "pin_xy": {
-          "+3V3_RF": [
-            77.63,
-            65.84
-          ],
-          "GND": [
-            79.83,
-            67.54
-          ],
-          "SUBG_XTAL_IN": [
-            79.83,
-            65.84
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "R1",
-        "value": "49.9R",
-        "footprint": "SITMV_Local:R1_49.9R",
-        "layer": "F.Cu",
-        "x_mm": 79.03,
-        "y_mm": 40.665,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "ADC_AIN0P",
-          "VGA_OUT0P"
-        ],
-        "pin_xy": {
-          "VGA_OUT0P": [
-            78.53,
-            40.665
-          ],
-          "ADC_AIN0P": [
-            79.53,
-            40.665
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "FID1",
-        "value": "FIDUCIAL_1MM",
-        "footprint": "SITMV_Local:FID1_FIDUCIAL_1MM",
-        "layer": "F.Cu",
-        "x_mm": 52.53,
-        "y_mm": 22.29,
-        "pad_count": 1,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "unconnected-(FID1-Pad1)"
-        ],
-        "pin_xy": {
-          "unconnected-(FID1-Pad1)": [
-            52.53,
-            22.29
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "J1",
-        "value": "SMA_EDGE_50R",
-        "footprint": "SITMV_Local:J1_SMA_EDGE_50R",
-        "layer": "F.Cu",
-        "x_mm": 50.53,
-        "y_mm": 42.29,
-        "pad_count": 5,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "GND",
-          "RF_IN"
-        ],
-        "pin_xy": {
-          "RF_IN": [
-            50.73,
-            42.29
-          ],
-          "GND": [
-            50.73,
-            44.84
-          ]
-        },
-        "gnd_via_dist_mm": 0.7
-      },
-      {
-        "ref": "U6",
-        "value": "LDO_5V_ANA",
-        "footprint": "SITMV_Local:U6_LDO_5V_ANA",
-        "layer": "F.Cu",
-        "x_mm": 70.53,
-        "y_mm": 25.29,
-        "pad_count": 9,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+5V_ANA",
-          "+5V_IN",
-          "GND",
-          "unconnected-(U6-Pad6)",
-          "unconnected-(U6-Pad7)"
-        ],
-        "pin_xy": {
-          "+5V_ANA": [
-            67.83,
-            23.385
-          ],
-          "GND": [
-            70.53,
-            25.29
-          ],
-          "unconnected-(U6-Pad6)": [
-            73.23,
-            25.925
-          ],
-          "unconnected-(U6-Pad7)": [
-            73.23,
-            24.655
-          ],
-          "+5V_IN": [
-            73.23,
-            23.385
-          ]
-        },
-        "gnd_via_dist_mm": 0.75
-      },
-      {
-        "ref": "U4",
-        "value": "SI4463_QFN20",
-        "footprint": "SITMV_Local:U4_SI4463_QFN20",
-        "layer": "F.Cu",
-        "x_mm": 76.03,
-        "y_mm": 61.29,
-        "pad_count": 21,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_RF",
-          "GND",
-          "SI_CS_N",
-          "SI_IRQ_N",
-          "SI_MISO",
-          "SI_MOSI",
-          "SI_SCLK",
-          "SUBG_MATCH",
-          "SUBG_XTAL_IN",
-          "unconnected-(U4-Pad16)",
-          "unconnected-(U4-Pad17)",
-          "unconnected-(U4-Pad7)"
-        ],
-        "pin_xy": {
-          "GND": [
-            76.03,
-            61.29
-          ],
-          "SUBG_MATCH": [
-            74.08,
-            61.29
-          ],
-          "+3V3_RF": [
-            75.53,
-            59.34
-          ],
-          "unconnected-(U4-Pad7)": [
-            75.53,
-            63.24
-          ],
-          "SUBG_XTAL_IN": [
-            76.53,
-            63.24
-          ],
-          "SI_IRQ_N": [
-            77.98,
-            61.79
-          ],
-          "SI_CS_N": [
-            77.98,
-            61.29
-          ],
-          "SI_MISO": [
-            77.98,
-            60.79
-          ],
-          "SI_MOSI": [
-            77.98,
-            60.29
-          ],
-          "unconnected-(U4-Pad16)": [
-            77.03,
-            59.34
-          ],
-          "unconnected-(U4-Pad17)": [
-            76.53,
-            59.34
-          ],
-          "SI_SCLK": [
-            76.03,
-            59.34
-          ]
-        },
-        "gnd_via_dist_mm": 0.78
-      },
-      {
-        "ref": "U7",
-        "value": "LDO_3V3_ANA",
-        "footprint": "SITMV_Local:U7_LDO_3V3_ANA",
-        "layer": "F.Cu",
-        "x_mm": 62.03,
-        "y_mm": 25.29,
-        "pad_count": 9,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_ANA",
-          "+5V_ANA",
-          "GND",
-          "unconnected-(U7-Pad6)",
-          "unconnected-(U7-Pad7)"
-        ],
-        "pin_xy": {
-          "+3V3_ANA": [
-            59.33,
-            23.385
-          ],
-          "GND": [
-            62.03,
-            25.29
-          ],
-          "unconnected-(U7-Pad6)": [
-            64.73,
-            25.925
-          ],
-          "unconnected-(U7-Pad7)": [
-            64.73,
-            24.655
-          ],
-          "+5V_ANA": [
-            64.73,
-            23.385
-          ]
-        },
-        "gnd_via_dist_mm": 0.75
-      },
-      {
-        "ref": "J3",
-        "value": "SMA_EDGE_50R",
-        "footprint": "SITMV_Local:J3_SMA_EDGE_50R",
-        "layer": "F.Cu",
-        "x_mm": 50.53,
-        "y_mm": 61.29,
-        "pad_count": 5,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "GND",
-          "SUBG_RF"
-        ],
-        "pin_xy": {
-          "SUBG_RF": [
-            50.73,
-            61.29
-          ],
-          "GND": [
-            50.73,
-            63.84
-          ]
-        },
-        "gnd_via_dist_mm": 0.7
-      },
-      {
-        "ref": "C16",
-        "value": "10uF",
-        "footprint": "SITMV_Local:C16_10uF",
-        "layer": "F.Cu",
-        "x_mm": 75.03,
-        "y_mm": 20.79,
-        "pad_count": 2,
-        "pad_span_mm": 1.9,
-        "pkg_est": "0805",
-        "nets": [
-          "+5V_IN",
-          "GND"
-        ],
-        "pin_xy": {
-          "+5V_IN": [
-            74.08,
-            20.79
-          ],
-          "GND": [
-            75.98,
-            20.79
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "C4",
-        "value": "4.7pF",
-        "footprint": "SITMV_Local:C4_3.3pF",
-        "layer": "F.Cu",
-        "x_mm": 60.73,
-        "y_mm": 63.29,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "GND",
-          "SUBG_RF"
-        ],
-        "pin_xy": {
-          "SUBG_RF": [
-            60.73,
-            62.79
-          ],
-          "GND": [
-            60.73,
-            63.79
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
+        "gnd_via_dist_mm": 3.74
       },
       {
         "ref": "C15",
         "value": "100nF",
-        "footprint": "SITMV_Local:C15_100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 112.17,
-        "y_mm": 31.714,
+        "x_mm": 138.07,
+        "y_mm": 61.588,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "pkg_est": "0402",
         "nets": [
           "+3V3_DIG",
@@ -3233,804 +4652,74 @@
         ],
         "pin_xy": {
           "GND": [
-            112.67,
-            31.714
+            138.07,
+            61.108
           ],
           "+3V3_DIG": [
-            111.67,
-            31.714
+            138.07,
+            62.068
           ]
         },
-        "gnd_via_dist_mm": 0.94
+        "gnd_via_dist_mm": 0.64
       },
       {
-        "ref": "U3",
-        "value": "RF_SW_LNA_QFN20",
-        "footprint": "SITMV_Local:U3_RF_SW_LNA_QFN20",
+        "ref": "U9",
+        "value": "AP2112K-3.3TRG1",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
         "layer": "F.Cu",
-        "x_mm": 57.53,
-        "y_mm": 42.29,
-        "pad_count": 21,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_ANA",
-          "GND",
-          "RF_IN",
-          "RF_SW_CTRL1",
-          "RF_SW_CTRL2",
-          "RF_SW_OUT",
-          "unconnected-(U3-Pad11)",
-          "unconnected-(U3-Pad12)",
-          "unconnected-(U3-Pad15)",
-          "unconnected-(U3-Pad16)",
-          "unconnected-(U3-Pad17)",
-          "unconnected-(U3-Pad19)"
-        ],
-        "pin_xy": {
-          "GND": [
-            57.53,
-            42.29
-          ],
-          "RF_IN": [
-            55.58,
-            42.29
-          ],
-          "RF_SW_CTRL1": [
-            57.03,
-            44.24
-          ],
-          "RF_SW_CTRL2": [
-            57.53,
-            44.24
-          ],
-          "unconnected-(U3-Pad11)": [
-            59.48,
-            43.29
-          ],
-          "unconnected-(U3-Pad12)": [
-            59.48,
-            42.79
-          ],
-          "RF_SW_OUT": [
-            59.48,
-            42.29
-          ],
-          "unconnected-(U3-Pad15)": [
-            59.48,
-            41.29
-          ],
-          "unconnected-(U3-Pad16)": [
-            58.53,
-            40.34
-          ],
-          "unconnected-(U3-Pad17)": [
-            58.03,
-            40.34
-          ],
-          "+3V3_ANA": [
-            57.53,
-            40.34
-          ],
-          "unconnected-(U3-Pad19)": [
-            57.03,
-            40.34
-          ]
-        },
-        "gnd_via_dist_mm": 0.78
-      },
-      {
-        "ref": "U5",
-        "value": "ESP32-S3-WROOM-1",
-        "footprint": "SITMV_Local:U5_ESP32-S3-WROOM-1",
-        "layer": "F.Cu",
-        "x_mm": 125.78,
-        "y_mm": 40.29,
-        "pad_count": 41,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_DIG",
-          "ADC_CS_N",
-          "ADC_DRDY_N",
-          "ADC_MISO",
-          "ADC_MOSI",
-          "ADC_SCLK",
-          "EXP_GPIO0",
-          "EXP_GPIO1",
-          "EXP_GPIO2",
-          "EXP_I2C_SCL",
-          "EXP_I2C_SDA",
-          "EXP_UART_RX",
-          "EXP_UART_TX",
-          "GND",
-          "RF_SW_CTRL1",
-          "RF_SW_CTRL2",
-          "SI_CS_N",
-          "SI_IRQ_N",
-          "SI_MISO",
-          "SI_MOSI",
-          "SI_SCLK",
-          "VGA_GAIN_DAC",
-          "unconnected-(U5-Pad10)",
-          "unconnected-(U5-Pad11)",
-          "unconnected-(U5-Pad12)",
-          "unconnected-(U5-Pad13)",
-          "unconnected-(U5-Pad2)",
-          "unconnected-(U5-Pad3)",
-          "unconnected-(U5-Pad4)",
-          "unconnected-(U5-Pad5)",
-          "unconnected-(U5-Pad6)",
-          "unconnected-(U5-Pad7)",
-          "unconnected-(U5-Pad8)",
-          "unconnected-(U5-Pad9)"
-        ],
-        "pin_xy": {
-          "GND": [
-            122.28,
-            40.29
-          ],
-          "unconnected-(U5-Pad2)": [
-            129.31,
-            31.79
-          ],
-          "unconnected-(U5-Pad3)": [
-            128.04,
-            31.79
-          ],
-          "unconnected-(U5-Pad4)": [
-            126.77,
-            31.79
-          ],
-          "unconnected-(U5-Pad5)": [
-            125.5,
-            31.79
-          ],
-          "unconnected-(U5-Pad6)": [
-            124.23,
-            31.79
-          ],
-          "unconnected-(U5-Pad7)": [
-            122.96,
-            31.79
-          ],
-          "unconnected-(U5-Pad8)": [
-            121.69,
-            31.79
-          ],
-          "unconnected-(U5-Pad9)": [
-            120.42,
-            31.79
-          ],
-          "unconnected-(U5-Pad10)": [
-            119.15,
-            31.79
-          ],
-          "unconnected-(U5-Pad11)": [
-            117.88,
-            31.79
-          ],
-          "unconnected-(U5-Pad12)": [
-            116.61,
-            31.79
-          ],
-          "unconnected-(U5-Pad13)": [
-            115.34,
-            31.79
-          ],
-          "+3V3_DIG": [
-            113.58,
-            34.575
-          ],
-          "ADC_SCLK": [
-            113.58,
-            35.845
-          ],
-          "ADC_MOSI": [
-            113.58,
-            37.115
-          ],
-          "ADC_MISO": [
-            113.58,
-            38.385
-          ],
-          "ADC_CS_N": [
-            113.58,
-            39.655
-          ],
-          "ADC_DRDY_N": [
-            113.58,
-            40.925
-          ],
-          "VGA_GAIN_DAC": [
-            113.58,
-            43.465
-          ],
-          "RF_SW_CTRL1": [
-            113.58,
-            44.735
-          ],
-          "RF_SW_CTRL2": [
-            113.58,
-            46.005
-          ],
-          "SI_SCLK": [
-            114.07,
-            48.79
-          ],
-          "SI_MOSI": [
-            115.34,
-            48.79
-          ],
-          "SI_MISO": [
-            116.61,
-            48.79
-          ],
-          "SI_CS_N": [
-            117.88,
-            48.79
-          ],
-          "SI_IRQ_N": [
-            119.15,
-            48.79
-          ],
-          "EXP_I2C_SDA": [
-            121.69,
-            48.79
-          ],
-          "EXP_I2C_SCL": [
-            122.96,
-            48.79
-          ],
-          "EXP_UART_TX": [
-            124.23,
-            48.79
-          ],
-          "EXP_UART_RX": [
-            125.5,
-            48.79
-          ],
-          "EXP_GPIO0": [
-            126.77,
-            48.79
-          ],
-          "EXP_GPIO1": [
-            128.04,
-            48.79
-          ],
-          "EXP_GPIO2": [
-            129.31,
-            48.79
-          ]
-        },
-        "gnd_via_dist_mm": 0.0
-      },
-      {
-        "ref": "C8",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C8_100nF",
-        "layer": "F.Cu",
-        "x_mm": 76.03,
-        "y_mm": 37.49,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+5V_ANA",
-          "GND"
-        ],
-        "pin_xy": {
-          "+5V_ANA": [
-            75.53,
-            37.49
-          ],
-          "GND": [
-            76.53,
-            37.49
-          ]
-        },
-        "gnd_via_dist_mm": 1.4
-      },
-      {
-        "ref": "J2",
-        "value": "MEZZ_40P_050",
-        "footprint": "SITMV_Local:J2_MEZZ_40P_050",
-        "layer": "F.Cu",
-        "x_mm": 108.28,
-        "y_mm": 63.79,
-        "pad_count": 40,
+        "x_mm": 101.35,
+        "y_mm": 59.378,
+        "pad_count": 5,
         "pad_span_mm": null,
         "pkg_est": "multi",
         "nets": [
           "+3V3_DIG",
           "+5V_IN",
-          "EXP_GPIO0",
-          "EXP_GPIO1",
-          "EXP_GPIO2",
-          "EXP_I2C_SCL",
-          "EXP_I2C_SDA",
-          "EXP_UART_RX",
-          "EXP_UART_TX",
           "GND",
-          "unconnected-(J2-Pad10)",
-          "unconnected-(J2-Pad12)",
-          "unconnected-(J2-Pad14)",
-          "unconnected-(J2-Pad16)",
-          "unconnected-(J2-Pad18)",
-          "unconnected-(J2-Pad20)",
-          "unconnected-(J2-Pad22)",
-          "unconnected-(J2-Pad24)",
-          "unconnected-(J2-Pad25)",
-          "unconnected-(J2-Pad26)",
-          "unconnected-(J2-Pad29)",
-          "unconnected-(J2-Pad30)",
-          "unconnected-(J2-Pad31)",
-          "unconnected-(J2-Pad32)",
-          "unconnected-(J2-Pad33)",
-          "unconnected-(J2-Pad34)",
-          "unconnected-(J2-Pad35)",
-          "unconnected-(J2-Pad36)",
-          "unconnected-(J2-Pad37)",
-          "unconnected-(J2-Pad38)",
-          "unconnected-(J2-Pad9)"
+          "unconnected-(U9-NC-Pad4)"
         ],
         "pin_xy": {
           "+5V_IN": [
-            103.53,
-            65.64
+            100.212,
+            60.328
           ],
           "GND": [
-            113.03,
-            65.64
+            100.212,
+            59.378
+          ],
+          "unconnected-(U9-NC-Pad4)": [
+            102.487,
+            60.328
           ],
           "+3V3_DIG": [
-            104.53,
-            65.64
-          ],
-          "unconnected-(J2-Pad9)": [
-            105.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad10)": [
-            105.53,
-            65.64
-          ],
-          "EXP_I2C_SDA": [
-            106.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad12)": [
-            106.03,
-            65.64
-          ],
-          "EXP_I2C_SCL": [
-            106.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad14)": [
-            106.53,
-            65.64
-          ],
-          "EXP_UART_TX": [
-            107.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad16)": [
-            107.03,
-            65.64
-          ],
-          "EXP_UART_RX": [
-            107.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad18)": [
-            107.53,
-            65.64
-          ],
-          "EXP_GPIO0": [
-            108.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad20)": [
-            108.03,
-            65.64
-          ],
-          "EXP_GPIO1": [
-            108.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad22)": [
-            108.53,
-            65.64
-          ],
-          "EXP_GPIO2": [
-            109.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad24)": [
-            109.03,
-            65.64
-          ],
-          "unconnected-(J2-Pad25)": [
-            109.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad26)": [
-            109.53,
-            65.64
-          ],
-          "unconnected-(J2-Pad29)": [
-            110.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad30)": [
-            110.53,
-            65.64
-          ],
-          "unconnected-(J2-Pad31)": [
-            111.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad32)": [
-            111.03,
-            65.64
-          ],
-          "unconnected-(J2-Pad33)": [
-            111.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad34)": [
-            111.53,
-            65.64
-          ],
-          "unconnected-(J2-Pad35)": [
-            112.03,
-            61.94
-          ],
-          "unconnected-(J2-Pad36)": [
-            112.03,
-            65.64
-          ],
-          "unconnected-(J2-Pad37)": [
-            112.53,
-            61.94
-          ],
-          "unconnected-(J2-Pad38)": [
-            112.53,
-            65.64
+            102.487,
+            58.428
           ]
         },
-        "gnd_via_dist_mm": 2.02
+        "gnd_via_dist_mm": 1.17
       },
       {
-        "ref": "C12",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C12_100nF",
+        "ref": "R22",
+        "value": "10k",
+        "footprint": "R_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 73.417,
-        "y_mm": 57.206,
+        "x_mm": 66.0,
+        "y_mm": 47.85,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 1.02,
         "pkg_est": "0402",
         "nets": [
-          "+3V3_RF",
-          "GND"
+          "AD8302_VREF",
+          "FDA_REF_0V9"
         ],
         "pin_xy": {
-          "+3V3_RF": [
-            72.917,
-            57.206
+          "AD8302_VREF": [
+            66.0,
+            47.34
           ],
-          "GND": [
-            73.917,
-            57.206
-          ]
-        },
-        "gnd_via_dist_mm": 0.87
-      },
-      {
-        "ref": "FID2",
-        "value": "FIDUCIAL_1MM",
-        "footprint": "SITMV_Local:FID2_FIDUCIAL_1MM",
-        "layer": "F.Cu",
-        "x_mm": 97.03,
-        "y_mm": 22.29,
-        "pad_count": 1,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "unconnected-(FID2-Pad1)"
-        ],
-        "pin_xy": {
-          "unconnected-(FID2-Pad1)": [
-            97.03,
-            22.29
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C22",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C7_100nF",
-        "layer": "F.Cu",
-        "x_mm": 91.73,
-        "y_mm": 21.385,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+5V_IN",
-          "GND"
-        ],
-        "pin_xy": {
-          "+5V_IN": [
-            91.73,
-            21.885
-          ],
-          "GND": [
-            91.73,
-            20.885
-          ]
-        },
-        "gnd_via_dist_mm": 2.24
-      },
-      {
-        "ref": "Y1",
-        "value": "OSC_24.576M",
-        "footprint": "SITMV_Local:Y1_OSC_24.576M",
-        "layer": "F.Cu",
-        "x_mm": 96.73,
-        "y_mm": 46.89,
-        "pad_count": 4,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "+3V3_DIG",
-          "ADC_CLK",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            95.63,
-            46.04
-          ],
-          "GND": [
-            97.83,
-            47.74
-          ],
-          "ADC_CLK": [
-            97.83,
-            46.04
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "C24",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C10_100nF",
-        "layer": "F.Cu",
-        "x_mm": 111.3,
-        "y_mm": 29.9,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            110.8,
-            29.9
-          ],
-          "GND": [
-            111.8,
-            29.9
-          ]
-        },
-        "gnd_via_dist_mm": 0.8
-      },
-      {
-        "ref": "C25",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C10_100nF",
-        "layer": "F.Cu",
-        "x_mm": 111.3,
-        "y_mm": 28.4,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            110.8,
-            28.4
-          ],
-          "GND": [
-            111.8,
-            28.4
-          ]
-        },
-        "gnd_via_dist_mm": 0.7
-      },
-      {
-        "ref": "C21",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C7_100nF",
-        "layer": "F.Cu",
-        "x_mm": 83.43,
-        "y_mm": 21.385,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+5V_IN",
-          "GND"
-        ],
-        "pin_xy": {
-          "+5V_IN": [
-            83.43,
-            21.885
-          ],
-          "GND": [
-            83.43,
-            20.885
-          ]
-        },
-        "gnd_via_dist_mm": 1.08
-      },
-      {
-        "ref": "C23",
-        "value": "100nF",
-        "footprint": "",
-        "layer": "F.Cu",
-        "x_mm": 95.73,
-        "y_mm": 38.69,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_DIG",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_DIG": [
-            95.23,
-            38.69
-          ],
-          "GND": [
-            96.23,
-            38.69
-          ]
-        },
-        "gnd_via_dist_mm": 1.05
-      },
-      {
-        "ref": "C18",
-        "value": "10uF",
-        "footprint": "SITMV_Local:C18_10uF",
-        "layer": "F.Cu",
-        "x_mm": 58.007,
-        "y_mm": 21.57,
-        "pad_count": 2,
-        "pad_span_mm": 1.9,
-        "pkg_est": "0805",
-        "nets": [
-          "+3V3_ANA",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_ANA": [
-            57.057,
-            21.57
-          ],
-          "GND": [
-            58.957,
-            21.57
-          ]
-        },
-        "gnd_via_dist_mm": 1.05
-      },
-      {
-        "ref": "C1",
-        "value": "100pF",
-        "footprint": "SITMV_Local:C1_100pF",
-        "layer": "F.Cu",
-        "x_mm": 63.53,
-        "y_mm": 42.29,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "RF_SW_OUT",
-          "RF_VGA_IN"
-        ],
-        "pin_xy": {
-          "RF_SW_OUT": [
-            63.03,
-            42.29
-          ],
-          "RF_VGA_IN": [
-            64.03,
-            42.29
-          ]
-        },
-        "gnd_via_dist_mm": null
-      },
-      {
-        "ref": "C6",
-        "value": "100nF",
-        "footprint": "SITMV_Local:C6_100nF",
-        "layer": "F.Cu",
-        "x_mm": 57.53,
-        "y_mm": 37.79,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "+3V3_ANA",
-          "GND"
-        ],
-        "pin_xy": {
-          "+3V3_ANA": [
-            57.03,
-            37.79
-          ],
-          "GND": [
-            58.03,
-            37.79
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "C5",
-        "value": "5.6pF",
-        "footprint": "SITMV_Local:C5_3.3pF",
-        "layer": "F.Cu",
-        "x_mm": 64.33,
-        "y_mm": 63.29,
-        "pad_count": 2,
-        "pad_span_mm": 1.0,
-        "pkg_est": "0402",
-        "nets": [
-          "GND",
-          "SUBG_MATCH"
-        ],
-        "pin_xy": {
-          "SUBG_MATCH": [
-            64.33,
-            62.79
-          ],
-          "GND": [
-            64.33,
-            63.79
-          ]
-        },
-        "gnd_via_dist_mm": 1.3
-      },
-      {
-        "ref": "FID3",
-        "value": "FIDUCIAL_1MM",
-        "footprint": "SITMV_Local:FID3_FIDUCIAL_1MM",
-        "layer": "F.Cu",
-        "x_mm": 52.52,
-        "y_mm": 66.98,
-        "pad_count": 1,
-        "pad_span_mm": null,
-        "pkg_est": "multi",
-        "nets": [
-          "unconnected-(FID3-Pad1)"
-        ],
-        "pin_xy": {
-          "unconnected-(FID3-Pad1)": [
-            52.52,
-            66.98
+          "FDA_REF_0V9": [
+            66.0,
+            48.36
           ]
         },
         "gnd_via_dist_mm": null
@@ -4038,12 +4727,12 @@
       {
         "ref": "C13",
         "value": "100nF",
-        "footprint": "SITMV_Local:C13_100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 73.53,
-        "y_mm": 65.49,
+        "x_mm": 85.85,
+        "y_mm": 99.578,
         "pad_count": 2,
-        "pad_span_mm": 1.0,
+        "pad_span_mm": 0.96,
         "pkg_est": "0402",
         "nets": [
           "+3V3_RF",
@@ -4051,123 +4740,1819 @@
         ],
         "pin_xy": {
           "+3V3_RF": [
-            73.03,
-            65.49
+            85.37,
+            99.578
           ],
           "GND": [
-            74.03,
-            65.49
+            86.33,
+            99.578
           ]
         },
-        "gnd_via_dist_mm": 1.4
+        "gnd_via_dist_mm": 5.27
       },
       {
-        "ref": "U2",
-        "value": "VGA_DIFF_TSSOP24",
-        "footprint": "SITMV_Local:U2_VGA_DIFF_TSSOP24",
+        "ref": "R9",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
         "layer": "F.Cu",
-        "x_mm": 71.03,
-        "y_mm": 42.29,
-        "pad_count": 24,
+        "x_mm": 85.82,
+        "y_mm": 71.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_INP",
+          "RF_VGA_IN"
+        ],
+        "pin_xy": {
+          "RF_VGA_IN": [
+            85.31,
+            71.588
+          ],
+          "FDA_INP": [
+            86.33,
+            71.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "FID1",
+        "value": "FIDUCIAL_1MM",
+        "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
+        "layer": "F.Cu",
+        "x_mm": 64.85,
+        "y_mm": 56.378,
+        "pad_count": 1,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [],
+        "pin_xy": {},
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C47",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 63.6,
+        "y_mm": 53.1,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_OFSA",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_OFSA": [
+            63.6,
+            53.58
+          ],
+          "GND": [
+            63.6,
+            52.62
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
+      },
+      {
+        "ref": "C11",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 140.57,
+        "y_mm": 61.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            141.05,
+            61.088
+          ],
+          "GND": [
+            140.09,
+            61.088
+          ]
+        },
+        "gnd_via_dist_mm": 0.64
+      },
+      {
+        "ref": "C18",
+        "value": "10uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.587,
+        "y_mm": 54.928,
+        "pad_count": 2,
+        "pad_span_mm": 1.9,
+        "pkg_est": "0805",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            74.587,
+            55.878
+          ],
+          "GND": [
+            74.587,
+            53.978
+          ]
+        },
+        "gnd_via_dist_mm": 2.6
+      },
+      {
+        "ref": "J3",
+        "value": "KH-SMA-KE8-G",
+        "footprint": "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount",
+        "layer": "F.Cu",
+        "x_mm": 62.85,
+        "y_mm": 95.378,
+        "pad_count": 5,
         "pad_span_mm": null,
         "pkg_est": "multi",
         "nets": [
-          "+5V_ANA",
           "GND",
-          "RF_VGA_IN",
-          "VGA_GAIN_DAC",
-          "VGA_OUT0N",
-          "VGA_OUT0P",
-          "VGA_OUT1N",
-          "VGA_OUT1P",
-          "unconnected-(U2-Pad1)",
-          "unconnected-(U2-Pad10)",
-          "unconnected-(U2-Pad14)",
-          "unconnected-(U2-Pad15)",
-          "unconnected-(U2-Pad18)",
-          "unconnected-(U2-Pad19)",
-          "unconnected-(U2-Pad2)",
-          "unconnected-(U2-Pad22)",
-          "unconnected-(U2-Pad6)",
-          "unconnected-(U2-Pad9)"
+          "SUBG_RF"
         ],
         "pin_xy": {
-          "unconnected-(U2-Pad1)": [
-            67.93,
-            38.715
-          ],
-          "unconnected-(U2-Pad2)": [
-            67.93,
-            39.365
-          ],
-          "RF_VGA_IN": [
-            67.93,
-            40.015
+          "SUBG_RF": [
+            62.85,
+            95.378
           ],
           "GND": [
-            74.13,
-            38.715
-          ],
-          "unconnected-(U2-Pad6)": [
-            67.93,
-            41.965
-          ],
-          "+5V_ANA": [
-            74.13,
-            39.365
-          ],
-          "unconnected-(U2-Pad9)": [
-            67.93,
-            43.915
-          ],
-          "unconnected-(U2-Pad10)": [
-            67.93,
-            44.565
-          ],
-          "VGA_GAIN_DAC": [
-            67.93,
-            45.215
-          ],
-          "unconnected-(U2-Pad14)": [
-            74.13,
-            45.215
-          ],
-          "unconnected-(U2-Pad15)": [
-            74.13,
-            44.565
-          ],
-          "VGA_OUT1N": [
-            74.13,
-            43.915
-          ],
-          "VGA_OUT1P": [
-            74.13,
-            43.265
-          ],
-          "unconnected-(U2-Pad18)": [
-            74.13,
-            42.615
-          ],
-          "unconnected-(U2-Pad19)": [
-            74.13,
-            41.965
-          ],
-          "VGA_OUT0N": [
-            74.13,
-            41.315
-          ],
-          "VGA_OUT0P": [
-            74.13,
-            40.665
-          ],
-          "unconnected-(U2-Pad22)": [
-            74.13,
-            40.015
+            62.85,
+            91.128
           ]
         },
-        "gnd_via_dist_mm": 2.46
+        "gnd_via_dist_mm": 3.05
+      },
+      {
+        "ref": "FB1",
+        "value": "BLM18PG121SN1D",
+        "footprint": "Inductor_SMD:L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 82.85,
+        "y_mm": 59.378,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "+5V_ANA",
+          "+5V_IN"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            82.062,
+            59.378
+          ],
+          "+5V_ANA": [
+            83.637,
+            59.378
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "L4",
+        "value": "18nH",
+        "footprint": "Inductor_SMD:L_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 84.32,
+        "y_mm": 92.838,
+        "pad_count": 2,
+        "pad_span_mm": 0.97,
+        "pkg_est": "0402",
+        "nets": [
+          "SI_RXP",
+          "SUBG_MATCH"
+        ],
+        "pin_xy": {
+          "SUBG_MATCH": [
+            83.835,
+            92.838
+          ],
+          "SI_RXP": [
+            84.805,
+            92.838
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R21",
+        "value": "52.3",
+        "footprint": "R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 75.1,
+        "y_mm": 50.4,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_INPB",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_INPB": [
+            75.61,
+            50.4
+          ],
+          "GND": [
+            74.59,
+            50.4
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
+      },
+      {
+        "ref": "C33",
+        "value": "100pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 72.912,
+        "y_mm": 56.428,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            72.912,
+            56.908
+          ],
+          "GND": [
+            72.912,
+            55.948
+          ]
+        },
+        "gnd_via_dist_mm": 1.77
+      },
+      {
+        "ref": "C27",
+        "value": "1uF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 142.07,
+        "y_mm": 63.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            141.59,
+            63.088
+          ],
+          "GND": [
+            142.55,
+            63.088
+          ]
+        },
+        "gnd_via_dist_mm": 0.83
+      },
+      {
+        "ref": "C6",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 69.85,
+        "y_mm": 71.878,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            69.37,
+            71.878
+          ],
+          "GND": [
+            70.33,
+            71.878
+          ]
+        },
+        "gnd_via_dist_mm": 3.7
+      },
+      {
+        "ref": "FID3",
+        "value": "FIDUCIAL_1MM",
+        "footprint": "Fiducial:Fiducial_1mm_Mask3mm",
+        "layer": "F.Cu",
+        "x_mm": 68.32,
+        "y_mm": 101.088,
+        "pad_count": 1,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [],
+        "pin_xy": {},
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C23",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 108.05,
+        "y_mm": 72.778,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            107.57,
+            72.778
+          ],
+          "GND": [
+            108.53,
+            72.778
+          ]
+        },
+        "gnd_via_dist_mm": 0.68
+      },
+      {
+        "ref": "C22",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 98.4,
+        "y_mm": 59.4,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_IN",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            98.4,
+            59.88
+          ],
+          "GND": [
+            98.4,
+            58.92
+          ]
+        },
+        "gnd_via_dist_mm": 0.71
+      },
+      {
+        "ref": "U7",
+        "value": "LP5907MFX-3.3/NOPB",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "layer": "F.Cu",
+        "x_mm": 74.35,
+        "y_mm": 59.378,
+        "pad_count": 5,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_ANA",
+          "+5V_ANA",
+          "GND",
+          "unconnected-(U7-NC-Pad4)"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            73.212,
+            60.328
+          ],
+          "GND": [
+            73.212,
+            59.378
+          ],
+          "unconnected-(U7-NC-Pad4)": [
+            75.487,
+            60.328
+          ],
+          "+3V3_ANA": [
+            75.487,
+            58.428
+          ]
+        },
+        "gnd_via_dist_mm": 4.44
+      },
+      {
+        "ref": "R8",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 85.82,
+        "y_mm": 72.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "FDA_PD_N"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            85.31,
+            72.588
+          ],
+          "FDA_PD_N": [
+            86.33,
+            72.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C37",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 80.82,
+        "y_mm": 71.588,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_REF_0V9",
+          "GND"
+        ],
+        "pin_xy": {
+          "FDA_REF_0V9": [
+            80.34,
+            71.588
+          ],
+          "GND": [
+            81.3,
+            71.588
+          ]
+        },
+        "gnd_via_dist_mm": 1.22
+      },
+      {
+        "ref": "R4",
+        "value": "49.9R",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 91.35,
+        "y_mm": 78.653,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_AIN1N",
+          "GND"
+        ],
+        "pin_xy": {
+          "GND": [
+            90.84,
+            78.653
+          ],
+          "ADC_AIN1N": [
+            91.86,
+            78.653
+          ]
+        },
+        "gnd_via_dist_mm": 3.94
+      },
+      {
+        "ref": "C26",
+        "value": "1uF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 99.57,
+        "y_mm": 72.338,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            99.09,
+            72.338
+          ],
+          "GND": [
+            100.05,
+            72.338
+          ]
+        },
+        "gnd_via_dist_mm": 9.12
+      },
+      {
+        "ref": "C3",
+        "value": "1nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 95.35,
+        "y_mm": 78.003,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_AIN1N",
+          "ADC_AIN1P"
+        ],
+        "pin_xy": {
+          "ADC_AIN1P": [
+            94.87,
+            78.003
+          ],
+          "ADC_AIN1N": [
+            95.83,
+            78.003
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C49",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.4,
+        "y_mm": 46.25,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_PFLT",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_PFLT": [
+            74.4,
+            46.73
+          ],
+          "GND": [
+            74.4,
+            45.77
+          ]
+        },
+        "gnd_via_dist_mm": 0.71
+      },
+      {
+        "ref": "U11",
+        "value": "AD8302ARUZ",
+        "footprint": "TSSOP-14_4.4x5mm_P0.65mm",
+        "layer": "F.Cu",
+        "x_mm": 70.0,
+        "y_mm": 49.5,
+        "pad_count": 14,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_ANA",
+          "AD8302_INPA",
+          "AD8302_INPB",
+          "AD8302_MFLT",
+          "AD8302_OFSA",
+          "AD8302_OFSB",
+          "AD8302_PFLT",
+          "AD8302_VMAG",
+          "AD8302_VPHS",
+          "AD8302_VREF",
+          "GND"
+        ],
+        "pin_xy": {
+          "GND": [
+            71.95,
+            52.362
+          ],
+          "AD8302_INPA": [
+            68.7,
+            52.362
+          ],
+          "AD8302_OFSA": [
+            69.35,
+            52.362
+          ],
+          "+3V3_ANA": [
+            70.0,
+            52.362
+          ],
+          "AD8302_OFSB": [
+            70.65,
+            52.362
+          ],
+          "AD8302_INPB": [
+            71.3,
+            52.362
+          ],
+          "AD8302_PFLT": [
+            71.95,
+            46.638
+          ],
+          "AD8302_VPHS": [
+            70.65,
+            46.638
+          ],
+          "AD8302_VREF": [
+            70.0,
+            46.638
+          ],
+          "AD8302_VMAG": [
+            68.7,
+            46.638
+          ],
+          "AD8302_MFLT": [
+            68.05,
+            46.638
+          ]
+        },
+        "gnd_via_dist_mm": 0.6
+      },
+      {
+        "ref": "C9",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 97.65,
+        "y_mm": 71.578,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            97.17,
+            71.578
+          ],
+          "GND": [
+            98.13,
+            71.578
+          ]
+        },
+        "gnd_via_dist_mm": 11.08
+      },
+      {
+        "ref": "C30",
+        "value": "100pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 67.57,
+        "y_mm": 75.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "RF_IN",
+          "SW_RFC_AC"
+        ],
+        "pin_xy": {
+          "RF_IN": [
+            67.09,
+            75.088
+          ],
+          "SW_RFC_AC": [
+            68.05,
+            75.088
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C8",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 88.35,
+        "y_mm": 71.578,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            87.87,
+            71.578
+          ],
+          "GND": [
+            88.83,
+            71.578
+          ]
+        },
+        "gnd_via_dist_mm": 6.07
+      },
+      {
+        "ref": "C35",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 67.6,
+        "y_mm": 77.0,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            67.6,
+            77.48
+          ],
+          "GND": [
+            67.6,
+            76.52
+          ]
+        },
+        "gnd_via_dist_mm": 1.08
+      },
+      {
+        "ref": "R10",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 78.82,
+        "y_mm": 72.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_INN",
+          "FDA_REF_0V9"
+        ],
+        "pin_xy": {
+          "FDA_REF_0V9": [
+            78.31,
+            72.588
+          ],
+          "FDA_INN": [
+            79.33,
+            72.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C24",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 123.62,
+        "y_mm": 63.988,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            123.14,
+            63.988
+          ],
+          "GND": [
+            124.1,
+            63.988
+          ]
+        },
+        "gnd_via_dist_mm": 0.68
+      },
+      {
+        "ref": "L3",
+        "value": "82nH",
+        "footprint": "L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 84.05,
+        "y_mm": 99.3,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "+3V3_RF",
+          "SI_TX_PA"
+        ],
+        "pin_xy": {
+          "+3V3_RF": [
+            84.05,
+            100.087
+          ],
+          "SI_TX_PA": [
+            84.05,
+            98.513
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R7",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 104.82,
+        "y_mm": 80.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "ADC_SYNC_N"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            104.31,
+            80.588
+          ],
+          "ADC_SYNC_N": [
+            105.33,
+            80.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "L2",
+        "value": "82nH",
+        "footprint": "L_0603_1608Metric",
+        "layer": "F.Cu",
+        "x_mm": 74.25,
+        "y_mm": 71.5,
+        "pad_count": 2,
+        "pad_span_mm": 1.575,
+        "pkg_est": "0603",
+        "nets": [
+          "+5V_ANA",
+          "RF_SW_OUT"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            74.25,
+            72.287
+          ],
+          "RF_SW_OUT": [
+            74.25,
+            70.713
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R13",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 69.57,
+        "y_mm": 78.338,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "RF_SW_CTRL1",
+          "RF_SW_VC1_3V0"
+        ],
+        "pin_xy": {
+          "RF_SW_CTRL1": [
+            69.06,
+            78.338
+          ],
+          "RF_SW_VC1_3V0": [
+            70.08,
+            78.338
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R5",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 139.07,
+        "y_mm": 63.838,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "ESP_EN"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            138.56,
+            63.838
+          ],
+          "ESP_EN": [
+            139.58,
+            63.838
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R14",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 71.57,
+        "y_mm": 78.838,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "RF_SW_VC1_3V0"
+        ],
+        "pin_xy": {
+          "RF_SW_VC1_3V0": [
+            71.06,
+            78.838
+          ],
+          "GND": [
+            72.08,
+            78.838
+          ]
+        },
+        "gnd_via_dist_mm": 3.48
+      },
+      {
+        "ref": "C32",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 78.57,
+        "y_mm": 75.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_ANA": [
+            78.09,
+            75.088
+          ],
+          "GND": [
+            79.05,
+            75.088
+          ]
+        },
+        "gnd_via_dist_mm": 1.74
+      },
+      {
+        "ref": "R19",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 123.57,
+        "y_mm": 81.088,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "IO45_STRAP"
+        ],
+        "pin_xy": {
+          "IO45_STRAP": [
+            123.06,
+            81.088
+          ],
+          "GND": [
+            124.08,
+            81.088
+          ]
+        },
+        "gnd_via_dist_mm": 15.45
+      },
+      {
+        "ref": "Y2",
+        "value": "SX3TA30.000B020J005S",
+        "footprint": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+        "layer": "F.Cu",
+        "x_mm": 91.05,
+        "y_mm": 100.778,
+        "pad_count": 4,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_RF",
+          "GND",
+          "TCXO_30M_OUT",
+          "unconnected-(Y2-EN-Pad1)"
+        ],
+        "pin_xy": {
+          "unconnected-(Y2-EN-Pad1)": [
+            90.0,
+            101.603
+          ],
+          "GND": [
+            92.1,
+            101.603
+          ],
+          "TCXO_30M_OUT": [
+            92.1,
+            99.953
+          ],
+          "+3V3_RF": [
+            90.0,
+            99.953
+          ]
+        },
+        "gnd_via_dist_mm": 11.16
+      },
+      {
+        "ref": "U3",
+        "value": "SKY13575-639LF",
+        "footprint": "RF:Skyworks_SKY13575_639LF",
+        "layer": "F.Cu",
+        "x_mm": 69.85,
+        "y_mm": 76.378,
+        "pad_count": 19,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_ANA",
+          "GND",
+          "RF_SW_VC1_3V0",
+          "RF_SW_VC2_3V0",
+          "SW_RF1_AC",
+          "SW_RFC_AC",
+          "unconnected-(U3-RF2-Pad12)",
+          "unconnected-(U3-RF3-Pad7)",
+          "unconnected-(U3-RF4-Pad5)"
+        ],
+        "pin_xy": {
+          "GND": [
+            69.85,
+            76.378
+          ],
+          "SW_RFC_AC": [
+            69.078,
+            76.178
+          ],
+          "unconnected-(U3-RF4-Pad5)": [
+            69.45,
+            77.249
+          ],
+          "unconnected-(U3-RF3-Pad7)": [
+            70.25,
+            77.248
+          ],
+          "RF_SW_VC1_3V0": [
+            70.721,
+            76.978
+          ],
+          "RF_SW_VC2_3V0": [
+            70.622,
+            76.578
+          ],
+          "+3V3_ANA": [
+            70.622,
+            76.178
+          ],
+          "unconnected-(U3-RF2-Pad12)": [
+            70.248,
+            75.508
+          ],
+          "SW_RF1_AC": [
+            69.45,
+            75.509
+          ]
+        },
+        "gnd_via_dist_mm": 0.31
+      },
+      {
+        "ref": "R18",
+        "value": "100k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 73.57,
+        "y_mm": 78.338,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "LNA_SD"
+        ],
+        "pin_xy": {
+          "LNA_SD": [
+            73.06,
+            78.338
+          ],
+          "GND": [
+            74.08,
+            78.338
+          ]
+        },
+        "gnd_via_dist_mm": 3.47
+      },
+      {
+        "ref": "R11",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 80.82,
+        "y_mm": 72.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_INN",
+          "VGA_OUT0P"
+        ],
+        "pin_xy": {
+          "FDA_INN": [
+            80.31,
+            72.588
+          ],
+          "VGA_OUT0P": [
+            81.33,
+            72.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C31",
+        "value": "100pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 73.07,
+        "y_mm": 73.838,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "LNA_RFIN",
+          "SW_RF1_AC"
+        ],
+        "pin_xy": {
+          "SW_RF1_AC": [
+            72.59,
+            73.838
+          ],
+          "LNA_RFIN": [
+            73.55,
+            73.838
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C42",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 86.82,
+        "y_mm": 98.588,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_RF",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_RF": [
+            86.34,
+            98.588
+          ],
+          "GND": [
+            87.3,
+            98.588
+          ]
+        },
+        "gnd_via_dist_mm": 5.5
+      },
+      {
+        "ref": "C41",
+        "value": "3.3pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 83.4,
+        "y_mm": 94.838,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "SI_RXP"
+        ],
+        "pin_xy": {
+          "SI_RXP": [
+            83.88,
+            94.838
+          ],
+          "GND": [
+            82.92,
+            94.838
+          ]
+        },
+        "gnd_via_dist_mm": 0.71
+      },
+      {
+        "ref": "C34",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 82.57,
+        "y_mm": 58.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            82.09,
+            58.088
+          ],
+          "GND": [
+            83.05,
+            58.088
+          ]
+        },
+        "gnd_via_dist_mm": 4.97
+      },
+      {
+        "ref": "C5",
+        "value": "1.8pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 76.65,
+        "y_mm": 97.378,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "SUBG_MATCH"
+        ],
+        "pin_xy": {
+          "SUBG_MATCH": [
+            76.17,
+            97.378
+          ],
+          "GND": [
+            77.13,
+            97.378
+          ]
+        },
+        "gnd_via_dist_mm": 2.1
+      },
+      {
+        "ref": "C40",
+        "value": "3.3pF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 84.5,
+        "y_mm": 96.8,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "SI_RXN",
+          "SUBG_MATCH"
+        ],
+        "pin_xy": {
+          "SUBG_MATCH": [
+            84.5,
+            97.28
+          ],
+          "SI_RXN": [
+            84.5,
+            96.32
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R6",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 126.82,
+        "y_mm": 85.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "BOOT_BTN"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            126.31,
+            85.588
+          ],
+          "BOOT_BTN": [
+            127.33,
+            85.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C1",
+        "value": "0R",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 76.3,
+        "y_mm": 46.05,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_VPHS",
+          "RF_VGA_IN"
+        ],
+        "pin_xy": {
+          "AD8302_VPHS": [
+            75.82,
+            46.05
+          ],
+          "RF_VGA_IN": [
+            76.78,
+            46.05
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C10",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 140.57,
+        "y_mm": 63.588,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            140.57,
+            64.068
+          ],
+          "GND": [
+            140.57,
+            63.108
+          ]
+        },
+        "gnd_via_dist_mm": 1.93
+      },
+      {
+        "ref": "R2",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 91.35,
+        "y_mm": 76.053,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_AIN0N",
+          "VGA_OUT0N"
+        ],
+        "pin_xy": {
+          "VGA_OUT0N": [
+            90.84,
+            76.053
+          ],
+          "ADC_AIN0N": [
+            91.86,
+            76.053
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "U8",
+        "value": "LP5907MFX-3.3/NOPB",
+        "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+        "layer": "F.Cu",
+        "x_mm": 92.85,
+        "y_mm": 59.378,
+        "pad_count": 5,
+        "pad_span_mm": null,
+        "pkg_est": "multi",
+        "nets": [
+          "+3V3_RF",
+          "+5V_IN",
+          "GND",
+          "unconnected-(U8-NC-Pad4)"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            91.712,
+            60.328
+          ],
+          "GND": [
+            91.712,
+            59.378
+          ],
+          "unconnected-(U8-NC-Pad4)": [
+            93.987,
+            60.328
+          ],
+          "+3V3_RF": [
+            93.987,
+            58.428
+          ]
+        },
+        "gnd_via_dist_mm": 2.53
+      },
+      {
+        "ref": "C45",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 65.7,
+        "y_mm": 52.95,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_INPA",
+          "RF_SW_OUT"
+        ],
+        "pin_xy": {
+          "RF_SW_OUT": [
+            65.22,
+            52.95
+          ],
+          "AD8302_INPA": [
+            66.18,
+            52.95
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R20",
+        "value": "52.3",
+        "footprint": "R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 64.2,
+        "y_mm": 51.15,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_INPA",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_INPA": [
+            63.69,
+            51.15
+          ],
+          "GND": [
+            64.71,
+            51.15
+          ]
+        },
+        "gnd_via_dist_mm": 0.71
+      },
+      {
+        "ref": "C19",
+        "value": "10uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 92.587,
+        "y_mm": 55.628,
+        "pad_count": 2,
+        "pad_span_mm": 1.9,
+        "pkg_est": "0805",
+        "nets": [
+          "+3V3_RF",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_RF": [
+            92.587,
+            56.578
+          ],
+          "GND": [
+            92.587,
+            54.678
+          ]
+        },
+        "gnd_via_dist_mm": 4.91
+      },
+      {
+        "ref": "C16",
+        "value": "10uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 87.35,
+        "y_mm": 54.878,
+        "pad_count": 2,
+        "pad_span_mm": 1.9,
+        "pkg_est": "0805",
+        "nets": [
+          "+5V_IN",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            86.4,
+            54.878
+          ],
+          "GND": [
+            88.3,
+            54.878
+          ]
+        },
+        "gnd_via_dist_mm": 3.68
+      },
+      {
+        "ref": "R12",
+        "value": "1k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 83.82,
+        "y_mm": 72.588,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "FDA_INP",
+          "VGA_OUT0N"
+        ],
+        "pin_xy": {
+          "FDA_INP": [
+            83.31,
+            72.588
+          ],
+          "VGA_OUT0N": [
+            84.33,
+            72.588
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "R16",
+        "value": "10k",
+        "footprint": "Resistor_SMD:R_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 67.82,
+        "y_mm": 79.338,
+        "pad_count": 2,
+        "pad_span_mm": 1.02,
+        "pkg_est": "0402",
+        "nets": [
+          "GND",
+          "RF_SW_VC2_3V0"
+        ],
+        "pin_xy": {
+          "RF_SW_VC2_3V0": [
+            67.31,
+            79.338
+          ],
+          "GND": [
+            68.33,
+            79.338
+          ]
+        },
+        "gnd_via_dist_mm": 2.22
+      },
+      {
+        "ref": "C28",
+        "value": "220nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 107.82,
+        "y_mm": 76.588,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "ADC_CAP",
+          "GND"
+        ],
+        "pin_xy": {
+          "ADC_CAP": [
+            107.34,
+            76.588
+          ],
+          "GND": [
+            108.3,
+            76.588
+          ]
+        },
+        "gnd_via_dist_mm": 4.14
+      },
+      {
+        "ref": "C12",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 85.737,
+        "y_mm": 91.295,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_RF",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_RF": [
+            85.257,
+            91.295
+          ],
+          "GND": [
+            86.217,
+            91.295
+          ]
+        },
+        "gnd_via_dist_mm": 5.55
+      },
+      {
+        "ref": "C25",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 123.62,
+        "y_mm": 62.488,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            123.14,
+            62.488
+          ],
+          "GND": [
+            124.1,
+            62.488
+          ]
+        },
+        "gnd_via_dist_mm": 0.64
+      },
+      {
+        "ref": "C38",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 87.82,
+        "y_mm": 92.088,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "TCXO_30M_AC",
+          "TCXO_30M_OUT"
+        ],
+        "pin_xy": {
+          "TCXO_30M_OUT": [
+            87.34,
+            92.088
+          ],
+          "TCXO_30M_AC": [
+            88.3,
+            92.088
+          ]
+        },
+        "gnd_via_dist_mm": null
+      },
+      {
+        "ref": "C20",
+        "value": "22uF",
+        "footprint": "Capacitor_SMD:C_0805_2012Metric",
+        "layer": "F.Cu",
+        "x_mm": 101.35,
+        "y_mm": 54.878,
+        "pad_count": 2,
+        "pad_span_mm": 1.9,
+        "pkg_est": "0805",
+        "nets": [
+          "+3V3_DIG",
+          "GND"
+        ],
+        "pin_xy": {
+          "+3V3_DIG": [
+            100.4,
+            54.878
+          ],
+          "GND": [
+            102.3,
+            54.878
+          ]
+        },
+        "gnd_via_dist_mm": 0.88
+      },
+      {
+        "ref": "C50",
+        "value": "1nF",
+        "footprint": "C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 64.85,
+        "y_mm": 45.85,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "AD8302_MFLT",
+          "GND"
+        ],
+        "pin_xy": {
+          "AD8302_MFLT": [
+            65.33,
+            45.85
+          ],
+          "GND": [
+            64.37,
+            45.85
+          ]
+        },
+        "gnd_via_dist_mm": 0.7
+      },
+      {
+        "ref": "C7",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 77.85,
+        "y_mm": 77.903,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_ANA",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_ANA": [
+            77.85,
+            77.423
+          ],
+          "GND": [
+            77.85,
+            78.383
+          ]
+        },
+        "gnd_via_dist_mm": 4.65
+      },
+      {
+        "ref": "C21",
+        "value": "100nF",
+        "footprint": "Capacitor_SMD:C_0402_1005Metric",
+        "layer": "F.Cu",
+        "x_mm": 89.6,
+        "y_mm": 59.4,
+        "pad_count": 2,
+        "pad_span_mm": 0.96,
+        "pkg_est": "0402",
+        "nets": [
+          "+5V_IN",
+          "GND"
+        ],
+        "pin_xy": {
+          "+5V_IN": [
+            89.12,
+            59.4
+          ],
+          "GND": [
+            90.08,
+            59.4
+          ]
+        },
+        "gnd_via_dist_mm": 1.22
       }
     ],
-    "gnd_via_count": 241
+    "gnd_via_count": 56
   }
 }

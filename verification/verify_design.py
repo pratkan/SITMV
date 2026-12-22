@@ -188,10 +188,6 @@ def build_dossier_html(decoupling_rows, report):
     else:
         svg_chart = build_svg_plot(RESULTS_DIR / "subg_mc_envelope.csv")
 
-    b866 = base_si.get("at_866p5_mhz", {})
-    r866 = ret_si.get("at_866p5_mhz", {})
-    b915 = base_si.get("at_915_mhz", {})
-    r915 = ret_si.get("at_915_mhz", {})
 
     rows_html = "\n".join(
         f"<tr><td>{r[0]}</td><td>{r[1]}</td><td><code>{r[2]}</code></td><td>{r[3]}</td>"

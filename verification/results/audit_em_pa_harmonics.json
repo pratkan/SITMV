@@ -1,90 +1,118 @@
 {
-  "gate_id": "EM-AXIOMS-AND-PA-HARMONICS",
-  "solver_backend": "Touchstone-KK-SVD + ngspice (dll)",
-  "symmetric_invariants": {
-    "touchstone_em_laws": {
-      "freq_span_mhz": [
-        400.0,
-        1900.0
-      ],
-      "points": 751,
-      "reciprocity_ism_max_delta_db": 0.00058,
-      "reciprocity_broadband_rms_rel": 0.00027,
-      "passivity_ism_max_singular_value": 0.99664,
-      "passivity_broadband_max_singular_value": 1.01715,
-      "passivity_peak_freq_mhz": 1870.0,
-      "s11_kk_causal_fit_residual_pct": 0.0009,
-      "s21_kk_causal_fit_residual_pct": 0.0013,
-      "reciprocity_ok": true,
-      "passivity_ok": true,
-      "causality_ok": true,
+  "s2p_audit": {
+    "path": "verification\\results\\em_3d_sparameters.s2p",
+    "f_min_mhz": 400.0,
+    "f_max_mhz": 5200.0,
+    "max_singular_val": 0.99895,
+    "max_reciprocity_err": 0.003589,
+    "passivity_ok": true,
+    "eu_s11_max_db": -19.21,
+    "us_s11_max_db": -13.52,
+    "passband_il_max_db": 0.65,
+    "h2_eu_s21_max_db": -39.2,
+    "h3_us_s21_max_db": -54.6,
+    "h4_us_s21_max_db": -68.5,
+    "h5_us_s21_max_db": -71.5
+  },
+  "t5_ngspice": {
+    "nom_865.0": {
+      "f0_mhz": 865.0,
+      "p_f0_dbm": 18.52,
+      "h2_dbc": -72.2,
+      "h3_dbc": -84.7,
+      "h4_dbc": -109.9,
+      "h5_dbc": -105.0,
+      "eu14_mrg": 28.2,
+      "eu20_mrg": 22.2,
+      "us15205_mrg": 23.5,
+      "fcc15247_mrg": 52.2,
+      "v_pk": 7.59,
       "pass": true
     },
-    "harmonic_impedance_extraction": {
-      "866.5_mhz": {
-        "zin_f0_ohm": "32.79+18.41j",
-        "zin_2f0_ohm": "0.43+25.46j",
-        "zin_3f0_ohm": "0.00+32.41j",
-        "s21_2f0_db": -24.32,
-        "s21_3f0_db": -30.81
-      },
-      "915.0_mhz": {
-        "zin_f0_ohm": "43.12+8.84j",
-        "zin_2f0_ohm": "0.00+28.95j",
-        "zin_3f0_ohm": "0.00+32.41j",
-        "s21_2f0_db": -25.03,
-        "s21_3f0_db": -30.81
-      }
-    },
-    "pa_load_pull_866p5_mhz": {
+    "nom_866.5": {
       "f0_mhz": 866.5,
-      "p_fund_dbm": 15.37,
-      "p_h2_dbm": -26.13,
-      "p_h3_dbm": -43.15,
-      "h2_suppression_dbc": -41.5,
-      "h3_suppression_dbc": -58.52,
-      "fcc_15_247_margin_db": 21.5,
-      "etsi_en300220_max_tx_dbm": 5.5,
-      "v_drain_peak_v": 9.88
+      "p_f0_dbm": 18.51,
+      "h2_dbc": -72.9,
+      "h3_dbc": -85.0,
+      "h4_dbc": -109.6,
+      "h5_dbc": -105.7,
+      "eu14_mrg": 28.9,
+      "eu20_mrg": 22.9,
+      "us15205_mrg": 23.8,
+      "fcc15247_mrg": 52.9,
+      "v_pk": 7.58,
+      "pass": true
     },
-    "pa_load_pull_915_mhz": {
+    "nom_870.0": {
+      "f0_mhz": 870.0,
+      "p_f0_dbm": 18.5,
+      "h2_dbc": -75.2,
+      "h3_dbc": -84.9,
+      "h4_dbc": -103.8,
+      "h5_dbc": -106.0,
+      "eu14_mrg": 31.2,
+      "eu20_mrg": 25.2,
+      "us15205_mrg": 23.7,
+      "fcc15247_mrg": 55.2,
+      "v_pk": 7.57,
+      "pass": true
+    },
+    "nom_902.0": {
+      "f0_mhz": 902.0,
+      "p_f0_dbm": 18.26,
+      "h2_dbc": -73.7,
+      "h3_dbc": -88.9,
+      "h4_dbc": -105.5,
+      "h5_dbc": -100.0,
+      "eu14_mrg": 29.7,
+      "eu20_mrg": 23.7,
+      "us15205_mrg": 27.7,
+      "fcc15247_mrg": 53.7,
+      "v_pk": 7.46,
+      "pass": true
+    },
+    "nom_915.0": {
       "f0_mhz": 915.0,
-      "p_fund_dbm": 15.42,
-      "p_h2_dbm": -29.63,
-      "p_h3_dbm": -32.62,
-      "h2_suppression_dbc": -45.05,
-      "h3_suppression_dbc": -48.04,
-      "fcc_15_247_margin_db": 25.05,
-      "etsi_en300220_max_tx_dbm": 9.0,
-      "v_drain_peak_v": 9.06
+      "p_f0_dbm": 18.14,
+      "h2_dbc": -70.4,
+      "h3_dbc": -94.6,
+      "h4_dbc": -109.3,
+      "h5_dbc": -106.5,
+      "eu14_mrg": 26.4,
+      "eu20_mrg": 20.4,
+      "us15205_mrg": 33.4,
+      "fcc15247_mrg": 50.4,
+      "v_pk": 7.41,
+      "pass": true
     },
-    "pa_harmonics_and_soa_pass": true
-  },
-  "asymmetric_falsification_controls": {
-    "non_causal_super_unitary_spoof": {
-      "injected_defects": [
-        "+0.45 dB active S21 gain (sigma_max > 1.025)",
-        "-1.5 ns pre-echo precursor (t < 0)"
-      ],
-      "detected_max_singular_value": 1.29705,
-      "detected_s11_kk_residual_pct": 21.0332,
-      "passivity_caught": true,
-      "causality_caught": true,
-      "mutant_killed": true
+    "nom_928.0": {
+      "f0_mhz": 928.0,
+      "p_f0_dbm": 18.01,
+      "h2_dbc": -68.0,
+      "h3_dbc": -95.4,
+      "h4_dbc": -108.9,
+      "h5_dbc": -104.1,
+      "eu14_mrg": 24.0,
+      "eu20_mrg": 18.0,
+      "us15205_mrg": 34.2,
+      "fcc15247_mrg": 48.0,
+      "v_pk": 7.36,
+      "pass": true
     },
-    "unfiltered_series_L_pa_control": {
-      "f0_mhz": 915.0,
-      "p_fund_dbm": 20.72,
-      "p_h2_dbm": 9.1,
-      "p_h3_dbm": 4.3,
-      "h2_suppression_dbc": -11.62,
-      "h3_suppression_dbc": -16.41,
-      "fcc_15_247_margin_db": -8.38,
-      "etsi_en300220_max_tx_dbm": -24.4,
-      "v_drain_peak_v": 10.04,
-      "h2_degradation_vs_pi_db": 33.43,
-      "spurious_or_soa_violation_caught": true
+    "real_wcH2_865": {
+      "f0_mhz": 865.0,
+      "p_f0_dbm": 18.73,
+      "h2_dbc": -67.4,
+      "h3_dbc": -83.3,
+      "h4_dbc": -104.8,
+      "h5_dbc": -100.6,
+      "eu14_mrg": 23.4,
+      "eu20_mrg": 17.4,
+      "us15205_mrg": 22.1,
+      "fcc15247_mrg": 47.4,
+      "v_pk": 7.69,
+      "pass": true
     }
   },
-  "overall_pass": true
+  "all_pass": true
 }

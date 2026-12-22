@@ -134,8 +134,9 @@ def extract_pcb(pcb_path):
             ly = cm['layer'][0][1] if 'layer' in cm else ''
             x1, y1 = float(cm['start'][0][1]), float(cm['start'][0][2])
             x2, y2 = float(cm['end'][0][1]), float(cm['end'][0][2])
-            st = segs.setdefault(nid, {'count': 0, 'len_mm': 0.0, 'widths_mm': set(), 'layers': set()})
-            st['count'] += 1; st['len_mm'] += math.hypot(x2 - x1, y2 - y1); st['widths_mm'].add(round(w, 4)); st['layers'].add(ly)
+            _seg_len = math.hypot(x2 - x1, y2 - y1)
+            st = segs.setdefault(nid, {'count': 0, 'len_mm': 0.0, 'len_over_w': 0.0, 'widths_mm': set(), 'layers': set()})
+            st['count'] += 1; st['len_mm'] += _seg_len; st['len_over_w'] += _seg_len / max(w, 0.05); st['widths_mm'].add(round(w, 4)); st['layers'].add(ly)
         elif tag == 'via':
             cm = child_map(item)
             nid = str(cm['net'][0][1]) if 'net' in cm else '0'
@@ -176,14 +177,15 @@ def extract_pcb(pcb_path):
     net_out = {}
     for nid, name in nets.items():
         if not name: continue
-        s = segs.get(nid, {'count': 0, 'len_mm': 0.0, 'widths_mm': set(), 'layers': set()})
+        s = segs.get(nid, {'count': 0, 'len_mm': 0.0, 'len_over_w': 0.0, 'widths_mm': set(), 'layers': set()})
         v = vias.get(nid, {'count': 0, 'drills_mm': set()})
-        net_out[name] = {'segments': s['count'], 'length_mm': round(s['len_mm'], 3), 'widths_mm': sorted(s['widths_mm']), 'layers': sorted(s['layers']), 'vias': v['count'], 'via_drills_mm': sorted(v['drills_mm'])}
+        _w_eff = round(s['len_mm'] / s['len_over_w'], 4) if s.get('len_over_w', 0.0) > 0.0 else None
+        net_out[name] = {'segments': s['count'], 'length_mm': round(s['len_mm'], 3), 'widths_mm': sorted(s['widths_mm']), 'w_eff_mm': _w_eff, 'layers': sorted(s['layers']), 'vias': v['count'], 'via_drills_mm': sorted(v['drills_mm'])}
     return {'layers': layers, 'stackup': stackup, 'nets': net_out, 'footprints': fps, 'gnd_via_count': len(gnd_vias)}
 
 def audit_cad_parity(comps, pcb_data):
     sch_map = {c['ref']: c for c in comps if re.match(r'^[A-Z]+[0-9]+$', c['ref'])}
-    pcb_map = {f['ref']: f for f in pcb_data['footprints'] if re.match(r'^[A-Z]+[0-9]+$', f['ref']) and not re.match(r'^FID[0-9]+$', f['ref'])}
+    pcb_map = {f['ref']: f for f in pcb_data['footprints'] if re.match(r'^[A-Z]+[0-9]+$', f['ref'])}
     orphan_pcb = sorted(set(pcb_map) - set(sch_map))
     unplaced_sch = sorted(set(sch_map) - set(pcb_map))
     val_mismatch = []

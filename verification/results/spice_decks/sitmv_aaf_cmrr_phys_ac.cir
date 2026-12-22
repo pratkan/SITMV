@@ -2,15 +2,15 @@
 Vcm vcm 0 DC 0 AC 1.0
 Rvp vcm drv_p 10.0
 Rvn vcm drv_n 12.0
-R1 drv_p midp 50.3990
-R2 drv_n midn 49.4010
-Lp midp c2p 4.018240e-09
-Ln midn c2n 4.049280e-09
-Cp c2p 0 3.378990e-12
-Cn c2n 0 2.885780e-12
+R1 drv_p midp 1010.0000
+R2 drv_n midn 990.0000
+Lp midp c2p 8.491840e-09
+Ln midn c2n 9.289280e-09
+Cp c2p 0 4.357590e-12
+Cn c2n 0 4.032030e-12
 Rc2 c2p c2a 0.0800
 Lc2 c2a c2b 0.85e-9
-C2 c2b c2n 1.000000e-09
+C2 c2b c2n 1.500000e-08
 Lstub_p c2p ainp 1.2e-9
 Lstub_n c2n ainn 1.8e-9
 Cpin_p ainp 0 2.0e-12
@@ -24,7 +24,7 @@ Rcm_g cm_hp 0 1e3
 Eadc_cm ainp_eff ainp cm_hp 0 0.006
 .control
 set wr_singlescale
-ac dec 40 10k 200meg
+ac dec 40 100 200meg
 wrdata aaf_cm_phys.txt vdb(ainp_eff,ainn)
 .endc
 .end

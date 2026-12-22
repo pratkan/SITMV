@@ -1,9 +1,53 @@
-ERC report (2026-12-10T16:43:12+0530, Encoding UTF8)
+ERC report (2026-12-22T16:49:47+0530, Encoding UTF8)
 
 ***** Sheet /
-[multiple_net_names]: Both +5V_IN and GND are attached to the same items; +5V_IN will be used in the netlist
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
     ; warning
-    @(168.91 mm, 527.05 mm): Global Label '+5V_IN'
-    @(76.20 mm, 289.56 mm): Global Label 'GND'
+    @(129.54 mm, 546.10 mm): Symbol L2 [L]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(182.88 mm, 546.10 mm): Symbol L3 [L]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(127.00 mm, 787.40 mm): Symbol U11 [AD8302ARUZ]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(177.80 mm, 787.40 mm): Symbol C44 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(203.20 mm, 787.40 mm): Symbol C45 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(228.60 mm, 787.40 mm): Symbol R20 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(254.00 mm, 787.40 mm): Symbol C46 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(279.40 mm, 787.40 mm): Symbol R21 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(304.80 mm, 787.40 mm): Symbol C47 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(330.20 mm, 787.40 mm): Symbol C48 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(355.60 mm, 787.40 mm): Symbol C49 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(381.00 mm, 787.40 mm): Symbol C50 [C]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(406.40 mm, 787.40 mm): Symbol R22 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(431.80 mm, 787.40 mm): Symbol R23 [R]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(457.20 mm, 787.40 mm): Symbol TP1 [TestPoint_1Pin]
+[footprint_link_issues]: The current configuration does not include the footprint library ''.
+    ; warning
+    @(482.60 mm, 787.40 mm): Symbol TP2 [TestPoint_1Pin]
 
- ** ERC messages: 1  Errors 0  Warnings 1
+ ** ERC messages: 16  Errors 0  Warnings 16

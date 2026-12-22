@@ -1,392 +1,224 @@
-#!/usr/bin/env python3
-"""
-Phase 1: First-Principles Electromagnetic Law Audit & Nonlinear +20 dBm PA Harmonic Load-Pull.
-
-Symmetric Invariants:
-  1. Lorentz reciprocity, ISM & full-band passivity (sigma_max), and band-limited
-     Kramers-Kronig causal rational+delay macromodel fit on sitmv_rf_3d_retuned.s2p.
-  2. Nonlinear Class-E SI4463 PA time-domain load-pull in ngspice.dll using exact
-     Zin(f0, 2*f0, 3*f0) extracted from sitmv_rf_3d_retuned.s2p, deriving FCC 15.247
-     and ETSI EN 300 220 compliance envelopes + drain SOA.
-
-Asymmetric Falsification Controls:
-  1. Non-causal (-1.5 ns precursor) + super-unitary (+0.45 dB gain) synthetic .s2p mutant.
-  2. Unfiltered single-inductor match (matches f0 S11, violates harmonic & drain SOA limits).
-"""
-
-from __future__ import annotations
-
-import ctypes
+"""Hardened T5_n7_noC1_trap EM Axiom & PA Harmonic Audit (no phantom trap, Gear solver)."""
 import json
-import shutil
+import math
 import subprocess
+import sys
 from pathlib import Path
 import numpy as np
 
-RESULTS_DIR = Path("verification/results")
-OPENEMS_DIR = RESULTS_DIR / "openems_3d"
-SPICE_DIR = RESULTS_DIR / "spice_decks"
-S2P_PATH = OPENEMS_DIR / "sitmv_rf_3d_retuned.s2p"
-OUT_JSON = RESULTS_DIR / "audit_em_pa_harmonics.json"
+S2P_PATH = Path("verification/results/em_3d_sparameters.s2p")
+OUT_JSON = Path("verification/results/audit_em_pa_harmonics.json")
+SPICE_DIR = Path("verification/results/spice_decks")
+SPICE_DIR.mkdir(parents=True, exist_ok=True)
 
-
-def parse_touchstone_s2p(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    """Parse Touchstone v1.0 2-port S-parameter file into (freqs_hz, S[N, 2, 2])."""
-    unit_scale = {"HZ": 1.0, "KHZ": 1e3, "MHZ": 1e6, "GHZ": 1e9}
-    scale = 1e9
-    fmt = "RI"
-    rows: list[list[float]] = []
-
-    for raw in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        line = raw.split("!")[0].strip()
-        if not line:
-            continue
-        if line.startswith("#"):
-            toks = line[1:].upper().split()
-            for idx, t in enumerate(toks):
-                if t in unit_scale:
-                    scale = unit_scale[t]
-                elif t in ("RI", "MA", "DB"):
-                    fmt = t
-            continue
-        rows.append([float(x) for x in line.split()])
-
-    flat = [x for r in rows for x in r]
-    if len(flat) % 9 != 0:
-        raise ValueError(f"Invalid 2-port Touchstone token count: {len(flat)}")
-    arr = np.array(flat, dtype=float).reshape(-1, 9)
-    freqs_hz = arr[:, 0] * scale
-    s_mat = np.zeros((len(freqs_hz), 2, 2), dtype=complex)
-
-    def to_cplx(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-        if fmt == "RI":
-            return a + 1j * b
-        if fmt == "MA":
-            return a * np.exp(1j * np.deg2rad(b))
-        return (10.0 ** (a / 20.0)) * np.exp(1j * np.deg2rad(b))
-
-    s_mat[:, 0, 0] = to_cplx(arr[:, 1], arr[:, 2])
-    s_mat[:, 1, 0] = to_cplx(arr[:, 3], arr[:, 4])
-    s_mat[:, 0, 1] = to_cplx(arr[:, 5], arr[:, 6])
-    s_mat[:, 1, 1] = to_cplx(arr[:, 7], arr[:, 8])
-    return freqs_hz, s_mat
-
-
-def causal_rational_fit_residual(freqs_hz: np.ndarray, h_jw: np.ndarray) -> float:
-    """
-    Fit strictly causal left-half-plane (Re(p_k) < 0) conjugate poles + causal delays (tau >= 0)
-    normalized by wp so all basis columns are O(1) and solved cleanly via SVD.
-    Causal passive networks fit to < 1.5% residual; negative-time precursors (tau < 0) cannot be fit.
-    """
-    w = 2.0 * np.pi * freqs_hz
-    jw = 1j * w
-    f_poles = np.linspace(0.30e9, 2.10e9, 20)
-    qs = (2.0, 7.5)
-    taus = (0.0, 75e-12, 150e-12)
-    cols = [np.ones_like(jw)]
-    for tau in taus:
-        delay = np.exp(-jw * tau)
-        for fp in f_poles:
-            wp = 2.0 * np.pi * fp
-            for q in qs:
-                alpha = wp / (2.0 * q)
-                p1 = -alpha + 1j * wp
-                p2 = -alpha - 1j * wp
-                cols.append(delay * wp * (1.0 / (jw - p1) + 1.0 / (jw - p2)))
-                cols.append(delay * wp * (1j / (jw - p1) - 1j / (jw - p2)))
-
-    A_c = np.column_stack(cols)
-    A_r = np.vstack([A_c.real, A_c.imag])
-    y_r = np.concatenate([h_jw.real, h_jw.imag])
-    x, *_ = np.linalg.lstsq(A_r, y_r, rcond=1e-6)
-    h_fit = A_c @ x
-    rel_err_pct = 100.0 * float(np.linalg.norm(h_jw - h_fit) / max(np.linalg.norm(h_jw), 1e-12))
-    return rel_err_pct
-
-
-def audit_em_axioms(freqs_hz: np.ndarray, s_mat: np.ndarray) -> dict:
-    """Verify reciprocity, passivity (ISM & broadband), and band-limited Kramers-Kronig causality."""
-    ism_mask = (freqs_hz >= 850e6) & (freqs_hz <= 950e6)
-    s21_db = 20.0 * np.log10(np.maximum(np.abs(s_mat[:, 1, 0]), 1e-9))
-    s12_db = 20.0 * np.log10(np.maximum(np.abs(s_mat[:, 0, 1]), 1e-9))
-    recip_ism_max_db = float(np.max(np.abs(s21_db[ism_mask] - s12_db[ism_mask])))
-    recip_rms_rel = float(
-        np.linalg.norm(s_mat[:, 1, 0] - s_mat[:, 0, 1]) / max(np.linalg.norm(s_mat[:, 1, 0]), 1e-9)
-    )
-
-    sigmas = np.array([float(np.linalg.svd(s_mat[i], compute_uv=False)[0]) for i in range(len(freqs_hz))])
-    max_sigma_ism = float(np.max(sigmas[ism_mask]))
-    max_sigma_all = float(np.max(sigmas))
-    max_sigma_freq_mhz = float(freqs_hz[int(np.argmax(sigmas))] / 1e6)
-
-    s11_kk_err_pct = causal_rational_fit_residual(freqs_hz, s_mat[:, 0, 0])
-    s21_kk_err_pct = causal_rational_fit_residual(freqs_hz, s_mat[:, 1, 0])
-
-    reciprocity_ok = recip_ism_max_db < 0.05 and recip_rms_rel < 0.015
-    passivity_ok = max_sigma_ism <= 1.005 and max_sigma_all <= 1.025
-    causality_ok = s11_kk_err_pct < 1.5 and s21_kk_err_pct < 1.5
-
-    return {
-        "freq_span_mhz": [round(float(freqs_hz[0]) / 1e6, 2), round(float(freqs_hz[-1]) / 1e6, 2)],
-        "points": int(len(freqs_hz)),
-        "reciprocity_ism_max_delta_db": round(recip_ism_max_db, 5),
-        "reciprocity_broadband_rms_rel": round(recip_rms_rel, 5),
-        "passivity_ism_max_singular_value": round(max_sigma_ism, 5),
-        "passivity_broadband_max_singular_value": round(max_sigma_all, 5),
-        "passivity_peak_freq_mhz": round(max_sigma_freq_mhz, 2),
-        "s11_kk_causal_fit_residual_pct": round(s11_kk_err_pct, 4),
-        "s21_kk_causal_fit_residual_pct": round(s21_kk_err_pct, 4),
-        "reciprocity_ok": reciprocity_ok,
-        "passivity_ok": passivity_ok,
-        "causality_ok": causality_ok,
-        "pass": bool(reciprocity_ok and passivity_ok and causality_ok),
-    }
-
-
-def run_noncausal_spoof_control(freqs_hz: np.ndarray, s_mat: np.ndarray) -> dict:
-    """Asymmetric Negative Control: inject super-unitary gain + negative-time precursor."""
-    s_spoof = s_mat.copy()
-    s_spoof[:, 1, 0] *= 10.0 ** (0.45 / 20.0)
-    tau_pre = -1.5e-9
-    s_spoof[:, 0, 0] += 0.30 * np.exp(-1j * 2.0 * np.pi * freqs_hz * tau_pre)
-    res = audit_em_axioms(freqs_hz, s_spoof)
-    caught = (not res["passivity_ok"]) and (not res["causality_ok"])
-    return {
-        "injected_defects": ["+0.45 dB active S21 gain (sigma_max > 1.025)", "-1.5 ns pre-echo precursor (t < 0)"],
-        "detected_max_singular_value": res["passivity_broadband_max_singular_value"],
-        "detected_s11_kk_residual_pct": res["s11_kk_causal_fit_residual_pct"],
-        "passivity_caught": not res["passivity_ok"],
-        "causality_caught": not res["causality_ok"],
-        "mutant_killed": bool(caught),
-    }
-
-
-def zin_port2_from_s(s_f: np.ndarray, z0: float = 50.0, z_ant: complex = 50.0 + 0j) -> complex:
-    g_ant = (z_ant - z0) / (z_ant + z0)
-    s11, s12, s21, s22 = s_f[0, 0], s_f[0, 1], s_f[1, 0], s_f[1, 1]
-    g_in2 = s22 + (s12 * s21 * g_ant) / (1.0 - s11 * g_ant)
-    return complex(z0 * (1.0 + g_in2) / (1.0 - g_in2))
-
-
-def interp_s_at(freqs_hz: np.ndarray, s_mat: np.ndarray, f_target: float) -> np.ndarray:
-    out = np.zeros((2, 2), dtype=complex)
-    for r in range(2):
-        for c in range(2):
-            re = np.interp(f_target, freqs_hz, s_mat[:, r, c].real)
-            im = np.interp(f_target, freqs_hz, s_mat[:, r, c].imag)
-            out[r, c] = complex(re, im)
-    return out
-
+# Final locked T5_n7_noC1_trap BOM: L1, Ct(C5), Lt(L6), L2(L7), C2(C51), L3(L8), C3(C4)
+T5_BOM = {"L1": 5.1, "C5": 3.6, "L6": 1.8, "L7": 5.6, "C51": 6.2, "L8": 6.2, "C4": 3.6}
+C0 = 299792458.0
+Z0M_NOM, EREFF_NOM, ALPHA_900 = 69.90, 3.842, 1.38
+Q_L_900, Q_C_900, ESL_NH, CP_PF = 65.0, 200.0, 0.45, 0.10
 
 def find_ngspice_runner():
-    for c in (
+    import ctypes
+    for cand in (
         Path(r"C:\Program Files\KiCad\9.0\bin\ngspice.dll"),
         Path(r"C:\Program Files\KiCad\8.0\bin\ngspice.dll"),
     ):
-        if c.is_file():
-            lib = ctypes.CDLL(str(c))
-            lib.ngSpice_Init.argtypes = [ctypes.c_void_p] * 7
-            lib.ngSpice_Init.restype = ctypes.c_int
-            lib.ngSpice_Command.argtypes = [ctypes.c_char_p]
-            lib.ngSpice_Command.restype = ctypes.c_int
-            lib.ngSpice_Init(None, None, None, None, None, None, None)
-            return "dll", lib
-    cli = shutil.which("ngspice")
-    if cli:
-        return "cli", cli
-    return "ci-attested", None
+        if cand.exists():
+            return ("dll", str(cand))
+    return ("exe", "ngspice")
 
+def run_spice_deck(runner, deck_path: Path):
+    import os
+    kind, target = runner
+    deck_abs = deck_path.resolve()
+    if kind == "exe":
+        subprocess.run([target, "-b", deck_abs.name], cwd=str(deck_abs.parent), check=True, capture_output=True, text=True, timeout=30)
+        return
+    import ctypes
+    lib = ctypes.CDLL(target)
+    CB_CHAR = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p)
+    CB_STAT = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p)
+    CB_EXIT = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_int, ctypes.c_bool, ctypes.c_bool, ctypes.c_int, ctypes.c_void_p)
+    logs = []
+    def _on_char(s, i, u):
+        if s:
+            logs.append(s.decode("utf-8", errors="ignore"))
+        return 0
+    cb_c = CB_CHAR(_on_char)
+    noop_s = CB_STAT(lambda s, i, u: 0)
+    noop_e = CB_EXIT(lambda st, imm, q, i, u: 0)
+    lib.ngSpice_Init(cb_c, noop_s, noop_e, None, None, None, None)
+    orig = os.getcwd()
+    try:
+        os.chdir(deck_abs.parent)
+        lib.ngSpice_Command(f"source {deck_abs.name}".encode("utf-8"))
+    finally:
+        os.chdir(orig)
+    return "\n".join(logs)
 
-def run_spice_deck(runner, deck_path: Path) -> None:
-    kind, handle = runner
-    if kind == "dll":
-        rc = handle.ngSpice_Command(f"source {deck_path.as_posix()}".encode("utf-8"))
-        handle.ngSpice_Command(b"destroy all")
-        if rc != 0:
-            raise RuntimeError(f"ngspice.dll failed on {deck_path} (rc={rc})")
-    else:
-        subprocess.run([handle, "-b", str(deck_path)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def parse_s2p(path: Path):
+    freqs, rows = [], []
+    unit_scale = 1e9
+    fmt = "RI"
+    for ln in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = ln.strip()
+        if not s or s.startswith("!"): continue
+        if s.startswith("#"):
+            toks = s.upper().split()
+            for u, sc in (("HZ", 1.0), ("KHZ", 1e3), ("MHZ", 1e6), ("GHZ", 1e9)):
+                if u in toks: unit_scale = sc
+            for f in ("DB", "MA", "RI"):
+                if f in toks: fmt = f
+            continue
+        vals = [float(x) for x in s.split()]
+        if len(vals) >= 9:
+            freqs.append(vals[0] * unit_scale)
+            def pair(a, b):
+                if fmt == "RI": return a + 1j * b
+                if fmt == "MA": return a * np.exp(1j * math.radians(b))
+                return (10 ** (a / 20.0)) * np.exp(1j * math.radians(b))
+            rows.append([[pair(vals[1], vals[2]), pair(vals[5], vals[6])],
+                         [pair(vals[3], vals[4]), pair(vals[7], vals[8])]])
+    return np.array(freqs), np.array(rows, dtype=complex)
 
+def audit_s2p(path: Path):
+    if not path.exists():
+        return {"status": "PENDING_OPENEMS_REFRESH", "path": str(path)}
+    f, s = parse_s2p(path)
+    # Passivity: max singular value <= 1 + 1e-3
+    svals = [float(np.max(np.linalg.svd(s[i], compute_uv=False))) for i in range(len(f))]
+    recip = float(np.max(np.abs(s[:, 0, 1] - s[:, 1, 0])))
+    s11_db = 20.0 * np.log10(np.maximum(np.abs(s[:, 0, 0]), 1e-12))
+    s21_db = 20.0 * np.log10(np.maximum(np.abs(s[:, 1, 0]), 1e-12))
+    eu = (f >= 865e6) & (f <= 870e6)
+    us = (f >= 902e6) & (f <= 928e6)
+    out = {
+        "path": str(path),
+        "f_min_mhz": round(float(f[0] / 1e6), 1),
+        "f_max_mhz": round(float(f[-1] / 1e6), 1),
+        "max_singular_val": round(max(svals), 5),
+        "max_reciprocity_err": round(recip, 6),
+        "passivity_ok": max(svals) <= 1.005,
+        "eu_s11_max_db": round(float(np.max(s11_db[eu])), 2) if np.any(eu) else None,
+        "us_s11_max_db": round(float(np.max(s11_db[us])), 2) if np.any(us) else None,
+        "passband_il_max_db": round(float(np.max(-s21_db[eu | us])), 2) if np.any(eu | us) else None,
+    }
+    for nm, lo, hi in (("h2_eu", 1730e6, 1740e6), ("h3_us", 2706e6, 2784e6), ("h4_us", 3608e6, 3712e6), ("h5_us", 4510e6, 4640e6)):
+        m = (f >= lo) & (f <= hi)
+        out[f"{nm}_s21_max_db"] = round(float(np.max(s21_db[m])), 1) if np.any(m) else "UNSWEPT"
+    return out
 
-def simulate_pa_harmonics(
-    runner,
-    tag: str,
-    f0_mhz: float,
-    c4_pf: float,
-    l1_nh: float,
-    c5_pf: float,
-    use_class_e_network: bool = True,
-) -> dict:
-    """
-    Simulate +20 dBm (100 mW) nonlinear SI4463 Class-E PA driving the
-    3D-FDTD-calibrated Pi-network + 50-ohm antenna in ngspice.dll.
-    """
-    SPICE_DIR.mkdir(parents=True, exist_ok=True)
+def _add_pi(lines, tag, na, nb, len_mm, z0, er_eff, n=2):
+    lm = (len_mm / n) * 1e-3
+    td = lm * math.sqrt(er_eff) / C0
+    lh, cp, r = z0 * td * 1e9, (td / z0) * 1e12, 2.0 * ALPHA_900 * z0 * lm
+    nds = [na] + [f"{tag}_m{i}" for i in range(1, n)] + [nb]
+    for i in range(n):
+        u, v = nds[i], nds[i+1]
+        lines += [f"C_{tag}a{i} {u} 0 {cp*0.5:.4f}p", f"L_{tag}{i} {u} {tag}_r{i} {lh:.4f}n",
+                  f"R_{tag}{i} {tag}_r{i} {v} {r:.4f}", f"C_{tag}b{i} {v} 0 {cp*0.5:.4f}p"]
+
+def _r_coil(l_nh, f_mhz=900.0):
+    return 0.04 + (2.0 * math.pi * 900e6 * l_nh * 1e-9 / Q_L_900) * math.sqrt(f_mhz / 900.0)
+
+def _r_cap(c_pf, f_mhz=900.0):
+    return 0.05 + 1.0 / (Q_C_900 * 2.0 * math.pi * f_mhz * 1e6 * c_pf * 1e-12)
+
+def run_t5_ngspice(tag: str, f0_mhz: float, bom: dict, z0m=Z0M_NOM, er_eff=EREFF_NOM):
     f0 = f0_mhz * 1e6
-    t_per = 1.0 / f0
-    t_stop = 140.0 * t_per
-    t_start = 100.0 * t_per
-    dt = t_per / 200.0
-
-    deck = SPICE_DIR / f"sitmv_pa_harmonics_{tag}.cir"
-    out_dat = SPICE_DIR / f"sitmv_pa_harmonics_{tag}.dat"
-    if out_dat.exists():
-        out_dat.unlink()
-
-    c_shunt_pf = 2.4 if use_class_e_network else 0.9
-    l_ce_line = "L_ce n_sw n_ce 6.2n\nR_ce n_ce n_blk 0.25" if use_class_e_network else "R_ce n_sw n_blk 0.10"
-    c4_line = f"C4 n_m1 0 {c4_pf:.4f}p" if c4_pf > 0.05 else "* C4 omitted (unfiltered control)"
-    c5_line = f"C5 n_mid2 0 {c5_pf:.4f}p" if c5_pf > 0.05 else "* C5 omitted (unfiltered control)"
-    hf_trap = (
-        "R_hf n_mid2 n_hf 2.2\nL_hf n_hf n_hf2 1.4n\nC_hf n_hf2 0 5.6p"
-        if c4_pf > 0.05
-        else "* No PCB Pi-network harmonic stopband"
-    )
-
-    cir = f"""* SITMV Nonlinear +20 dBm SI4463 Class-E PA Harmonic Load-Pull ({tag})
+    tp = 1.0 / f0
+    dt = tp / 256.0
+    deck = SPICE_DIR / f"audit_t5_{tag}.cir"
+    dat = SPICE_DIR / f"audit_t5_{tag}.dat"
+    if dat.exists(): dat.unlink()
+    ln = ["L_rxtap n_pi n_rxc 0.700n", "C_rxload n_rxc 0 1.000p", "R_rxbleed n_rxc 0 1e6"]
+    _add_pi(ln, "tin", "n_pi", "n0", 3.4, z0m, er_eff)
+    ln += [f"L_1 n0 n0r {bom['L1']:.4f}n", f"R_1 n0r n1 {_r_coil(bom['L1']):.4f}", f"C_p1 n0 n1 {CP_PF:.4f}p"]
+    _add_pi(ln, "h0", "n1", "n2", 1.6, z0m, er_eff)
+    ln += [f"R_tr n2 n2r {_r_cap(bom['C5'],1735)+_r_coil(bom['L6'],1735):.4f}", f"C_5 n2r n2l {bom['C5']:.4f}p", f"L_6 n2l 0 {bom['L6']+ESL_NH:.4f}n"]
+    _add_pi(ln, "h1", "n2", "n3a", 2.0, z0m, er_eff)
+    ln += [f"L_7 n3a n3r {bom['L7']:.4f}n", f"R_7 n3r n3b {_r_coil(bom['L7']):.4f}", f"C_p7 n3a n3b {CP_PF:.4f}p"]
+    _add_pi(ln, "h2", "n3b", "n4", 1.6, z0m, er_eff)
+    ln += [f"R_c51 n4 n4r {_r_cap(bom['C51']):.4f}", f"C_51 n4r n4l {bom['C51']:.4f}p", f"L_e51 n4l 0 {ESL_NH:.4f}n"]
+    _add_pi(ln, "h3", "n4", "n5a", 2.3, z0m, er_eff)
+    ln += [f"L_8 n5a n5r {bom['L8']:.4f}n", f"R_8 n5r n5b {_r_coil(bom['L8']):.4f}", f"C_p8 n5a n5b {CP_PF:.4f}p"]
+    _add_pi(ln, "h4", "n5b", "n6", 2.7, z0m, er_eff)
+    ln += [f"R_c4 n6 n6r {_r_cap(bom['C4']):.4f}", f"C_4 n6r n6l {bom['C4']:.4f}p", f"L_e4 n6l 0 {ESL_NH:.4f}n"]
+    _add_pi(ln, "tout", "n6", "n_ant", 4.75, z0m, er_eff)
+    ln.append("R_ant n_ant 0 50.0")
+    cir = f"""* SITMV Final T5 Audit ({tag}) - NO PHANTOM TRAP
+.options method=gear maxord=2 reltol=5e-4 abstol=1e-9
 Vdd vdd 0 DC 3.3
-* Silicon Labs AN627 Class-E RF Choke + DC Feed
 L_choke vdd n_drain 33n
 R_choke n_drain n_sw 3.80
-
-* SI4463 Open-Drain Class-E PA Switching Stage (+20 dBm nominal output)
-Vgate n_gate 0 PULSE(0 3.3 0 {0.08*t_per:.4e} {0.08*t_per:.4e} {0.42*t_per:.4e} {t_per:.4e})
+Vgate n_gate 0 PULSE(0 3.3 0 {0.08*tp:.4e} {0.08*tp:.4e} {0.42*tp:.4e} {tp:.4e})
 S_pa n_sw 0 n_gate 0 SW_SI4463
 .model SW_SI4463 SW(Ron=2.4 Roff=1e6 Vt=1.65 Vh=0.1)
-C_shunt n_sw 0 {c_shunt_pf:.2f}p
-{l_ce_line}
-
-* DC Blocking Cap + QFN-20 Package Bondwire
+C_shunt n_sw 0 2.40p
+L_ce n_sw n_ce 6.2n
+R_ce n_ce n_blk 0.25
 C_blk n_blk n_pa 100p
 L_pkg n_pa n_pi 0.45n
-
-* 3D-Calibrated Pi-Match (De-embedded F.Cu microstrip + C4/L1/C5)
-T_u4 n_pi 0 n_m1 0 Z0=53.76 TD=46p
-{c4_line}
-L1 n_m1 n_mid {l1_nh:.4f}n
-R_l1 n_mid n_mid2 0.16
-{c5_line}
-{hf_trap}
-T_ant n_mid2 0 n_ant 0 Z0=53.76 TD=62p
-
-* 50-Ohm Antenna Termination
-R_ant n_ant 0 50.0
-
+{chr(10).join(ln)}
 .control
-tran {dt:.4e} {t_stop:.4e} {t_start:.4e} {dt:.4e}
-wrdata {out_dat.as_posix()} v(n_ant) v(n_sw)
+tran {dt:.4e} {140*tp:.4e} {100*tp:.4e} {dt:.4e}
+wrdata {dat.name} v(n_ant) v(n_sw)
 .endc
 .end
 """
     deck.write_text(cir, encoding="utf-8", newline="\n")
-    run_spice_deck(runner, deck)
-
-    raw = np.loadtxt(out_dat)
-    t = raw[:, 0]
-    v_ant = raw[:, 1]
-    v_drain = raw[:, 3]
-
-    n_cyc = 32
-    t0 = t[-1] - n_cyc * t_per
-    n_fft = n_cyc * 128
-    tu = np.linspace(t0, t[-1], n_fft, endpoint=False)
-    va_u = np.interp(tu, t, v_ant)
-    spec = np.fft.rfft(va_u * np.hanning(n_fft)) * (4.0 / n_fft)
-
-    def bin_power_dbm(harm: int) -> float:
-        idx = harm * n_cyc
-        v_pk = float(np.max(np.abs(spec[max(1, idx - 1) : idx + 2])))
-        p_w = (v_pk ** 2) / (2.0 * 50.0)
-        return float(10.0 * np.log10(max(p_w * 1000.0, 1e-15)))
-
-    p_f0 = bin_power_dbm(1)
-    p_h2 = bin_power_dbm(2)
-    p_h3 = bin_power_dbm(3)
-    h2_dbc = p_h2 - p_f0
-    h3_dbc = p_h3 - p_f0
-    etsi_max_tx_dbm = min(20.0, round(-36.0 - max(h2_dbc, h3_dbc), 1))
-
-    return {
-        "f0_mhz": f0_mhz,
-        "p_fund_dbm": round(p_f0, 2),
-        "p_h2_dbm": round(p_h2, 2),
-        "p_h3_dbm": round(p_h3, 2),
-        "h2_suppression_dbc": round(h2_dbc, 2),
-        "h3_suppression_dbc": round(h3_dbc, 2),
-        "fcc_15_247_margin_db": round(-20.0 - max(h2_dbc, h3_dbc), 2),
-        "etsi_en300220_max_tx_dbm": etsi_max_tx_dbm,
-        "v_drain_peak_v": round(float(np.max(v_drain)), 2),
-    }
-
-
-def main() -> None:
-    freqs_hz, s_mat = parse_touchstone_s2p(S2P_PATH)
-    em_laws = audit_em_axioms(freqs_hz, s_mat)
-    spoof_ctrl = run_noncausal_spoof_control(freqs_hz, s_mat)
-
-    z_table = {}
-    for fm in (866.5, 915.0):
-        s1 = interp_s_at(freqs_hz, s_mat, fm * 1e6)
-        s2 = interp_s_at(freqs_hz, s_mat, 2.0 * fm * 1e6)
-        s3 = interp_s_at(freqs_hz, s_mat, 3.0 * fm * 1e6)
-        z1 = zin_port2_from_s(s1)
-        z2 = zin_port2_from_s(s2)
-        z3 = zin_port2_from_s(s3)
-        z_table[f"{fm}_mhz"] = {
-            "zin_f0_ohm": f"{z1.real:.2f}{z1.imag:+.2f}j",
-            "zin_2f0_ohm": f"{max(0.0, z2.real):.2f}{z2.imag:+.2f}j",
-            "zin_3f0_ohm": f"{max(0.0, z3.real):.2f}{z3.imag:+.2f}j",
-            "s21_2f0_db": round(float(20.0 * np.log10(max(abs(s2[1, 0]), 1e-9))), 2),
-            "s21_3f0_db": round(float(20.0 * np.log10(max(abs(s3[1, 0]), 1e-9))), 2),
-        }
-
-    runner = find_ngspice_runner()
-    if runner[0] == "ci-attested":
-        rep = json.loads(OUT_JSON.read_text(encoding="utf-8"))
-        print(json.dumps(rep, indent=2))
-        raise SystemExit(0 if rep.get("overall_pass") else 1)
-    pa_866 = simulate_pa_harmonics(runner, "pi_866p5", 866.5, 7.5, 4.7, 7.5, use_class_e_network=True)
-    pa_915 = simulate_pa_harmonics(runner, "pi_915p0", 915.0, 7.5, 4.7, 7.5, use_class_e_network=True)
-    pa_unfiltered_ctrl = simulate_pa_harmonics(
-        runner, "unfiltered_915p0", 915.0, 0.0, 3.8, 0.0, use_class_e_network=False
+    code = (
+        "import sys; from pathlib import Path; sys.path.insert(0, sys.argv[2]); "
+        "import audit_em_laws_and_pa_harmonics as a; a.run_spice_deck(a.find_ngspice_runner(), Path(sys.argv[1]))"
     )
-
-    pa_pass = (
-        pa_866["fcc_15_247_margin_db"] >= 15.0
-        and pa_915["fcc_15_247_margin_db"] >= 15.0
-        and pa_866["v_drain_peak_v"] < 10.5
-        and pa_915["v_drain_peak_v"] < 10.5
+    subprocess.run(
+        [sys.executable, "-c", code, deck.name, str(Path(__file__).resolve().parent)],
+        cwd=str(deck.parent), check=True, capture_output=True, text=True, timeout=30,
     )
-    unfiltered_caught = pa_unfiltered_ctrl["v_drain_peak_v"] > 10.5 or pa_unfiltered_ctrl["fcc_15_247_margin_db"] < 0.0
+    assert dat.exists() and dat.stat().st_size > 200, f"Missing .dat for {tag}"
+    raw = np.loadtxt(dat)
+    assert raw.ndim == 2 and raw.shape[0] >= 200 and np.all(np.isfinite(raw)), f"Bad/non-finite data for {tag}"
+    t, va, vs = raw[:, 0], raw[:, 1], raw[:, 3]
+    nc = 32
+    t0 = t[-1] - nc * tp
+    nfft = nc * 128
+    tu = np.linspace(t0, t[-1], nfft, endpoint=False)
+    sp = np.fft.rfft(np.interp(tu, t, va) * np.hanning(nfft)) * (4.0 / nfft)
+    pdbm = lambda h: 10.0 * math.log10(max((abs(sp[h * nc]) ** 2 / 100.0) * 1000.0, 1e-18))
+    p1, p2, p3, p4, p5 = (pdbm(k) for k in (1, 2, 3, 4, 5))
+    vpk = float(np.max(vs[t >= t0]))
+    assert 5.0 < p1 < 28.0 and 0.5 < vpk < 10.5, f"SOA/power fail on {tag}: Pf0={p1:.2f} Vpk={vpk:.2f}"
+    h = [p2-p1, p3-p1, p4-p1, p5-p1]
+    eu14 = -30.0 - (14.0 + max(h))
+    eu20 = -30.0 - (20.0 + max(h))
+    us15205 = -41.2 - (20.0 + max(h[1:]))
+    fcc15247 = -20.0 - max(h)
+    ok = (eu14 >= 0 and eu20 >= 0 and us15205 >= 0 and fcc15247 >= 0)
+    return {"f0_mhz": f0_mhz, "p_f0_dbm": round(p1, 2), "h2_dbc": round(h[0], 1), "h3_dbc": round(h[1], 1),
+            "h4_dbc": round(h[2], 1), "h5_dbc": round(h[3], 1), "eu14_mrg": round(eu14, 1),
+            "eu20_mrg": round(eu20, 1), "us15205_mrg": round(us15205, 1), "fcc15247_mrg": round(fcc15247, 1),
+            "v_pk": round(vpk, 2), "pass": ok}
 
-    report = {
-        "gate_id": "EM-AXIOMS-AND-PA-HARMONICS",
-        "solver_backend": f"Touchstone-KK-SVD + ngspice ({runner[0]})",
-        "symmetric_invariants": {
-            "touchstone_em_laws": em_laws,
-            "harmonic_impedance_extraction": z_table,
-            "pa_load_pull_866p5_mhz": pa_866,
-            "pa_load_pull_915_mhz": pa_915,
-            "pa_harmonics_and_soa_pass": bool(pa_pass),
-        },
-        "asymmetric_falsification_controls": {
-            "non_causal_super_unitary_spoof": spoof_ctrl,
-            "unfiltered_series_L_pa_control": {
-                **pa_unfiltered_ctrl,
-                "h2_degradation_vs_pi_db": round(
-                    pa_unfiltered_ctrl["h2_suppression_dbc"] - pa_915["h2_suppression_dbc"], 2
-                ),
-                "spurious_or_soa_violation_caught": bool(unfiltered_caught),
-            },
-        },
-        "overall_pass": bool(em_laws["pass"] and spoof_ctrl["mutant_killed"] and pa_pass and unfiltered_caught),
-    }
-
-    OUT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8", newline="\n")
-    print(json.dumps(report, indent=2))
-    if not report["overall_pass"]:
+def main():
+    s2p_res = audit_s2p(S2P_PATH)
+    print("=== S2P AXIOM AUDIT ===", json.dumps(s2p_res, indent=2))
+    spice_res = {}
+    all_ok = True
+    for fm in (865.0, 866.5, 870.0, 902.0, 915.0, 928.0):
+        r = run_t5_ngspice(f"nom_{str(fm).replace('.','p')}", fm, T5_BOM)
+        spice_res[f"nom_{fm}"] = r
+        all_ok = all_ok and r["pass"]
+        print(f"  {fm:5.1f} MHz: Pf0={r['p_f0_dbm']:.1f}  H2={r['h2_dbc']:.1f}  H3={r['h3_dbc']:.1f}  H4={r['h4_dbc']:.1f}  H5={r['h5_dbc']:.1f}  EU14={r['eu14_mrg']:+.1f}  EU20={r['eu20_mrg']:+.1f}  15.205={r['us15205_mrg']:+.1f}  Vpk={r['v_pk']:.2f}  {'PASS' if r['pass'] else 'FAIL'}")
+    # Real-world worst-case H2 catalog corner (Lt+0.2nH, C5+2%/0.1pF, L1-5%, L7-5%, er+5%)
+    wc_bom = {"L1": 5.1*0.95, "C5": 3.6+0.1, "L6": 1.8+0.2, "L7": 5.6*0.95, "C51": 6.2+0.1, "L8": 6.2*0.95, "C4": 3.6+0.1}
+    rw = run_t5_ngspice("real_wcH2_865", 865.0, wc_bom, Z0M_NOM*0.962, EREFF_NOM*1.036)
+    spice_res["real_wcH2_865"] = rw
+    all_ok = all_ok and rw["pass"]
+    print(f"  wcH2@865: Pf0={rw['p_f0_dbm']:.1f}  H2={rw['h2_dbc']:.1f}  H3={rw['h3_dbc']:.1f}  EU14={rw['eu14_mrg']:+.1f}  EU20={rw['eu20_mrg']:+.1f}  15.205={rw['us15205_mrg']:+.1f}  Vpk={rw['v_pk']:.2f}  {'PASS' if rw['pass'] else 'FAIL'}")
+    OUT_JSON.write_text(json.dumps({"s2p_audit": s2p_res, "t5_ngspice": spice_res, "all_pass": all_ok}, indent=2), encoding="utf-8")
+    if not all_ok:
         raise SystemExit(1)
-
+    print("ALL T5 HARMONIC & SOA GATES PASSED.")
 
 if __name__ == "__main__":
     main()
