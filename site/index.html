@@ -873,7 +873,7 @@ if(document.readyState === 'loading'){
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 18px 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
     }
     .dvpr-ext-hdr {
       display: flex;
@@ -915,6 +915,7 @@ if(document.readyState === 'loading'){
       vertical-align: top;
     }
     .dvpr-ext-table th {
+      background: transparent;
       color: #94a3b8;
       font-weight: 600;
       font-size: 0.76rem;
@@ -948,7 +949,7 @@ if(document.readyState === 'loading'){
       <div class="dvpr-ext-hdr">
         <div>
           <h3 class="dvpr-ext-title">DVPR-08 &mdash; Datasheet-Locked RF-to-ADC 1,000-Trial MC</h3>
-          <p class="dvpr-ext-sub">T5 + tissue_antenna.s2p cascade &middot; 15&ndash;45 &deg;C uniform &middot; ngspice.dll parity</p>
+          <p class="dvpr-ext-sub">T5 + tissue_antenna.s2p &middot; 15&ndash;45 &deg;C &middot; 330 k&Omega; ADC load &middot; ratiometric V<sub>REF</sub></p>
         </div>
         <span class="dvpr-ext-badge" style="color:#22c55e;">PASS &middot; 0/1000 CLIPS</span>
       </div>
@@ -956,63 +957,63 @@ if(document.readyState === 'loading'){
         <thead>
           <tr>
             <th>Metric (15&ndash;45 &deg;C, 1,000 runs)</th>
-            <th>As-Tagged 1 k&Omega;<br/><span style="color:#64748b;font-weight:400;">v2.1.2-eco</span></th>
+            <th>As-Tagged 1 k&Omega;<br/><span style="color:#94a3b8;font-weight:400;">v2.1.2-eco</span></th>
             <th>Balanced 6.04 k&Omega;<br/><span style="color:#38bdf8;font-weight:400;">R9/R11/R12 C25913</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>FDA G<sub>eff</sub> / V<sub>d</sub>@90&deg;</strong></td>
-            <td>0.7368 V/V / &minus;394.7 mV</td>
-            <td><strong>1.0017 V/V / +2.5 mV</strong></td>
+            <td>0.7324 V/V / -392.4 mV</td>
+            <td><strong>0.9956 V/V / +2.5 mV</strong></td>
           </tr>
           <tr>
             <td><strong>ADC Swing (0..1.8 V V<sub>PHS</sub>)</strong></td>
-            <td>[&minus;1057.9, +268.4] mV</td>
-            <td><strong>[&minus;899.0, +904.0] mV</strong></td>
+            <td>[-1051.5, +266.8] mV</td>
+            <td><strong>[-893.6, +898.5] mV</strong></td>
           </tr>
           <tr>
             <td><strong>866.5 MHz RAW phase</strong><br/><span style="color:#94a3b8;font-size:0.86em;">p01 / p99</span></td>
-            <td>[&minus;6.30, +6.20]&deg;<br/><span style="color:#94a3b8;">&minus;4.65 / +4.84&deg;</span></td>
-            <td>[&minus;6.49, +7.53]&deg;<br/><span style="color:#94a3b8;">&minus;5.37 / +5.71&deg;</span></td>
+            <td>[-7.51, +7.68]&deg;<br/><span style="color:#94a3b8;">-6.09 / +6.06&deg;</span></td>
+            <td><strong>[-4.90, +4.08]&deg;</strong><br/><span style="color:#94a3b8;">-3.53 / +3.21&deg;</span></td>
           </tr>
           <tr>
             <td><strong>915.0 MHz RAW phase</strong><br/><span style="color:#94a3b8;font-size:0.86em;">p01 / p99</span></td>
-            <td>[&minus;7.17, +6.52]&deg;<br/><span style="color:#94a3b8;">&minus;4.88 / +4.83&deg;</span></td>
-            <td>[&minus;6.97, +7.67]&deg;<br/><span style="color:#94a3b8;">&minus;5.84 / +5.96&deg;</span></td>
+            <td>[-7.59, +7.09]&deg;<br/><span style="color:#94a3b8;">-5.60 / +5.93&deg;</span></td>
+            <td><strong>[-4.83, +4.14]&deg;</strong><br/><span style="color:#94a3b8;">-3.77 / +3.72&deg;</span></td>
           </tr>
           <tr>
             <td><strong>866.5 MHz CAL drift</strong><br/><span style="color:#94a3b8;font-size:0.86em;">p01 / p99</span></td>
-            <td>[&minus;1.18, +1.17]&deg;<br/><span style="color:#94a3b8;">&minus;0.81 / +0.85&deg;</span></td>
-            <td><strong>[&minus;1.12, +1.11]&deg;</strong><br/><span style="color:#94a3b8;">&minus;0.75 / +0.86&deg;</span></td>
+            <td>[-1.26, +1.17]&deg;<br/><span style="color:#94a3b8;">-0.81 / +0.85&deg;</span></td>
+            <td><strong>[-1.09, +1.11]&deg;</strong><br/><span style="color:#94a3b8;">-0.79 / +0.84&deg;</span></td>
           </tr>
           <tr>
             <td><strong>915.0 MHz CAL drift</strong><br/><span style="color:#94a3b8;font-size:0.86em;">p01 / p99</span></td>
-            <td>[&minus;1.28, +1.32]&deg;<br/><span style="color:#94a3b8;">&minus;0.89 / +0.86&deg;</span></td>
-            <td><strong>[&minus;1.13, +1.17]&deg;</strong><br/><span style="color:#94a3b8;">&minus;0.90 / +0.83&deg;</span></td>
+            <td>[-1.33, +1.40]&deg;<br/><span style="color:#94a3b8;">-0.90 / +0.85&deg;</span></td>
+            <td><strong>[-1.22, +1.25]&deg;</strong><br/><span style="color:#94a3b8;">-0.91 / +0.84&deg;</span></td>
           </tr>
           <tr>
             <td><strong>CAL Gain (866.5 / 915.0 MHz)</strong></td>
-            <td>[&minus;0.49, +0.21] / [&minus;0.43, +0.25] dB</td>
-            <td>[&minus;0.49, +0.21] / [&minus;0.43, +0.25] dB</td>
+            <td>[-0.49, +0.21] / [-0.43, +0.25] dB</td>
+            <td>[-0.49, +0.21] / [-0.43, +0.25] dB</td>
           </tr>
           <tr>
-            <td><strong>Top RAW / CAL Driver</strong></td>
-            <td>vdd_ana (&minus;0.64) / u10_phi_tc (+0.81)</td>
-            <td>u11_vref (&minus;0.83) / u10_phi_tc (+0.83)</td>
+            <td><strong>Top RAW / CAL Driver (866.5)</strong></td>
+            <td>u11_vref (+0.62) / dt_c*u10_phi_tc (+0.81)</td>
+            <td><strong>u11_phi_os (+0.60)</strong> / dt_c*u10_phi_tc (+0.83)</td>
           </tr>
           <tr>
             <td><strong>ngspice.dll Max &Delta; / 100 MHz AAF</strong></td>
-            <td>0.09021 mV / &minus;88.157 dB</td>
-            <td><strong>0.01623 mV / &minus;85.49 dB</strong></td>
+            <td>0.00110 mV / -88.16 dB</td>
+            <td><strong>0.00012 mV / -85.49 dB</strong></td>
           </tr>
         </tbody>
       </table>
       <p class="dvpr-ext-note">
-        <strong>IC Spec Caveats (ic_datasheet_locked.json):</strong> Locked to vendor specs for
-        LP5907, SKY13575, QPL9547, AD8302 (&plusmn;4.44% V<sub>REF</sub>, 10.1 mV/&deg;), THS4521, and ADS131M02.
-        U3/U10 phase tempcos remain conservative engineering bounds (unpublished by vendors; confirm via 25/45 &deg;C VNA bench check).
-        AD8302 V<sub>REF</sub> is modeled non-ratiometrically in raw phase; ADS131M02 330 k&Omega; diff load (&minus;0.60% static gain) folds into calibration.
+        <strong>IC Spec Model (ic_datasheet_locked.json):</strong> Locked to vendor specs for
+        LP5907, SKY13575, QPL9547, AD8302 (&plusmn;4.44% V<sub>REF</sub>, ADI Rev B ratiometric tracking, 10.1 mV/&deg;),
+        THS4521, and ADS131M02 (330 k&Omega; diff load @ Gain=1 in both Python and ngspice.dll).
+        U3/U10 phase tempcos remain conservative engineering bounds pending 25/45 &deg;C VNA bench check.
       </p>
     </article>
 
@@ -1078,5 +1079,6 @@ if(document.readyState === 'loading'){
   </div>
 </section>
 <!-- DVPR-08-09-CARDS:END -->
+
 
 </body></html>

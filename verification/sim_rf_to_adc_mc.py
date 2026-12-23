@@ -80,6 +80,7 @@ IC_DEFAULTS = {
     "u1_bits": 24,
     "u1_pga_gain": 1.0,
     "u1_in_noise_vrms": 5.0e-6,
+    "u1_rin_diff_ohm": 330000.0,
 }
 
 PASSIVE_SPECS = {
@@ -390,7 +391,7 @@ def write_and_run_ngspice_corners(corners: list[dict], cir_path: Path) -> dict:
             f"R1_{idx} fdap_{idx} adcp_{idx} {c['R1']:.6f}",
             f"R2_{idx} fdan_{idx} adcn_{idx} {c['R2']:.6f}",
             f"C2_{idx} adcp_{idx} adcn_{idx} {c['C2']:.12e}",
-            f"Radc_{idx} adcp_{idx} adcn_{idx} 10MEG",
+            f"Radc_{idx} adcp_{idx} adcn_{idx} {c.get('R_adc', 330000.0):.1f}",
             f"Eout_{idx} out_{idx} 0 adcp_{idx} adcn_{idx} 1.0",
             f"Rout_{idx} out_{idx} 0 1MEG",
         ])
@@ -478,12 +479,14 @@ def eval_chain(
     fe_phase_drift_deg = (tc["u3_phi_deg_c"] + tc["u10_phi_deg_c"]) * dt_c
     total_rf_gain_db = rf_il_db - u3_il_db + u10_gain_db + 20.0 * math.log10(max(abs(h_det_ratio), 1e-9))
 
-    # U11 AD8302 phase & magnitude outputs
+    # U11 AD8302 phase & magnitude outputs (VREF tracks internal scaling constants per ADI Rev B)
     u11_vref = ic["u11_vref_v"] * (1.0 + d["u11_vref"]) * (1.0 + tc["u11_vref_ppm"] * 1e-6 * dt_c)
-    k_phi = ic["u11_vphs_slope_v_deg"] * (1.0 + d["u11_phi_slope"]) * (1.0 + tc["u11_phi_slope_ppm"] * 1e-6 * dt_c)
+    vref_scale = (u11_vref / ic["u11_vref_v"]) if ic.get("u11_vref_ratiometric", True) else 1.0
+    vphs_mid = ic["u11_vphs_mid_v"] * vref_scale
+    k_phi = ic["u11_vphs_slope_v_deg"] * vref_scale * (1.0 + d["u11_phi_slope"]) * (1.0 + tc["u11_phi_slope_ppm"] * 1e-6 * dt_c)
     phi_os = ic["u11_vphs_offset_deg"] + d["u11_phi_os"] + tc["u11_phi_os_deg_c"] * dt_c
     phi_eff = phase_fold_deg(phi_test_deg + math.degrees(cmath.phase(h_det_ratio)) + fe_phase_drift_deg + phi_os + d["rf_phase_shift_deg"])
-    v_phs = max(0.0, min(u11_vref, ic["u11_vphs_mid_v"] + (phi_eff - 90.0) * k_phi))
+    v_phs = max(0.0, min(u11_vref, vphs_mid + (phi_eff - 90.0) * k_phi))
     mag_drift_db = tc["u11_vmag_db_c"] * dt_c
 
     # U2 THS4521ID exact KCL with unbuffered R22/R23 divider and +3V3_ANA -> VOCM coupling
@@ -493,11 +496,16 @@ def eval_chain(
     r9, r10, r11, r12, r22, r23 = pval("R9"), pval("R10"), pval("R11"), pval("R12"), pval("R22"), pval("R23")
     v_fda_diff, v_ref09_loaded, g_fda_eff = solve_fda_kcl(v_phs, u11_vref, v_ocm, vos_fda, r9, r10, r11, r12, r22, r23)
 
-    # Differential RC AAF (R1, R2, C2)
+    # Differential RC AAF (R1, R2, C2) loaded by ADS131M02 diff Rin (330 kOhm @ Gain=1)
     r1, r2, c2 = pval("R1"), pval("R2"), pval("C2")
+    r_adc = float(ic.get("u1_rin_diff_ohm", 330000.0))
+    r_aaf = r1 + r2
+    k_adc_dc = r_adc / (r_adc + r_aaf)
+    r_aaf_eq = (r_aaf * r_adc) / (r_aaf + r_adc)
     w_bb = 2.0 * math.pi * f_bb_hz
-    h_aaf_bb = 1.0 / abs(complex(1.0, w_bb * (r1 + r2) * c2))
-    h_aaf_rf = 1.0 / abs(complex(1.0, w_rf * (r1 + r2) * c2))
+    h_aaf_bb = k_adc_dc / abs(complex(1.0, w_bb * r_aaf_eq * c2))
+    h_aaf_rf = k_adc_dc / abs(complex(1.0, w_rf * r_aaf_eq * c2))
+    v_adc_dc = v_fda_diff * k_adc_dc
     v_adc_in = v_fda_diff * h_aaf_bb
 
     # U1 ADS131M02 24-bit ADC
@@ -518,10 +526,10 @@ def eval_chain(
     return {
         "rf_il_db": rf_il_db, "rf_phase_deg": rf_phase_deg, "total_rf_gain_db": total_rf_gain_db, "gain_err_db": gain_err_db,
         "v_phs_v": v_phs, "v_ref09_loaded_v": v_ref09_loaded, "g_fda_eff": g_fda_eff,
-        "v_adc_diff_v": v_meas_q, "v_diff_raw_v": v_fda_diff, "phase_err_deg": phase_err_deg,
-        "aaf_fc_hz": 1.0 / (2.0 * math.pi * (r1 + r2) * c2), "aaf_rf_atten_db": 20.0 * math.log10(max(h_aaf_rf, 1e-12)),
+        "v_adc_diff_v": v_meas_q, "v_diff_raw_v": v_adc_dc, "phase_err_deg": phase_err_deg,
+        "aaf_fc_hz": 1.0 / (2.0 * math.pi * r_aaf_eq * c2), "aaf_rf_atten_db": 20.0 * math.log10(max(h_aaf_rf, 1e-12)),
         "headroom_ok": 1.0 if abs(v_adc_in) < 0.95 * fs_v else 0.0, "noise_rms_v": v_noise_rms,
-        "R1": r1, "R2": r2, "C2": c2, "R9": r9, "R10": r10, "R11": r11, "R12": r12, "R22": r22, "R23": r23,
+        "R1": r1, "R2": r2, "C2": c2, "R_adc": r_adc, "R9": r9, "R10": r10, "R11": r11, "R12": r12, "R22": r22, "R23": r23,
         "u11_vref_v": u11_vref, "v_ocm_v": v_ocm, "vos_v": vos_fda,
     }
 
@@ -543,6 +551,13 @@ def run_freq_mc(
     )
     vd_0v, _, _ = solve_fda_kcl(0.0, ic["u11_vref_v"], 0.5 * ic["vdd_ana_v"], 0.0, vals["R9"], vals["R10"], vals["R11"], vals["R12"], vals["R22"], vals["R23"])
     vd_18v, _, _ = solve_fda_kcl(ic["u11_vref_v"], ic["u11_vref_v"], 0.5 * ic["vdd_ana_v"], 0.0, vals["R9"], vals["R10"], vals["R11"], vals["R12"], vals["R22"], vals["R23"])
+    ic = {**ic, "u11_vref_ratiometric": (getattr(args, "vref_mode", "ratiometric") == "ratiometric")}
+    r_adc_nom = float(ic.get("u1_rin_diff_ohm", 330000.0))
+    k_adc_nom = r_adc_nom / (r_adc_nom + vals["R1"] + vals["R2"])
+    nom_vd *= k_adc_nom
+    g_eff_nom *= k_adc_nom
+    vd_0v *= k_adc_nom
+    vd_18v *= k_adc_nom
 
     all_p = ("C4", "L8", "C51", "L7", "C5", "L6", "L1", "C45", "C46", "R20", "R21", "R22", "R23", "R9", "R10", "R11", "R12", "R1", "R2", "C2")
     zero_d = {k: 0.0 for k in (*all_p, "vdd_ana", "u3_il", "u10_gain", "u11_vref", "u11_phi_slope", "u11_phi_os", "u2_vos_v", "u2_vocm_os_v", "u1_vref", "u1_gain", "u1_os_v", "rf_phase_shift_deg", "nom_rf_gain_db")}
@@ -640,7 +655,7 @@ def run_freq_mc(
             "name": f"f{int(round(freq_mhz))}_run{run_i}",
             "v_phs_v": res_t["v_phs_v"], "u11_vref_v": res_t["u11_vref_v"], "v_ocm_v": res_t["v_ocm_v"], "vos_v": res_t["vos_v"],
             "R22": res_t["R22"], "R23": res_t["R23"], "R9": res_t["R9"], "R10": res_t["R10"], "R11": res_t["R11"], "R12": res_t["R12"],
-            "R1": res_t["R1"], "R2": res_t["R2"], "C2": res_t["C2"], "py_v_diff_v": res_t["v_diff_raw_v"],
+            "R1": res_t["R1"], "R2": res_t["R2"], "C2": res_t["C2"], "R_adc": res_t["R_adc"], "py_v_diff_v": res_t["v_diff_raw_v"],
         }
         if worst_lo is None or res_t["v_diff_raw_v"] < worst_lo["py_v_diff_v"]:
             worst_lo = ck
@@ -669,6 +684,8 @@ def run_freq_mc(
             "v_diff_at_90deg_mv": round(nom_vd * 1e3, 2),
             "v_diff_at_vphs_0v_mv": round(vd_0v * 1e3, 2),
             "v_diff_at_vphs_1v8_mv": round(vd_18v * 1e3, 2),
+            "adc_rin_diff_ohm": round(r_adc_nom, 1),
+            "adc_load_scale_dc": round(k_adc_nom, 6),
         },
         "nominal": {
             "rf_il_db": round(nom["rf_il_db"], 4), "rf_phase_deg": round(nom["rf_phase_deg"], 3),
@@ -692,7 +709,7 @@ def run_freq_mc(
         "name": f"f{int(round(freq_mhz))}_nom",
         "v_phs_v": nom["v_phs_v"], "u11_vref_v": nom["u11_vref_v"], "v_ocm_v": nom["v_ocm_v"], "vos_v": nom["vos_v"],
         "R22": nom["R22"], "R23": nom["R23"], "R9": nom["R9"], "R10": nom["R10"], "R11": nom["R11"], "R12": nom["R12"],
-        "R1": nom["R1"], "R2": nom["R2"], "C2": nom["C2"], "py_v_diff_v": nom["v_diff_raw_v"],
+        "R1": nom["R1"], "R2": nom["R2"], "C2": nom["C2"], "R_adc": nom["R_adc"], "py_v_diff_v": nom["v_diff_raw_v"],
     }
     return summary, csv_rows, [nom_ck, worst_lo, worst_hi]
 
@@ -712,6 +729,7 @@ def main() -> None:
     ap.add_argument("--f-bb-hz", type=float, default=10.0)
     ap.add_argument("--ic-cfg", type=Path, default=None)
     ap.add_argument("--balanced-bom-test", action="store_true", help="Override R9=R11=R12=6.04k to test balanced bridge")
+    ap.add_argument("--vref-mode", choices=("ratiometric", "non_ratiometric"), default="ratiometric", help="AD8302 VPHS/VREF tracking model (ADI Rev B: ratiometric)")
     args = ap.parse_args()
 
     vals, sources = load_cad_params(balanced_bom_test=args.balanced_bom_test)
@@ -756,6 +774,8 @@ def main() -> None:
     report = {
         "gate": "dvpr_08_rf_to_adc_mc",
         "mode": "t5_plus_tissue_antenna" if s_tissue_pts else "t5_pcb_match_only",
+        "vref_mode": args.vref_mode,
+        "adc_rin_diff_ohm": float(ic.get("u1_rin_diff_ohm", 330000.0)),
         "balanced_bom_test": args.balanced_bom_test,
         "s2p_path": str(args.s2p),
         "tissue_s2p_path": str(args.tissue_s2p) if args.tissue_s2p else None,

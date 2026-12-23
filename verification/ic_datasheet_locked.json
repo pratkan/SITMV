@@ -42,5 +42,6 @@
   "u1_offset_tempco_max_uv_c": 0.6,
   "u1_bits": 24,
   "u1_pga_gain": 1.0,
-  "u1_in_noise_vrms": 6.74e-06
+  "u1_in_noise_vrms": 6.74e-06,
+  "u1_rin_diff_ohm": 330000.0
 }

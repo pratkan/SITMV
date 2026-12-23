@@ -1,6 +1,8 @@
 {
   "gate": "dvpr_08_rf_to_adc_mc",
   "mode": "t5_plus_tissue_antenna",
+  "vref_mode": "ratiometric",
+  "adc_rin_diff_ohm": 330000.0,
   "balanced_bom_test": true,
   "s2p_path": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\em_3d_sparameters.s2p",
   "tissue_s2p_path": "verification\\results\\tissue_antenna.s2p",
@@ -90,7 +92,8 @@
     "u1_offset_tempco_max_uv_c": 0.6,
     "u1_bits": 24,
     "u1_pga_gain": 1.0,
-    "u1_in_noise_vrms": 6.74e-06
+    "u1_in_noise_vrms": 6.74e-06,
+    "u1_rin_diff_ohm": 330000.0
   },
   "results": {
     "866.5MHz": {
@@ -98,34 +101,36 @@
       "fda_dc_bridge": {
         "v_ref09_unloaded_v": 0.9,
         "v_ref09_loaded_v": 1.212,
-        "g_fda_eff_vv": 1.0017,
-        "v_diff_at_90deg_mv": 2.5,
-        "v_diff_at_vphs_0v_mv": -899.0,
-        "v_diff_at_vphs_1v8_mv": 903.99
+        "g_fda_eff_vv": 0.9956,
+        "v_diff_at_90deg_mv": 2.48,
+        "v_diff_at_vphs_0v_mv": -893.59,
+        "v_diff_at_vphs_1v8_mv": 898.55,
+        "adc_rin_diff_ohm": 330000.0,
+        "adc_load_scale_dc": 0.993976
       },
       "nominal": {
         "rf_il_db": -32.9698,
         "rf_phase_deg": -150.62,
         "total_rf_gain_db": -14.07,
-        "aaf_fc_hz": 5305.2,
+        "aaf_fc_hz": 5337.3,
         "aaf_rf_atten_db": -104.26,
-        "noise_floor_uv_rms": 303.58,
+        "noise_floor_uv_rms": 301.75,
         "phase_resolution_mdeg_rms": 30.008,
         "effective_enob_bits_est": 11.16
       },
       "raw_uncalibrated": {
         "phase_err_deg": {
-          "mean": -0.00943,
-          "std": 2.68126,
-          "median": 0.02142,
-          "p01": -5.37195,
-          "p05": -4.23454,
-          "p95": 4.26447,
-          "p99": 5.70536,
-          "min": -6.48933,
-          "max": 7.5343,
-          "minus_3sigma": -8.05322,
-          "plus_3sigma": 8.03436
+          "mean": -0.03796,
+          "std": 1.49222,
+          "median": -0.05791,
+          "p01": -3.53167,
+          "p05": -2.56128,
+          "p95": 2.54045,
+          "p99": 3.20625,
+          "min": -4.89598,
+          "max": 4.0761,
+          "minus_3sigma": -4.51461,
+          "plus_3sigma": 4.43869
         },
         "gain_err_db": {
           "mean": -0.05923,
@@ -141,17 +146,17 @@
           "plus_3sigma": 1.7533
         },
         "adc_offset_err_mv": {
-          "mean": -0.09539,
-          "std": 27.12582,
-          "median": 0.21678,
-          "p01": -54.34695,
-          "p05": -42.84004,
-          "p95": 43.14282,
-          "p99": 57.72001,
-          "min": -65.65127,
-          "max": 76.22303,
-          "minus_3sigma": -81.47286,
-          "plus_3sigma": 81.28208
+          "mean": -0.38174,
+          "std": 15.00552,
+          "median": -0.58232,
+          "p01": -35.51395,
+          "p05": -25.75591,
+          "p95": 25.54647,
+          "p99": 32.24161,
+          "min": -49.23332,
+          "max": 40.98872,
+          "minus_3sigma": -45.3983,
+          "plus_3sigma": 44.63482
         },
         "rf_il_db": {
           "mean": -32.97127,
@@ -167,32 +172,32 @@
           "plus_3sigma": -32.8534
         },
         "aaf_fc_hz": {
-          "mean": 5304.87163,
-          "std": 152.04428,
-          "median": 5301.61535,
-          "p01": 5042.10519,
-          "p05": 5073.47162,
-          "p95": 5551.22667,
-          "p99": 5591.01831,
-          "min": 5026.18744,
-          "max": 5627.58131,
-          "minus_3sigma": 4848.73878,
-          "plus_3sigma": 5761.00448
+          "mean": 5337.01851,
+          "std": 152.9454,
+          "median": 5333.67842,
+          "p01": 5072.81203,
+          "p05": 5104.37682,
+          "p95": 5584.90308,
+          "p99": 5624.71255,
+          "min": 5056.85147,
+          "max": 5661.40071,
+          "minus_3sigma": 4878.1823,
+          "plus_3sigma": 5795.85472
         }
       },
       "room_temp_calibrated_drift_only": {
         "phase_err_deg": {
-          "mean": 0.01024,
-          "std": 0.27682,
-          "median": 0.00121,
-          "p01": -0.74609,
-          "p05": -0.46694,
-          "p95": 0.48423,
-          "p99": 0.85915,
-          "min": -1.12417,
-          "max": 1.11016,
-          "minus_3sigma": -0.82021,
-          "plus_3sigma": 0.8407
+          "mean": 0.01156,
+          "std": 0.27827,
+          "median": 0.00139,
+          "p01": -0.78836,
+          "p05": -0.46119,
+          "p95": 0.49264,
+          "p99": 0.8401,
+          "min": -1.08544,
+          "max": 1.11002,
+          "minus_3sigma": -0.82327,
+          "plus_3sigma": 0.84638
         },
         "gain_err_db": {
           "mean": -0.05906,
@@ -208,86 +213,86 @@
           "plus_3sigma": 0.30134
         },
         "adc_offset_err_mv": {
-          "mean": 0.10364,
-          "std": 2.80053,
-          "median": 0.01224,
-          "p01": -7.54802,
-          "p05": -4.72394,
-          "p95": 4.89886,
-          "p99": 8.69189,
-          "min": -11.37298,
-          "max": 11.23123,
-          "minus_3sigma": -8.29794,
-          "plus_3sigma": 8.50523
+          "mean": 0.11623,
+          "std": 2.79829,
+          "median": 0.014,
+          "p01": -7.92762,
+          "p05": -4.63766,
+          "p95": 4.95395,
+          "p99": 8.44793,
+          "min": -10.91501,
+          "max": 11.16219,
+          "minus_3sigma": -8.27864,
+          "plus_3sigma": 8.51111
         }
       },
       "adc_headroom_fail_count": 0,
       "top_phase_sensitivity_raw": [
         [
-          "u11_vref",
-          -0.8304
-        ],
-        [
           "u11_phi_os",
-          0.2944
-        ],
-        [
-          "L8",
-          -0.2201
+          0.6016
         ],
         [
           "C5",
-          -0.2094
+          -0.3625
+        ],
+        [
+          "L8",
+          -0.3464
         ],
         [
           "L7",
-          -0.1774
+          -0.2761
         ],
         [
           "C51",
-          -0.1174
+          -0.2405
+        ],
+        [
+          "R23",
+          -0.2223
         ],
         [
           "C4",
-          -0.115
+          -0.1957
         ],
         [
-          "R22",
-          0.1063
+          "dt_c*u10_phi_tc",
+          0.1631
         ]
       ],
       "top_phase_sensitivity_cal": [
         [
           "dt_c*u10_phi_tc",
-          0.8262
+          0.828
         ],
         [
           "dt_c*u11_phi_tc",
-          0.4175
+          0.4183
         ],
         [
           "dt_c*u3_phi_tc",
-          0.3799
+          0.3786
         ],
         [
           "L8",
-          0.0637
+          0.0667
         ],
         [
           "L6",
-          -0.0562
+          -0.0556
+        ],
+        [
+          "R23",
+          -0.0506
         ],
         [
           "dt_c*u2_vocm_tc",
-          0.0539
+          0.0502
         ],
         [
           "C51",
-          0.047
-        ],
-        [
-          "dt_c*vdd_ana_tc",
-          0.0439
+          0.0463
         ]
       ]
     },
@@ -296,34 +301,36 @@
       "fda_dc_bridge": {
         "v_ref09_unloaded_v": 0.9,
         "v_ref09_loaded_v": 1.212,
-        "g_fda_eff_vv": 1.0017,
-        "v_diff_at_90deg_mv": 2.5,
-        "v_diff_at_vphs_0v_mv": -899.0,
-        "v_diff_at_vphs_1v8_mv": 903.99
+        "g_fda_eff_vv": 0.9956,
+        "v_diff_at_90deg_mv": 2.48,
+        "v_diff_at_vphs_0v_mv": -893.59,
+        "v_diff_at_vphs_1v8_mv": 898.55,
+        "adc_rin_diff_ohm": 330000.0,
+        "adc_load_scale_dc": 0.993976
       },
       "nominal": {
         "rf_il_db": -30.6515,
         "rf_phase_deg": -164.361,
         "total_rf_gain_db": -11.752,
-        "aaf_fc_hz": 5305.2,
+        "aaf_fc_hz": 5337.3,
         "aaf_rf_atten_db": -104.73,
-        "noise_floor_uv_rms": 303.58,
+        "noise_floor_uv_rms": 301.75,
         "phase_resolution_mdeg_rms": 30.008,
         "effective_enob_bits_est": 11.16
       },
       "raw_uncalibrated": {
         "phase_err_deg": {
-          "mean": -0.02775,
-          "std": 2.78319,
-          "median": -0.1275,
-          "p01": -5.83603,
-          "p05": -4.48244,
-          "p95": 4.4504,
-          "p99": 5.9618,
-          "min": -6.9681,
-          "max": 7.67082,
-          "minus_3sigma": -8.37732,
-          "plus_3sigma": 8.32182
+          "mean": 0.00019,
+          "std": 1.60764,
+          "median": 0.04975,
+          "p01": -3.77449,
+          "p05": -2.60397,
+          "p95": 2.68548,
+          "p99": 3.72089,
+          "min": -4.83253,
+          "max": 4.13938,
+          "minus_3sigma": -4.82272,
+          "plus_3sigma": 4.8231
         },
         "gain_err_db": {
           "mean": -0.08112,
@@ -339,17 +346,17 @@
           "plus_3sigma": 1.70268
         },
         "adc_offset_err_mv": {
-          "mean": -0.28068,
-          "std": 28.15699,
-          "median": -1.28989,
-          "p01": -59.04195,
-          "p05": -45.34799,
-          "p95": 45.02384,
-          "p99": 60.31436,
-          "min": -70.49489,
-          "max": 77.60421,
-          "minus_3sigma": -84.75165,
-          "plus_3sigma": 84.1903
+          "mean": 0.0019,
+          "std": 16.16617,
+          "median": 0.50027,
+          "p01": -37.95572,
+          "p05": -26.18513,
+          "p95": 27.00483,
+          "p99": 37.41675,
+          "min": -48.59527,
+          "max": 41.62509,
+          "minus_3sigma": -48.49663,
+          "plus_3sigma": 48.50042
         },
         "rf_il_db": {
           "mean": -30.65459,
@@ -365,32 +372,32 @@
           "plus_3sigma": -30.54933
         },
         "aaf_fc_hz": {
-          "mean": 5315.77078,
-          "std": 151.84277,
-          "median": 5318.52196,
-          "p01": 5048.49542,
-          "p05": 5076.53252,
-          "p95": 5550.53875,
-          "p99": 5588.68934,
-          "min": 5019.3904,
-          "max": 5618.57189,
-          "minus_3sigma": 4860.24248,
-          "plus_3sigma": 5771.29908
+          "mean": 5347.99376,
+          "std": 152.75049,
+          "median": 5350.70845,
+          "p01": 5079.11779,
+          "p05": 5107.33614,
+          "p95": 5584.20152,
+          "p99": 5622.45531,
+          "min": 5050.01471,
+          "max": 5652.40824,
+          "minus_3sigma": 4889.74229,
+          "plus_3sigma": 5806.24523
         }
       },
       "room_temp_calibrated_drift_only": {
         "phase_err_deg": {
-          "mean": 0.00391,
-          "std": 0.28649,
-          "median": 0.00011,
-          "p01": -0.89789,
-          "p05": -0.44959,
-          "p95": 0.47462,
-          "p99": 0.82701,
-          "min": -1.12833,
-          "max": 1.17009,
-          "minus_3sigma": -0.85557,
-          "plus_3sigma": 0.86339
+          "mean": 0.00219,
+          "std": 0.28742,
+          "median": -5e-05,
+          "p01": -0.90913,
+          "p05": -0.4404,
+          "p95": 0.45273,
+          "p99": 0.83928,
+          "min": -1.21978,
+          "max": 1.25341,
+          "minus_3sigma": -0.86005,
+          "plus_3sigma": 0.86444
         },
         "gain_err_db": {
           "mean": -0.07071,
@@ -406,86 +413,86 @@
           "plus_3sigma": 0.30352
         },
         "adc_offset_err_mv": {
-          "mean": 0.03951,
-          "std": 2.8984,
-          "median": 0.0011,
-          "p01": -9.08377,
-          "p05": -4.54839,
-          "p95": 4.80162,
-          "p99": 8.3667,
-          "min": -11.41511,
-          "max": 11.8376,
-          "minus_3sigma": -8.65567,
-          "plus_3sigma": 8.7347
+          "mean": 0.02206,
+          "std": 2.89022,
+          "median": -0.0005,
+          "p01": -9.14207,
+          "p05": -4.42857,
+          "p95": 4.55261,
+          "p99": 8.43964,
+          "min": -12.2659,
+          "max": 12.6041,
+          "minus_3sigma": -8.64859,
+          "plus_3sigma": 8.69271
         }
       },
       "adc_headroom_fail_count": 0,
       "top_phase_sensitivity_raw": [
         [
-          "u11_vref",
-          -0.8173
-        ],
-        [
           "u11_phi_os",
-          0.3301
+          0.5503
         ],
         [
           "L8",
-          -0.2251
+          -0.3892
         ],
         [
           "C5",
-          -0.1975
-        ],
-        [
-          "R23",
-          -0.1725
-        ],
-        [
-          "R11",
-          0.1477
+          -0.3845
         ],
         [
           "C4",
-          -0.1462
+          -0.2687
         ],
         [
           "L7",
-          -0.1397
+          -0.2634
+        ],
+        [
+          "C51",
+          -0.2229
+        ],
+        [
+          "R23",
+          -0.2212
+        ],
+        [
+          "u2_vos_v",
+          -0.1924
         ]
       ],
       "top_phase_sensitivity_cal": [
         [
           "dt_c*u10_phi_tc",
-          0.8152
+          0.8187
         ],
         [
           "dt_c*u11_phi_tc",
-          0.4305
+          0.4283
         ],
         [
           "dt_c*u3_phi_tc",
-          0.321
+          0.3256
         ],
         [
           "vdd_ana",
-          0.0635
+          0.0645
         ],
         [
           "R9",
-          0.0634
+          0.0628
         ],
         [
           "u2_vos_v",
-          0.0618
+          0.0578
         ],
         [
           "R10",
-          -0.0588
+          -0.0559
         ],
         [
           "C5",
-          -0.0359
+          -0.037
         ]
       ]
     }
@@ -494,44 +501,44 @@
     "ran": true,
     "backend": "C:\\Program Files\\KiCad\\9.0\\bin\\ngspice.dll",
     "cir_path": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\rf_to_adc_corner_balanced_test.cir",
-    "max_abs_err_mv": 0.01623,
+    "max_abs_err_mv": 0.00012,
     "aaf_100mhz_db_ngspice": -85.49,
     "checks": [
       {
         "corner": "f866_nom",
-        "py_mv": 2.4958,
-        "ng_mv": 2.4953,
-        "abs_err_mv": 0.0005
+        "py_mv": 2.4808,
+        "ng_mv": 2.4808,
+        "abs_err_mv": 1e-05
       },
       {
-        "corner": "f866_run612",
-        "py_mv": -63.1143,
-        "ng_mv": -63.1015,
-        "abs_err_mv": 0.01279
+        "corner": "f866_run728",
+        "py_mv": -46.6863,
+        "ng_mv": -46.6862,
+        "abs_err_mv": 0.00012
       },
       {
         "corner": "f866_run678",
-        "py_mv": 78.6533,
-        "ng_mv": 78.6375,
-        "abs_err_mv": 0.01589
+        "py_mv": 43.3959,
+        "ng_mv": 43.3958,
+        "abs_err_mv": 8e-05
       },
       {
         "corner": "f915_nom",
-        "py_mv": 2.4958,
-        "ng_mv": 2.4953,
-        "abs_err_mv": 0.0005
+        "py_mv": 2.4808,
+        "ng_mv": 2.4808,
+        "abs_err_mv": 1e-05
       },
       {
-        "corner": "f915_run613",
-        "py_mv": -68.1372,
-        "ng_mv": -68.1234,
-        "abs_err_mv": 0.01378
+        "corner": "f915_run146",
+        "py_mv": -46.2057,
+        "ng_mv": -46.2056,
+        "abs_err_mv": 0.00011
       },
       {
-        "corner": "f915_run314",
-        "py_mv": 80.299,
-        "ng_mv": 80.2828,
-        "abs_err_mv": 0.01623
+        "corner": "f915_run690",
+        "py_mv": 43.9907,
+        "ng_mv": 43.9907,
+        "abs_err_mv": 9e-05
       }
     ]
   },
