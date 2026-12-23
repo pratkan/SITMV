@@ -1,0 +1,128 @@
+{
+  "gate": "DVPR-09",
+  "solver": "OpenEMS_3D_FDTD_Tissue_SAR",
+  "phantom_mode": "cortical_4layer",
+  "layers": [
+    {
+      "name": "skin",
+      "z0": 0.0,
+      "z1": 2.0,
+      "eps_r": 41.4,
+      "sigma": 0.87,
+      "rho": 1109.0
+    },
+    {
+      "name": "skull",
+      "z0": 2.0,
+      "z1": 9.0,
+      "eps_r": 12.4,
+      "sigma": 0.14,
+      "rho": 1908.0
+    },
+    {
+      "name": "csf",
+      "z0": 9.0,
+      "z1": 11.0,
+      "eps_r": 68.6,
+      "sigma": 2.41,
+      "rho": 1007.0
+    },
+    {
+      "name": "brain",
+      "z0": 11.0,
+      "z1": 46.0,
+      "eps_r": 45.8,
+      "sigma": 0.77,
+      "rho": 1045.0
+    }
+  ],
+  "geometry_mm": {
+    "air_gap_mm": 2.0,
+    "dipole_len_mm": 64.0,
+    "tx_rx_sep_mm": 32.0,
+    "res_core_mm": 2.0
+  },
+  "mesh_cells": 303696,
+  "passivity_max_s11_s21": 0.96807,
+  "artifacts": {
+    "s2p": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\tissue_antenna.s2p",
+    "depth_csv": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\tissue_efield_depth_map.csv",
+    "plot_png": "D:\\CORTICAL EXOSLEEVE\\CORTICAL EXOSLEEVE\\SITM\\SITM\\SITMV\\verification\\results\\tissue_efield_sar_map.png"
+  },
+  "results": {
+    "866.5_MHz": {
+      "freq_mhz": 866.5,
+      "s11_db": -1.163,
+      "s11_deg": -43.53,
+      "s21_db": -30.79,
+      "s21_deg": 93.12,
+      "p_abs_over_p_acc": 0.837,
+      "p_acc_over_p_inc": 0.2349,
+      "tx_power_dbm": 18.5,
+      "tx_power_mw": 70.795,
+      "peak_local_sar_avail_cw_w_kg": 1.2009,
+      "peak_e_rms_avail_cw_v_m": 52.449,
+      "sar_1g_avail_cw_w_kg": 0.2486,
+      "sar_1g_avail_10pct_w_kg": 0.0249,
+      "sar_1g_avail_1pct_w_kg": 0.0025,
+      "sar_1g_acc_cw_w_kg": 1.0583,
+      "sar_1g_acc_10pct_w_kg": 0.1058,
+      "sar_1g_acc_1pct_w_kg": 0.0106,
+      "sar_10g_avail_cw_w_kg": 0.1868,
+      "sar_10g_acc_cw_w_kg": 0.7952,
+      "sar_1g_cube_meta": {
+        "target_mass_g": 1.0,
+        "peak_sar_w_kg": 0.2486015492746919,
+        "peak_xyz_mm": [
+          17.0,
+          -15.25,
+          0.5
+        ],
+        "cube_side_mm": 7.87,
+        "air_fraction": 0.1111
+      },
+      "max_compliant_duty_fcc_1g_avail_pct": 100.0,
+      "max_compliant_duty_fcc_1g_acc_pct": 100.0,
+      "max_compliant_duty_icnirp_10g_acc_pct": 100.0,
+      "fcc_1g_cw_pass_avail": true,
+      "fcc_1g_cw_pass_acc": true
+    },
+    "915.0_MHz": {
+      "freq_mhz": 915.0,
+      "s11_db": -1.593,
+      "s11_deg": -48.44,
+      "s21_db": -28.313,
+      "s21_deg": 93.42,
+      "p_abs_over_p_acc": 0.8404,
+      "p_acc_over_p_inc": 0.3071,
+      "tx_power_dbm": 18.5,
+      "tx_power_mw": 70.795,
+      "peak_local_sar_avail_cw_w_kg": 1.6625,
+      "peak_e_rms_avail_cw_v_m": 57.043,
+      "sar_1g_avail_cw_w_kg": 0.3144,
+      "sar_1g_avail_10pct_w_kg": 0.0314,
+      "sar_1g_avail_1pct_w_kg": 0.0031,
+      "sar_1g_acc_cw_w_kg": 1.0239,
+      "sar_1g_acc_10pct_w_kg": 0.1024,
+      "sar_1g_acc_1pct_w_kg": 0.0102,
+      "sar_10g_avail_cw_w_kg": 0.252,
+      "sar_10g_acc_cw_w_kg": 0.8206,
+      "sar_1g_cube_meta": {
+        "target_mass_g": 1.0,
+        "peak_sar_w_kg": 0.31440838567377477,
+        "peak_xyz_mm": [
+          15.0,
+          -15.25,
+          0.5
+        ],
+        "cube_side_mm": 7.87,
+        "air_fraction": 0.1111
+      },
+      "max_compliant_duty_fcc_1g_avail_pct": 100.0,
+      "max_compliant_duty_fcc_1g_acc_pct": 100.0,
+      "max_compliant_duty_icnirp_10g_acc_pct": 100.0,
+      "fcc_1g_cw_pass_avail": true,
+      "fcc_1g_cw_pass_acc": true
+    }
+  }
+}
