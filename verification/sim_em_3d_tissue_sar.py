@@ -270,14 +270,14 @@ def run_simulation(args: argparse.Namespace) -> dict:
     # Geometry (mm)
     gap_mm = float(args.gap_mm)
     sub_h_mm = 1.6
-    dipole_len_mm = float(args.dipole_len_mm)  # tissue-loaded resonant length (~64 mm @ 890 MHz)
+    dipole_len_mm = float(args.dipole_len_mm)  # tissue-loaded resonant length (~96 mm @ 892 MHz)
     dipole_w_mm = 3.0
     feed_gap_mm = 2.0
     sep_y_mm = float(args.tx_rx_sep_mm)        # 32 mm TX-RX dipole separation
     y_tx, y_rx = -0.5 * sep_y_mm, +0.5 * sep_y_mm
-    ph_xy_half = 70.0                          # 140 x 140 mm cranial slab
+    sub_x_half, sub_y_half = max(44.0, 0.5 * dipole_len_mm + 12.0), 32.0
+    ph_xy_half = max(70.0, sub_x_half + 26.0)  # auto-scaled cranial slab
     ph_z_max = layers[-1]["z1"]                # 46 mm depth
-    sub_x_half, sub_y_half = 44.0, 32.0
 
     # FDTD setup (IEC/IEEE 62704-1 constant cell material)
     f0 = 890e6
@@ -339,7 +339,7 @@ def run_simulation(args: argparse.Namespace) -> dict:
     x_lines = sorted(set(
         [-ph_xy_half - pad_xy, -ph_xy_half, -sub_x_half, -arm_half, -gap_half, 0.0,
          gap_half, arm_half, sub_x_half, ph_xy_half, ph_xy_half + pad_xy]
-        + list(np.arange(-48.0, 48.0 + 0.1, res_core))
+        + list(np.arange(-max(48.0, sub_x_half + 4.0), max(48.0, sub_x_half + 4.0) + 0.1, res_core))
     ))
     y_lines = sorted(set(
         [-ph_xy_half - pad_xy, -ph_xy_half, -sub_y_half,
@@ -593,7 +593,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Gate DVPR-09: 3D OpenEMS Tissue-Phantom, E-Field & 1g/10g SAR")
     ap.add_argument("--homogeneous", action="store_true", help="Use legacy er=55, sigma=0.97 homogeneous slab")
     ap.add_argument("--gap-mm", type=float, default=2.0, help="Antenna-to-skin air gap (mm)")
-    ap.add_argument("--dipole-len-mm", type=float, default=64.0, help="Tissue-loaded dipole length (mm)")
+    ap.add_argument("--dipole-len-mm", type=float, default=96.0, help="Tissue-loaded dipole length (mm)")
     ap.add_argument("--tx-rx-sep-mm", type=float, default=32.0, help="TX-to-RX dipole center spacing (mm)")
     ap.add_argument("--res-mm", type=float, default=2.0, help="Core tissue/antenna mesh step (mm)")
     ap.add_argument("--tx-dbm", type=float, default=18.5, help="TX available power at J3 (dBm)")
