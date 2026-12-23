@@ -167,7 +167,11 @@ jobs:
             verification/results/sitmv_dvpr_manifest.json
 
       - name: Build Interactive Hardware Twin & Git Proof Note
-        run: python3 scripts/build_interactive_portal.py
+        run: |
+          python3 scripts/build_interactive_portal.py
+          python3 scripts/add_dvpr08_09_portal_cards.py --apply
+          test -f site/tissue_efield_sar_map.png
+          grep -q tissue_efield_sar_map.png site/index.html
 
       - name: Attach Cryptographic Proof Note to Git Commit (refs/notes/dvpr-proofs)
         if: github.event_name == 'push'
