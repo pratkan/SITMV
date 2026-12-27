@@ -41,3 +41,4 @@ verification/results/spice_decks/sitmv_rf_aaf_rect_*
 
 *.lck
 ~*.lck
+verification/results/openems_srvs_3port/

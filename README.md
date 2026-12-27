@@ -65,3 +65,21 @@ python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("si
   git proofs          # Fetches refs/notes/dvpr-proofs and verifies local CAD against HEAD
   git log -n 3        # Displays attached cryptographic proof notes inline
   ```
+
+---
+
+## Next-Gen Architecture Study: `SITMV v3.5-SRVS` (3-Tier Computational Proof)
+
+> **Maturity Separation:** `v2.1-eco` (`0ad56d5`) is the frozen, DRC/ERC-clean 4-layer fab-ready PCB baseline (hardware bring-up pending). **`v3.5-SRVS`** is a pre-schematic **3-tier computational architecture study** addressing air-gap bounce, surface sweat shunting, and `AD8302` phase folding inside India's `865–868 MHz` WPC band.
+
+**[Open the Live `v3.5-SRVS` GitHub Pages Dossier →](https://pratkan.github.io/SITMV/v35_srvs.html)** *(source: [`site/v35_srvs.html`](site/v35_srvs.html))*
+
+| Tier & Gate | Engine | Locked Quantitative Results | Plot |
+| :--- | :--- | :--- | :--- |
+| **Tier 1 (`DVPR-09B`)** 3D EM | OpenEMS v0.37.0 FDTD (`331,840` cells, `866.5 MHz`) | `κ_norm = 1.76`, deep⊥surface `59.92°`, `0 dBm` 1g SAR `0.02066 W/kg` (`77.5×` below FCC), `+21.61 dB` blind FDTD suppression | [PNG](verification/results/dvpr_09b_srvs_jacobian.png) |
+| **Tier 2 (`DVPR-10`)** Mixed-Signal | Python + KiCad 9 `ngspice.dll` (`1,000`-trial MC, `15–45 °C`) | `ngspice` AAF parity `1.528 µV` (`0.004 µV` steady); `1 kHz` chop `0.00%` vs `95.00%` (`10 Hz` SRVS); `0.239°` RMS (`360°`, `0/1000` clips) vs `75.059°` (`AD8302`) | [PNG](verification/results/dvpr_10_srvs_vs_scalar.png) |
+| **Tier 3 (`DVPR-11`)** Closed-Loop | Chained EKF + Red-Zone Sweep (`20%` curvature mismatch) | Deep RMSE `0.277%` (`r = 0.9877`), `+37.77 dB` vs `AD8302`, `+24.17 dB` vs 1-port `S31`, Gap `2.8 µm`, Sweat `4.1%`, Green limit `±0.75 mm` (`57.9 µs/frame`) | [PNG](verification/results/dvpr_11_closed_loop_inversion.png) |
+
+**Reproduce locally:** `python verification/sim_dvpr10_srvs_vs_scalar.py` → `sim_dvpr09b_srvs_jacobian.py` → `sim_dvpr11_closed_loop_inversion.py`.
+
+**Scope boundaries:** `v3.5-SRVS` is pre-schematic (generic zero-IF I/Q class requiring 25 °C factory ellipse cal; final SKUs deferred to Core PCB freeze). Tier 3's `gap²` term comes directly from Tier 1 FDTD, while far-excursion `gap³` and `sweat × gap` terms are modeled perturbations pending NanoVNA phantom anchoring; `57.9 µs/frame` is x64 NumPy (~`100–300 µs` estimated in C on Cortex-M4F/ESP32-S3).
