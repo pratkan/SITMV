@@ -6,6 +6,26 @@
 
 ---
 
+## Repository & Portal Map (Two Tracks, Single Live Twin)
+
+| Track / Folder | Purpose & Maturity | Entry Point |
+| :--- | :--- | :--- |
+| **Live Web Twin (`site/`)** | **GitHub Pages source of truth** deployed automatically by `hardware-ci.yml` (`path: site`) | [Live Portal (`index.html`)](https://pratkan.github.io/SITMV/) · [Hardware Dossier](https://pratkan.github.io/SITMV/dossier.html) · [v3.5-SRVS Study](https://pratkan.github.io/SITMV/v35_srvs.html) |
+| **Local Audit & Docs (`docs/`)** | **Not deployed to Pages.** Auto-generated local Ed25519 audit (`docs/index.html` via `hardware_dvpr.py`) + engineering notes | [`ECO_v2.0_to_v2.1.md`](docs/ECO_v2.0_to_v2.1.md) · [`BENCH_BRINGUP_ACCEPTANCE_SHEET.md`](docs/BENCH_BRINGUP_ACCEPTANCE_SHEET.md) |
+| **`v2.1-eco` Hardware Baseline** | **Fab-ready 4-layer KiCad 9 PCB** (DRC/ERC 0 errors; hardware bring-up pending) | `SITMV.kicad_pcb` · `site/index.html` |
+| **`v3.5-SRVS` Architecture Study** | **Pre-schematic 3-tier computational proof** (OpenEMS 3D FDTD + `ngspice.dll` + 2nd-Order EKF) | `site/v35_srvs.html` · `verification/sim_dvpr09b..11*.py` |
+
+### Hardware Baseline Visuals (`v2.1-eco`)
+
+| Top Copper (`F.Cu`) | Bottom Copper (`B.Cu`) |
+| :---: | :---: |
+| ![SITMV Top Copper](site/layers/SITMV-F_Cu.svg) | ![SITMV Bottom Copper](site/layers/SITMV-B_Cu.svg) |
+
+![DVPR-09 3D OpenEMS Cortical Tissue E-Field and SAR Map](site/tissue_efield_sar_map.png)
+*Gate DVPR-09: Full-wave 3D OpenEMS tissue-phantom E-field penetration, 1g/10g SAR, and loaded S-parameters.*
+
+---
+
 ## Hardware Architecture
 
 - **EDA Stack:** KiCad 9 (`SITMV.kicad_pro`, `SITMV.kicad_sch`, `SITMV.kicad_pcb`) with local footprint and symbol libraries (`SITMV_Local.pretty`, `Auto.kicad_sym`).
@@ -79,6 +99,18 @@ python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("si
 | **Tier 1 (`DVPR-09B`)** 3D EM | OpenEMS v0.37.0 FDTD (`331,840` cells, `866.5 MHz`) | `κ_norm = 1.76`, deep⊥surface `59.92°`, `0 dBm` 1g SAR `0.02066 W/kg` (`77.5×` below FCC), `+21.61 dB` blind FDTD suppression | [PNG](verification/results/dvpr_09b_srvs_jacobian.png) |
 | **Tier 2 (`DVPR-10`)** Mixed-Signal | Python + KiCad 9 `ngspice.dll` (`1,000`-trial MC, `15–45 °C`) | `ngspice` AAF parity `1.528 µV` (`0.004 µV` steady); `1 kHz` chop `0.00%` vs `95.00%` (`10 Hz` SRVS); `0.239°` RMS (`360°`, `0/1000` clips) vs `75.059°` (`AD8302`) | [PNG](verification/results/dvpr_10_srvs_vs_scalar.png) |
 | **Tier 3 (`DVPR-11`)** Closed-Loop | Chained EKF + Red-Zone Sweep (`20%` curvature mismatch) | Deep RMSE `0.277%` (`r = 0.9877`), `+37.77 dB` vs `AD8302`, `+24.17 dB` vs 1-port `S31`, Gap `2.8 µm`, Sweat `4.1%`, Green limit `±0.75 mm` (`57.9 µs/frame`) | [PNG](verification/results/dvpr_11_closed_loop_inversion.png) |
+
+
+### Visual Proof Gallery (`v3.5-SRVS` Chained 3-Tier Verification)
+
+**Tier 1 (`DVPR-09B`) — 3-Port OpenEMS FDTD Jacobian & Blind Nonlinear Separability (`866.5 MHz`)**
+![DVPR-09B 3-Port OpenEMS Jacobian](site/assets/dvpr_09b_srvs_jacobian.png)
+
+**Tier 2 (`DVPR-10`) — KiCad 9 `ngspice.dll` Loaded-AAF Parity, `sinc3` Flushing & 1,000-Trial MC (`15–45 °C`)**
+![DVPR-10 Mixed-Signal SRVS vs Scalar](site/assets/dvpr_10_srvs_vs_scalar.png)
+
+**Tier 3 (`DVPR-11`) — Closed-Loop 2nd-Order EKF Inversion & Red-Zone Failure Boundaries (`20%` Mismatch)**
+![DVPR-11 Closed-Loop EKF and Red-Zone Failure Map](site/assets/dvpr_11_closed_loop_inversion.png)
 
 **Reproduce locally:** `python verification/sim_dvpr10_srvs_vs_scalar.py` → `sim_dvpr09b_srvs_jacobian.py` → `sim_dvpr11_closed_loop_inversion.py`.
 
