@@ -113,7 +113,57 @@
       </table>
     </div>
 
-    <h2>Tier 1 (DVPR-09B) &mdash; Full-Wave 3D OpenEMS FDTD Jacobian Proof</h2>
+    <!-- SITMV_3D_VIDEO_START -->
+<section id="sitmv-3d-video-showcase" style="max-width:1120px;margin:24px auto;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e293b;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;">
+  <style>
+    #sitmv-3d-video-showcase .sv-head { display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 8px; }
+    #sitmv-3d-video-showcase h2 { margin:0;font-size:1.25rem;color:#f8fafc;border:none;padding:0; }
+    #sitmv-3d-video-showcase .sv-maturity { display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0.01em;background:#451a03;color:#fde68a;border:1px solid #d97706; }
+    #sitmv-3d-video-showcase .sv-sub { margin:0 0 12px;font-size:0.9rem;line-height:1.45;color:#94a3b8; }
+    #sitmv-3d-video-showcase .sv-tabs { display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px; }
+    #sitmv-3d-video-showcase .sv-btn { background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600; }
+    #sitmv-3d-video-showcase .sv-btn:hover { background:#334155;color:#f8fafc; }
+    #sitmv-3d-video-showcase .sv-btn.active { background:#0284c7;color:#ffffff;border-color:#38bdf8; }
+    #sitmv-3d-video-showcase video { width:100%;max-height:620px;border-radius:10px;background:#020617;border:1px solid #334155;display:block; }
+    #sitmv-3d-video-showcase .sv-meta { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12.5px;color:#94a3b8; }
+    #sitmv-3d-video-showcase a.sv-dl { color:#38bdf8;text-decoration:none;font-weight:600; }
+  </style>
+  <div class="sv-head">
+    <h2>v3.5-SRVS 3D Forearm Concept &amp; OpenEMS FDTD Study</h2>
+    <span class="sv-maturity">Maturity: Computational Architecture Study (Pre-Schematic)</span>
+  </div>
+  <p class="sv-sub">Illustrative 3D pod/PCB geometry paired with 866.5&nbsp;MHz OpenEMS E-field simulation data, nuisance-rejection cases, and DVPR-11 computational inversion. Not a v3.5-SRVS schematic, routed PCB, or bench-validated hardware release.</p>
+  <div class="sv-tabs">
+    <button type="button" class="sv-btn active" data-t="0.0">Beat 1 &middot; 866.5 MHz EM Wave (0.0s)</button>
+    <button type="button" class="sv-btn" data-t="3.0">Beat 2 &middot; Pod Liftoff Gap (3.0s)</button>
+    <button type="button" class="sv-btn" data-t="6.0">Beat 3 &middot; Surface Sweat Film (6.0s)</button>
+    <button type="button" class="sv-btn" data-t="9.0">Beat 4 &middot; Deep Muscle &amp; DVPR-11 (9.0s)</button>
+  </div>
+  <video id="sitmv-3d-video" controls playsinline preload="metadata" poster="assets/sitmv_forearm_3d_poster.jpg" src="assets/sitmv_forearm_3d_validation.mp4"></video>
+  <div class="sv-meta">
+    <span>1920&times;1080 &middot; 20&nbsp;fps &middot; 12.0&nbsp;s &middot; H.264 (yuv420p) &middot; Pre-schematic study &middot; OpenEMS + Cycles OptiX</span>
+    <a class="sv-dl" href="assets/sitmv_forearm_3d_validation.mp4" target="_blank" rel="noopener">Open MP4 directly (2.1 MB) &#8599;</a>
+  </div>
+  <script>
+    (function () {
+      const box = document.getElementById('sitmv-3d-video-showcase');
+      if (!box) return;
+      const vid = box.querySelector('#sitmv-3d-video');
+      const btns = Array.from(box.querySelectorAll('.sv-btn'));
+      btns.forEach((b) => b.addEventListener('click', () => {
+        vid.currentTime = parseFloat(b.dataset.t || '0');
+        vid.play().catch(() => {});
+      }));
+      vid.addEventListener('timeupdate', () => {
+        const idx = Math.min(3, Math.floor(vid.currentTime / 3.0));
+        btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      });
+    })();
+  </script>
+</section>
+<!-- SITMV_3D_VIDEO_END -->
+
+<h2>Tier 1 (DVPR-09B) &mdash; Full-Wave 3D OpenEMS FDTD Jacobian Proof</h2>
     <div class="card">
       <div class="tier-head">
         <h3>Can [S11, S21_short, S31_long] Mathematically Separate Gap, Sweat &amp; Deep Muscle?</h3>

@@ -42,3 +42,6 @@ verification/results/spice_decks/sitmv_rf_aaf_rect_*
 *.lck
 ~*.lck
 verification/results/openems_srvs_3port/
+
+# Transient 3D video render frames & build intermediates
+verification/results/video_build/
