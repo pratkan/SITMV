@@ -94,6 +94,14 @@ python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("si
 
 **[Open the Live `v3.5-SRVS` GitHub Pages Dossier →](https://pratkan.github.io/SITMV/v35_srvs.html)** *(source: [`site/v35_srvs.html`](site/v35_srvs.html))*
 
+<!-- SITMV_3D_VIDEO_README_START -->
+> **3D Forearm Concept & OpenEMS FDTD Study Video** · *Maturity: Computational Architecture Study (Pre-Schematic)*
+>
+> [![Watch v3.5-SRVS 3D Forearm OpenEMS Study in the Live Interactive Twin](site/assets/sitmv_forearm_3d_poster.jpg)](https://pratkan.github.io/SITMV/#sitmv-3d-video-showcase)
+>
+> **[Launch in Live Interactive Twin (`index.html`) →](https://pratkan.github.io/SITMV/#sitmv-3d-video-showcase)** · **[Open on `v35_srvs.html` →](https://pratkan.github.io/SITMV/v35_srvs.html#sitmv-3d-video-showcase)** · **[Direct MP4 (2.1 MB) ↗](https://pratkan.github.io/SITMV/assets/sitmv_forearm_3d_validation.mp4)**
+<!-- SITMV_3D_VIDEO_README_END -->
+
 | Tier & Gate | Engine | Locked Quantitative Results | Plot |
 | :--- | :--- | :--- | :--- |
 | **Tier 1 (`DVPR-09B`)** 3D EM | OpenEMS v0.37.0 FDTD (`331,840` cells, `866.5 MHz`) | `κ_norm = 1.76`, deep⊥surface `59.92°`, `0 dBm` 1g SAR `0.02066 W/kg` (`77.5×` below FCC), `+21.61 dB` blind FDTD suppression | [PNG](verification/results/dvpr_09b_srvs_jacobian.png) |
