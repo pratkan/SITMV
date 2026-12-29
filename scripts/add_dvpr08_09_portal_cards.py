@@ -345,7 +345,7 @@ def _inject_html(text: str, block: str) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Inject DVPR-08 & DVPR-09 summary cards into portal HTML")
-    ap.add_argument("--targets", nargs="+", default=["site/index.html", "site/dossier.html"])
+    ap.add_argument("--targets", nargs="+", default=["site/index.html"])
     ap.add_argument("--apply", action="store_true", help="Write changes (default is dry-run)")
     args = ap.parse_args()
 

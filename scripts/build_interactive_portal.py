@@ -119,10 +119,10 @@ def main() -> None:
     sim = json.loads((res / 'sim_summary.json').read_text(encoding='utf-8')) if (res / 'sim_summary.json').exists() else {}
     waveforms = json.loads((res / 'sim_waveforms.json').read_text(encoding='utf-8')) if (res / 'sim_waveforms.json').exists() else {}
 
-    dossier_src = Path('docs/index.html')
-    has_dossier = dossier_src.is_file()
-    if has_dossier:
-        shutil.copy2(dossier_src, site / 'dossier.html')
+    stale_dossier = site / 'dossier.html'
+    if stale_dossier.exists():
+        stale_dossier.unlink()
+    has_dossier = False
 
     em3d_src = res / 'openems_3d'
     em3d_dst = site / 'openems_3d'
@@ -162,7 +162,7 @@ def main() -> None:
         'fulcio_workflow_san': evidence['fulcio_workflow_san'],
         'fulcio_oidc_issuer': evidence['fulcio_oidc_issuer'],
         'interactive_twin_url': pages_base,
-        'virtual_bringup_dossier_url': pages_base + 'dossier.html',
+        'virtual_bringup_dossier_url': pages_base,
         'manifest_sha256': hashlib.sha256((res / 'sitmv_dvpr_manifest.json').read_bytes()).hexdigest(),
     }
     (res / 'git_proof_note.json').write_text(json.dumps(git_note, indent=2), encoding='utf-8')
@@ -191,12 +191,7 @@ def main() -> None:
         if has_ibom
         else '<p style="color:#8b949e;">InteractiveHtmlBom builds in CI on push to main/v* tags; use the 4-layer stackup inspector below.</p>'
     )
-    dossier_block = (
-        '<p><a class="btn" href="dossier.html" target="_blank">Open Full Virtual Bring-Up Dossier (dossier.html) &nearr;</a></p>'
-        '<iframe src="dossier.html" style="width:100%;height:820px;border:1px solid #30363d;border-radius:8px;background:#fff;"></iframe>'
-        if has_dossier
-        else '<p>Virtual Bring-Up Dossier not generated yet.</p>'
-    )
+    dossier_block = ''
 
     html_parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>',
@@ -238,7 +233,7 @@ def main() -> None:
 </div>
 <!-- SITMV_SRVS_HERO_END -->''',
         # SITMV_SRVS_HERO_END
-        f'<p>Bound to Git commit <a href="https://github.com/{repo}/commit/{sha}" target="_blank"><code>{sha[:12]}</code></a> (<code>{html.escape(ref)}</code>) &bull; <a href="https://github.com/{repo}/releases/latest" target="_blank">Immutable Hardware Release</a> &bull; <a href="dossier.html" target="_blank">Virtual Bring-Up Dossier</a> &bull; <a href="openems_3d/sitmv_3d_fdtd_before_after.svg" target="_blank">3D openEMS FDTD Plot</a> &bull; <a href="openems_3d/sitmv_rf_3d_retuned.s2p" download>Touchstone .s2p</a></p>',
+        f'<p>Bound to Git commit <a href="https://github.com/{repo}/commit/{sha}" target="_blank"><code>{sha[:12]}</code></a> (<code>{html.escape(ref)}</code>) &bull; <a href="https://github.com/{repo}/releases/latest" target="_blank">Immutable Hardware Release</a> &bull; <a href="openems_3d/sitmv_3d_fdtd_before_after.svg" target="_blank">3D openEMS FDTD Plot</a> &bull; <a href="openems_3d/sitmv_rf_3d_retuned.s2p" download>Touchstone .s2p</a></p>',
         '<div class="grid">',
         f'<div class="stat"><strong>Rekor Transparency Log</strong><br/><a href="{evidence["rekor_url"]}" target="_blank">Log Index #{html.escape(evidence["rekor_log_index"] or "N/A")} &nearr;</a><br/><small>{html.escape(evidence["rekor_integrated_utc"])}</small></div>',
         f'<div class="stat"><strong>Fulcio OIDC Identity</strong><br/><code>{html.escape(evidence["fulcio_workflow_san"].split("/")[-1] or "hardware-ci.yml")}</code><br/><small>{html.escape(evidence["fulcio_oidc_issuer"])}</small></div>',
@@ -311,7 +306,6 @@ def main() -> None:
         '<div class="panel" id="tab-1">', visual_lab_html, triple_cards_html, cad_cards_html,
         f'<div class="card"><h2>Automated DVPR Physics &amp; Simulation Audit (5/5 Passed)</h2><table><thead><tr><th>Gate</th><th>Solver</th><th>Limit</th><th>Verified Result</th><th>Status</th></tr></thead><tbody>{dvpr_rows_html}</tbody></table></div>',
         f'<div class="card"><h2>Interactive Ngspice &amp; RF Monte Carlo Waveform Explorer (Signed)</h2><div class="layer-bar"><label><input type="checkbox" id="rf-v11" checked onchange="renderAllCharts()"/> v1.1.0 BOM (3.3pF/12nH)</label><label><input type="checkbox" id="rf-v12" checked onchange="renderAllCharts()"/> Active v2.1 CAD Pi-Match BOM</label><label><input type="checkbox" id="rf-mc" checked onchange="renderAllCharts()"/> &plusmn;5% Monte Carlo P5-P95</label><label><input type="checkbox" id="rf-s21" onchange="renderAllCharts()"/> Overlay S21 / H2 Rejection</label><select id="rf-load" onchange="renderAllCharts()" style="background:#161f2e;color:#e6edf3;border:1px solid #2b3649;padding:5px 8px;border-radius:6px;"><option value="50ohm">Load: 50 &Omega; Antenna</option><option value="si4463">Load: Si4463 Die Impedance</option></select></div><div id="rd-rf" style="font-family:monospace;font-size:0.86em;color:#79c0ff;margin-bottom:6px;">Hover chart for exact frequency/dB readout</div><canvas id="cv-rf" width="1200" height="300" style="width:100%;height:300px;background:#06090f;border:1px solid #2b3649;border-radius:8px;"></canvas><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;margin-top:16px;"><div><div class="layer-bar"><strong>ESP32-S3 3.3V PDN</strong><select id="pdn-mode" onchange="renderAllCharts()" style="background:#161f2e;color:#e6edf3;border:1px solid #2b3649;padding:5px 8px;border-radius:6px;"><option value="tran">TX Burst Droop (0-250 &micro;s)</option><option value="imp">PDN Impedance Z(f) (10kHz-100MHz)</option></select></div><div id="rd-pdn" style="font-family:monospace;font-size:0.84em;color:#79c0ff;margin-bottom:6px;">Hover PDN plot</div><canvas id="cv-pdn" width="600" height="270" style="width:100%;height:270px;background:#06090f;border:1px solid #2b3649;border-radius:8px;"></canvas></div><div><div class="layer-bar"><strong>Anti-Aliasing Filter</strong><select id="aaf-mode" onchange="renderAllCharts()" style="background:#161f2e;color:#e6edf3;border:1px solid #2b3649;padding:5px 8px;border-radius:6px;"><option value="bode">Diff Gain Bode (fc = 5.30 kHz)</option><option value="cmrr">Common-Mode Rejection CMRR (dB)</option></select></div><div id="rd-aaf" style="font-family:monospace;font-size:0.84em;color:#79c0ff;margin-bottom:6px;">Hover AAF Bode plot</div><canvas id="cv-aaf" width="600" height="270" style="width:100%;height:270px;background:#06090f;border:1px solid #2b3649;border-radius:8px;"></canvas></div></div></div>',
-        f'<div class="card"><h2>SITMV Virtual Bring-Up Dossier (RF Trade Study, AAF &amp; PDN Waveforms)</h2>{dossier_block}</div>',
         '</div>',
         '<div class="panel" id="tab-2">',
         '<div class="card"><h2>Fulcio Ephemeral Certificate &amp; Rekor Inclusion Proof</h2><table><tbody>',

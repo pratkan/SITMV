@@ -45,3 +45,9 @@ verification/results/openems_srvs_3port/
 
 # Transient 3D video render frames & build intermediates
 verification/results/video_build/
+
+# Retired standalone dossier twin (site/index.html is sole main twin)
+docs/index.html
+
+# Retired standalone dossier twin (site/index.html is sole main twin)
+site/dossier.html

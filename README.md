@@ -10,8 +10,8 @@
 
 | Track / Folder | Purpose & Maturity | Entry Point |
 | :--- | :--- | :--- |
-| **Live Web Twin (`site/`)** | **GitHub Pages source of truth** deployed automatically by `hardware-ci.yml` (`path: site`) | [Live Portal (`index.html`)](https://pratkan.github.io/SITMV/) · [Hardware Dossier](https://pratkan.github.io/SITMV/dossier.html) · [v3.5-SRVS Study](https://pratkan.github.io/SITMV/v35_srvs.html) |
-| **Local Audit & Docs (`docs/`)** | **Not deployed to Pages.** Auto-generated local Ed25519 audit (`docs/index.html` via `hardware_dvpr.py`) + engineering notes | [`ECO_v2.0_to_v2.1.md`](docs/ECO_v2.0_to_v2.1.md) · [`BENCH_BRINGUP_ACCEPTANCE_SHEET.md`](docs/BENCH_BRINGUP_ACCEPTANCE_SHEET.md) |
+| **Live Web Twin (`site/`)** | **GitHub Pages source of truth** deployed automatically by `hardware-ci.yml` (`path: site`) | [Live Portal (`index.html`)](https://pratkan.github.io/SITMV/) · [v3.5-SRVS Study](https://pratkan.github.io/SITMV/v35_srvs.html) |
+| **Local Audit & Docs (`docs/`)** | **Not deployed to Pages.** Engineering notes only (standalone `docs/index.html` twin retired) | [`ECO_v2.0_to_v2.1.md`](docs/ECO_v2.0_to_v2.1.md) · [`BENCH_BRINGUP_ACCEPTANCE_SHEET.md`](docs/BENCH_BRINGUP_ACCEPTANCE_SHEET.md) |
 | **`v2.1-eco` Hardware Baseline** | **Fab-ready 4-layer KiCad 9 PCB** (DRC/ERC 0 errors; hardware bring-up pending) | `SITMV.kicad_pcb` · `site/index.html` |
 | **`v3.5-SRVS` Architecture Study** | **Pre-schematic 3-tier computational proof** (OpenEMS 3D FDTD + `ngspice.dll` + 2nd-Order EKF) | `site/v35_srvs.html` · `verification/sim_dvpr09b..11*.py` |
 
@@ -78,7 +78,6 @@ python -c 'import hashlib, json; from pathlib import Path; m=json.loads(Path("si
 ## Live Git-Linked Interactive Twin & Proof Ledger
 
 - **Interactive PCB, BOM & WebCrypto Proof Explorer:** [https://pratkan.github.io/SITMV/](https://pratkan.github.io/SITMV/)
-- **Virtual Bring-Up Dossier (RF Trade Study, AAF & PDN Waveforms):** [https://pratkan.github.io/SITMV/dossier.html](https://pratkan.github.io/SITMV/dossier.html)
 - **Immutable Hardware Release (`v1.0.0`):** [github.com/pratkan/SITMV/releases/tag/v1.0.0](https://github.com/pratkan/SITMV/releases/tag/v1.0.0)
 - **Inspect Commit-Attached Rekor & Merkle Proofs in Git:**
   ```bash
