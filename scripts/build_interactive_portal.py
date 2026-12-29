@@ -224,6 +224,20 @@ def main() -> None:
         '</style></head><body><div class="wrap">',
         '<div class="card">',
         '<h1>SITMV (OMNINODE-V2) &mdash; Interactive Hardware &amp; Zero-Trust Proof Twin</h1>',
+        # SITMV_SRVS_HERO_START
+        r'''<!-- SITMV_SRVS_HERO_START -->
+<div id="sitmv-srvs-hero-link" style="margin:18px 0;padding:22px 26px;border:2px solid #2dd4bf;border-radius:14px;background:linear-gradient(135deg,rgba(15,118,110,0.28),rgba(15,23,42,0.92));box-shadow:0 8px 28px rgba(20,184,166,0.18);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="flex:1 1 380px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;">
+      <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:#451a03;color:#fde68a;border:1px solid #d97706;">Maturity: Computational Architecture Study (Pre-Schematic)</span>
+    </div>
+    <a href="v35_srvs.html" style="display:inline-block;font-size:1.55rem;line-height:1.25;font-weight:900;color:#5eead4;text-decoration:none;letter-spacing:-0.01em;margin-bottom:6px;">SITMV v3.5-SRVS &mdash; 3-Tier Computational Study &rarr;</a>
+    <div style="font-size:0.95rem;line-height:1.45;color:#cbd5e1;">3-port OpenEMS Jacobian (<code>&kappa;=1.76</code>) &bull; KiCad 9 <code>ngspice.dll</code> I/Q vs. AD8302 MC (<code>0.239&deg;</code> RMS) &bull; 2nd-Order EKF Failure Map (<code>+37.77 dB</code> rejection).</div>
+  </div>
+  <a href="v35_srvs.html" style="display:inline-flex;align-items:center;justify-content:center;padding:16px 28px;border-radius:10px;background:#14b8a6;color:#042f2e;font-size:1.18rem;font-weight:900;text-decoration:none;white-space:nowrap;border:2px solid #5eead4;box-shadow:0 4px 16px rgba(20,184,166,0.35);">OPEN v3.5-SRVS STUDY &rarr;</a>
+</div>
+<!-- SITMV_SRVS_HERO_END -->''',
+        # SITMV_SRVS_HERO_END
         f'<p>Bound to Git commit <a href="https://github.com/{repo}/commit/{sha}" target="_blank"><code>{sha[:12]}</code></a> (<code>{html.escape(ref)}</code>) &bull; <a href="https://github.com/{repo}/releases/latest" target="_blank">Immutable Hardware Release</a> &bull; <a href="dossier.html" target="_blank">Virtual Bring-Up Dossier</a> &bull; <a href="openems_3d/sitmv_3d_fdtd_before_after.svg" target="_blank">3D openEMS FDTD Plot</a> &bull; <a href="openems_3d/sitmv_rf_3d_retuned.s2p" download>Touchstone .s2p</a></p>',
         '<div class="grid">',
         f'<div class="stat"><strong>Rekor Transparency Log</strong><br/><a href="{evidence["rekor_url"]}" target="_blank">Log Index #{html.escape(evidence["rekor_log_index"] or "N/A")} &nearr;</a><br/><small>{html.escape(evidence["rekor_integrated_utc"])}</small></div>',
@@ -231,6 +245,57 @@ def main() -> None:
         f'<div class="stat"><strong>KiCad 9 PCB &amp; Schematic</strong><br/><code>PCB: {pcb_sha[:16]}...</code><br/><code>SCH: {sch_sha[:16]}...</code></div>',
         f'<div class="stat"><strong>DVPR &amp; Merkle Root</strong><br/><span class="pass">{html.escape(str(gates_passed))} GATES PASSED</span><br/><code>{merkle_root[:18]}...</code></div>',
         '</div></div>',
+        # SITMV_3D_VIDEO_START
+        r'''<!-- SITMV_3D_VIDEO_START -->
+<section id="sitmv-3d-video-showcase" style="max-width:1120px;margin:20px auto;padding:20px;border-radius:14px;background:#0f172a;border:1px solid #1e293b;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;">
+  <style>
+    #sitmv-3d-video-showcase .sv-head { display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 8px; }
+    #sitmv-3d-video-showcase h2 { margin:0;font-size:1.25rem;color:#f8fafc;border:none;padding:0; }
+    #sitmv-3d-video-showcase .sv-maturity { display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0.01em;background:#451a03;color:#fde68a;border:1px solid #d97706; }
+    #sitmv-3d-video-showcase .sv-sub { margin:0 0 12px;font-size:0.9rem;line-height:1.45;color:#94a3b8; }
+    #sitmv-3d-video-showcase .sv-tabs { display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px; }
+    #sitmv-3d-video-showcase .sv-btn { background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:600; }
+    #sitmv-3d-video-showcase .sv-btn:hover { background:#334155;color:#f8fafc; }
+    #sitmv-3d-video-showcase .sv-btn.active { background:#0284c7;color:#ffffff;border-color:#38bdf8; }
+    #sitmv-3d-video-showcase video { width:100%;max-height:620px;border-radius:10px;background:#020617;border:1px solid #334155;display:block; }
+    #sitmv-3d-video-showcase .sv-meta { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12.5px;color:#94a3b8; }
+    #sitmv-3d-video-showcase a.sv-dl { color:#38bdf8;text-decoration:none;font-weight:600; }
+  </style>
+  <div class="sv-head">
+    <h2>v3.5-SRVS 3D Forearm Concept &amp; OpenEMS FDTD Study</h2>
+    <span class="sv-maturity">Maturity: Computational Architecture Study (Pre-Schematic)</span>
+  </div>
+  <p class="sv-sub">Illustrative 3D pod/PCB geometry paired with 866.5&nbsp;MHz OpenEMS E-field simulation data, nuisance-rejection cases, and DVPR-11 computational inversion. Not a v3.5-SRVS schematic, routed PCB, or bench-validated hardware release.</p>
+  <div class="sv-tabs">
+    <button type="button" class="sv-btn active" data-t="0.0">Beat 1 &middot; 866.5 MHz EM Wave (0.0s)</button>
+    <button type="button" class="sv-btn" data-t="3.0">Beat 2 &middot; Pod Liftoff Gap (3.0s)</button>
+    <button type="button" class="sv-btn" data-t="6.0">Beat 3 &middot; Surface Sweat Film (6.0s)</button>
+    <button type="button" class="sv-btn" data-t="9.0">Beat 4 &middot; Deep Muscle &amp; DVPR-11 (9.0s)</button>
+  </div>
+  <video id="sitmv-3d-video" controls playsinline preload="metadata" poster="assets/sitmv_forearm_3d_poster.jpg" src="assets/sitmv_forearm_3d_validation.mp4"></video>
+  <div class="sv-meta">
+    <span>1920&times;1080 &middot; 20&nbsp;fps &middot; 12.0&nbsp;s &middot; H.264 (yuv420p) &middot; Pre-schematic study &middot; OpenEMS + Cycles OptiX</span>
+    <a class="sv-dl" href="assets/sitmv_forearm_3d_validation.mp4" target="_blank" rel="noopener">Open MP4 directly (2.1 MB) &#8599;</a>
+  </div>
+  <script>
+    (function () {
+      const box = document.getElementById('sitmv-3d-video-showcase');
+      if (!box) return;
+      const vid = box.querySelector('#sitmv-3d-video');
+      const btns = Array.from(box.querySelectorAll('.sv-btn'));
+      btns.forEach((b) => b.addEventListener('click', () => {
+        vid.currentTime = parseFloat(b.dataset.t || '0');
+        vid.play().catch(() => {});
+      }));
+      vid.addEventListener('timeupdate', () => {
+        const idx = Math.min(3, Math.floor(vid.currentTime / 3.0));
+        btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      });
+    })();
+  </script>
+</section>
+<!-- SITMV_3D_VIDEO_END -->''',
+        # SITMV_3D_VIDEO_END
         '<div class="tabs">',
         '<button class="tab active" onclick="showTab(0,this)">1. Interactive PCB &amp; BOM Explorer</button>',
         '<button class="tab" onclick="showTab(1,this)">2. Virtual Bring-Up Dossier &amp; Physics Telemetry</button>',
